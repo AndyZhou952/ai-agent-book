@@ -124,3 +124,20 @@
 ### 重点摘记
 
 结合第 10 题，将 `reasoning o1` 理解为推理能力增强后逐渐内化的显式推理提示，将 `json format` 理解为输出格式修复；`GONE` 表达这些能力补丁可能被内化、收益降低。这一解释针对具体补丁，Harness 的约束与验证仍是本次笔记的关注点。
+
+## 第二章
+
+- 记录日期：2026-12-22（Asia/Taipei）
+- 正文：[第二章](../book/chapter2.md)
+- 实验代码：[local_llm_serving](../chapter2/local_llm_serving/)
+- 原始证据：[exp2-1-qwen3-0.6b-20261222-m5pro](../chapter2/local_llm_serving/runs/exp2-1-qwen3-0.6b-20261222-m5pro/manifest.json)
+
+### 实验 2-1 · Local LLM Serving and Tool Calling
+
+- 完成时间：2026-12-22（Asia/Taipei）
+- 运行环境：Apple M5 Pro，macOS 26.4.1 arm64，Python 3.12.3，Ollama 0.40.25
+- 模型：`qwen3:0.6b`，digest `7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435`
+
+**生成说明**
+
+报告根据本次真实运行结果整理，不是对书稿的复述。临时安装的 Ollama、Python 虚拟环境、tokenizer 缓存和拉取的模型已清理，保留运行证据与 benchmark 输出。数据来自单机、单模型的一次运行；吞吐、TTFT 和工具选择行为不外推到其他硬件或提示词。

@@ -1,0 +1,44 @@
+{
+  "backend": "ollama",
+  "base_url": "http://localhost:11434/v1",
+  "model": "qwen3:0.6b",
+  "results": [
+    {
+      "scenario": "batching",
+      "levels": [
+        {
+          "concurrency": 1,
+          "wall_s": 35.5553100420002,
+          "total_output_tokens": 256.0,
+          "aggregate_tps": 7.200049716838257,
+          "per_request_tps": 7.200049716838257,
+          "ttft_mean_s": 34.69538566600022
+        },
+        {
+          "concurrency": 2,
+          "wall_s": 1.0898120000001654,
+          "total_output_tokens": 512.0,
+          "aggregate_tps": 469.805801367504,
+          "per_request_tps": 234.902900683752,
+          "ttft_mean_s": 0.06341845799988732
+        },
+        {
+          "concurrency": 4,
+          "wall_s": 1.3570868330007215,
+          "total_output_tokens": 1024.0,
+          "aggregate_tps": 754.5574646360566,
+          "per_request_tps": 188.63936615901414,
+          "ttft_mean_s": 0.11778264575013964
+        },
+        {
+          "concurrency": 8,
+          "wall_s": 2.5230713329992795,
+          "total_output_tokens": 2048.0,
+          "aggregate_tps": 811.7091154792906,
+          "per_request_tps": 101.46363943491133,
+          "ttft_mean_s": 0.6612966302501491
+        }
+      ]
+    }
+  ]
+}

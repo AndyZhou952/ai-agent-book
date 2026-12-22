@@ -1,6 +1,6 @@
 # 学习笔记
 
-笔记默认在 `study-notes` 分支维护。每章使用两个直接阅读的文件：`answers.md` 汇总完整题目与整理版答案，`highlights.md` 汇总重点。所有整理说明统一放在 [editing-notes.md](editing-notes.md)。
+笔记默认在 `study-notes` 分支维护。每章的思考题与重点分别放在 `answers.md` 和 `highlights.md`，实验报告放在 `experiments/`；所有整理说明统一放在 [editing-notes.md](editing-notes.md)。
 
 ## 存放方式
 
@@ -9,6 +9,7 @@ notes/
   chapter-01/
     answers.md        本章全部题目与整理版答案
     highlights.md     本章全部重点摘记
+    experiments/      本章实验报告
     raw/              不修改内容的原始转写文字
     freeform/         独立存放的长段笔记、手写转写
     attachments/      原始图片、扫描件等附件
@@ -20,6 +21,8 @@ notes/
 ```
 
 实际收到内容时才创建相应章节或目录。跨章笔记放 `cross-chapter/`；无法定位的输入先放 `inbox/`。
+
+实验报告放在对应章节的 `experiments/` 下，文件名使用实验编号和主题。报告正文用英文，结尾的 takeaway 可用中英对照。
 
 ## 阅读文件的格式
 
@@ -64,6 +67,7 @@ notes/
 
 ## 笔记索引
 
-| 章节 | 思考题与答案 | 重点 |
-|---|---|---|
-| 第一章 | [10 道思考题](chapter-01/answers.md) | [Agent 与 Harness](chapter-01/highlights.md) |
+| 章节 | 思考题与答案 | 重点 | 实验报告 |
+|---|---|---|---|
+| 第一章 | [10 道思考题](chapter-01/answers.md) | [Agent 与 Harness](chapter-01/highlights.md) | — |
+| 第二章 | — | — | [实验 2-1 · Local LLM Serving](chapter-02/experiments/2-1-local-llm-serving.md) |

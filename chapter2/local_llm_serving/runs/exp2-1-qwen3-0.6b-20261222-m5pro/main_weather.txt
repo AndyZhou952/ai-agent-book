@@ -1,0 +1,37 @@
+2026-12-22 10:25:15,900 - __main__ - INFO - Initializing on Darwin with ollama
+2026-12-22 10:25:16,059 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-12-22 10:25:16,060 - __main__ - INFO - Using Ollama model: qwen3:0.6b
+2026-12-22 10:25:16,069 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-12-22 10:25:16,069 - ollama_native - INFO - ✅ Connected to Ollama with model: qwen3:0.6b
+2026-12-22 10:25:16,221 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+============================================================
+🚀 Universal Tool Calling Agent
+============================================================
+
+⚙️  Initializing agent...
+✅ Agent ready! Using ollama backend
+
+============================================================
+TASK EXECUTION
+============================================================
+
+📋 Task: What is the current temperature in Vancouver?
+------------------------------------------------------------
+
+⏳ Processing (streaming)...
+
+🧠 Thinking: [90mOkay[0m[90m,[0m[90m the[0m[90m user[0m[90m is[0m[90m asking[0m[90m for[0m[90m the[0m[90m current[0m[90m temperature[0m[90m in[0m[90m Vancouver[0m[90m.[0m[90m Let[0m[90m me[0m[90m check[0m[90m the[0m[90m tools[0m[90m available[0m[90m.[0m[90m There[0m[90m's[0m[90m a[0m[90m function[0m[90m called[0m[90m get[0m[90m_current[0m[90m_temperature[0m[90m.[0m[90m It[0m[90m requires[0m[90m the[0m[90m location[0m[90m and[0m[90m unit[0m[90m.[0m[90m The[0m[90m location[0m[90m is[0m[90m Vancouver[0m[90m,[0m[90m and[0m[90m the[0m[90m unit[0m[90m is[0m[90m specified[0m[90m by[0m[90m the[0m[90m user[0m[90m.[0m[90m Since[0m[90m they[0m[90m didn[0m[90m't[0m[90m mention[0m[90m a[0m[90m unit[0m[90m,[0m[90m I[0m[90m'll[0m[90m default[0m[90m to[0m[90m Celsius[0m[90m.[0m[90m So[0m[90m I[0m[90m need[0m[90m to[0m[90m call[0m[90m the[0m[90m function[0m[90m with[0m[90m location[0m[90m "[0m[90mV[0m[90mancouver[0m[90m"[0m[90m and[0m[90m unit[0m[90m "[0m[90mc[0m[90melsius[0m[90m".[0m[90m Wait[0m[90m,[0m[90m but[0m[90m the[0m[90m user[0m[90m might[0m[90m want[0m[90m Fahrenheit[0m[90m,[0m[90m but[0m[90m they[0m[90m didn[0m[90m't[0m[90m specify[0m[90m.[0m[90m The[0m[90m tool[0m[90m's[0m[90m enum[0m[90m includes[0m[90m both[0m[90m,[0m[90m so[0m[90m maybe[0m[90m I[0m[90m should[0m[90m include[0m[90m both[0m[90m options[0m[90m.[0m[90m But[0m[90m the[0m[90m question[0m[90m is[0m[90m in[0m[90m Vancouver[0m[90m,[0m[90m and[0m[90m the[0m[90m default[0m[90m is[0m[90m Celsius[0m[90m.[0m[90m Let[0m[90m me[0m[90m make[0m[90m sure[0m[90m the[0m[90m function[0m[90m is[0m[90m called[0m[90m correctly[0m[90m.
+[0m2026-12-22 10:25:16,824 - ollama_native - INFO - Executing tool: get_current_temperature with args: {'location': 'Vancouver', 'unit': 'celsius'}
+2026-12-22 10:25:19,010 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+
+
+🔧 Tool Calls:
+  → get_current_temperature: {'location': 'Vancouver', 'unit': 'celsius'}
+    ✓ {"location": "Vancouver, Canada", "temperature": 0.2, "unit": "\u00b0C", "conditions": "clear sky", "humidity": 88, "wind_speed": 5.8, "wind_unit": "km/h", "coordinates": {"latitude": 49.24966, "longitude": -123.11934}, "timestamp": "2026-12-21T19:15", "source": "Open-Meteo"}
+[90mOkay[0m[90m,[0m[90m so[0m[90m the[0m[90m user[0m[90m asked[0m[90m for[0m[90m the[0m[90m current[0m[90m temperature[0m[90m in[0m[90m Vancouver[0m[90m.[0m[90m I[0m[90m called[0m[90m the[0m[90m get[0m[90m_current[0m[90m_temperature[0m[90m function[0m[90m with[0m[90m Vancouver[0m[90m and[0m[90m Celsius[0m[90m.[0m[90m The[0m[90m response[0m[90m came[0m[90m back[0m[90m with[0m[90m the[0m[90m temperature[0m[90m as[0m[90m [0m[90m0[0m[90m.[0m[90m2[0m[90m°C[0m[90m.[0m[90m Now[0m[90m I[0m[90m need[0m[90m to[0m[90m present[0m[90m this[0m[90m information[0m[90m clearly[0m[90m.
+
+[0m[90mFirst[0m[90m,[0m[90m I[0m[90m'll[0m[90m state[0m[90m the[0m[90m temperature[0m[90m and[0m[90m the[0m[90m unit[0m[90m.[0m[90m Then[0m[90m mention[0m[90m the[0m[90m conditions[0m[90m like[0m[90m clear[0m[90m sky[0m[90m and[0m[90m humidity[0m[90m.[0m[90m Also[0m[90m,[0m[90m include[0m[90m the[0m[90m coordinates[0m[90m for[0m[90m reference[0m[90m.[0m[90m The[0m[90m timestamp[0m[90m is[0m[90m from[0m[90m December[0m[90m [0m[90m2[0m[90m1[0m[90m,[0m[90m [0m[90m2[0m[90m0[0m[90m2[0m[90m6[0m[90m,[0m[90m at[0m[90m [0m[90m1[0m[90m9[0m[90m:[0m[90m1[0m[90m5[0m[90m.[0m[90m Make[0m[90m sure[0m[90m to[0m[90m format[0m[90m it[0m[90m in[0m[90m a[0m[90m user[0m[90m-friendly[0m[90m way[0m[90m without[0m[90m any[0m[90m markdown[0m[90m.[0m[90m Let[0m[90m me[0m[90m check[0m[90m if[0m[90m all[0m[90m the[0m[90m details[0m[90m are[0m[90m included[0m[90m and[0m[90m if[0m[90m there[0m[90m's[0m[90m any[0m[90m additional[0m[90m info[0m[90m needed[0m[90m.[0m[90m Looks[0m[90m good[0m[90m.[0m[90m Alright[0m[90m,[0m[90m time[0m[90m to[0m[90m put[0m[90m it[0m[90m all[0m[90m together[0m[90m.
+[0m
+
+🤖 Assistant: The current temperature in Vancouver, Canada, is **0.2°C** with clear sky conditions and 88% humidity. The wind speed is 5.8 km/h. For more details, you can refer to the Open-Meteo source data.
+----------------------------------------
