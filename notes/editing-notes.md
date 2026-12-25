@@ -141,3 +141,14 @@
 **生成说明**
 
 报告根据本次真实运行结果整理，不是对书稿的复述。临时安装的 Ollama、Python 虚拟环境、tokenizer 缓存和拉取的模型已清理，保留运行证据与 benchmark 输出。数据来自单机、单模型的一次运行；吞吐、TTFT 和工具选择行为不外推到其他硬件或提示词。
+
+### 实验 2-4 · Prompt Engineering Ablation on τ-bench
+
+- 记录日期：2026-12-25（Asia/Taipei）
+- 报告：[2-4-prompt-engineering.md](chapter-02/experiments/2-4-prompt-engineering.md)
+- 实验代码：[prompt-engineering](../chapter2/prompt-engineering/)
+- 正式运行：[exp2-4-kimi-k3-20260730-v7](../chapter2/prompt-engineering/runs/exp2-4-kimi-k3-20260730-v7/comparison.json)
+
+**生成说明**
+
+报告使用仓库中已有的 Kimi K3 正式运行结果，并补充了 τ-bench 框架的结构与样例。本地 `qwen3.5:27b` 只做了可行性检查：模拟用户的 1024 token 输出预算被推理用尽，返回空内容；未形成新的本地 campaign。临时 Ollama、Python 环境、模型副本和 KV cache 已清理。
