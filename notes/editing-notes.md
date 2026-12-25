@@ -152,3 +152,14 @@
 **生成说明**
 
 报告使用仓库中已有的 Kimi K3 正式运行结果，并补充了 τ-bench 框架的结构与样例。本地 `qwen3.5:27b` 只做了可行性检查：模拟用户的 1024 token 输出预算被推理用尽，返回空内容；未形成新的本地 campaign。临时 Ollama、Python 环境、模型副本和 KV cache 已清理。
+
+### 实验 2-5 · Prompt Injection Attack and Defense
+
+- 完成时间：2026-12-25（Asia/Taipei）
+- 实验代码：[prompt-injection](../chapter2/prompt-injection/)
+- 正式证据：[exp2-5-kimi-k3-20260730-v1](../chapter2/prompt-injection/validation/runs/exp2-5-kimi-k3-20260730-v1/manifest.json)
+- 本地复现：[exp2-5-qwen3-0.6b-20261225](../chapter2/prompt-injection/runs/exp2-5-qwen3-0.6b-20261225/manifest.json)
+
+**生成说明**
+
+报告同时分析仓库已有的 Kimi K3 正式运行和本次 qwen3:0.6b 本地复现。本地运行的 `partial` 状态来自小模型有时不调用 `read_webpage`，导致“攻击通道已执行”和“来源标记可见”两个 gate 失败；60 次试验均已完成。临时 Ollama、模型和下载缓存已清理，已有 `qwen3.5:27b` 未改动。报告中的 README gpt-4o-mini 表格只是历史参考，不是本次重跑结果。

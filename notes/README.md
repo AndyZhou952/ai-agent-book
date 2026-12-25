@@ -70,4 +70,4 @@ notes/
 | 章节 | 思考题与答案 | 重点 | 实验报告 |
 |---|---|---|---|
 | 第一章 | [10 道思考题](chapter-01/answers.md) | [Agent 与 Harness](chapter-01/highlights.md) | — |
-| 第二章 | — | — | [实验 2-1 · Local LLM Serving](chapter-02/experiments/2-1-local-llm-serving.md) · [实验 2-4 · Prompt Engineering](chapter-02/experiments/2-4-prompt-engineering.md) |
+| 第二章 | — | — | [实验 2-1 · Local LLM Serving](chapter-02/experiments/2-1-local-llm-serving.md) · [实验 2-4 · Prompt Engineering](chapter-02/experiments/2-4-prompt-engineering.md) · [实验 2-5 · Prompt Injection](chapter-02/experiments/2-5-prompt-injection.md) |
