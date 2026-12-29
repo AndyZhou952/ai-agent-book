@@ -71,4 +71,4 @@ notes/
 |---|---|---|---|
 | 第一章 | [10 道思考题](chapter-01/answers.md) | [Agent 与 Harness](chapter-01/highlights.md) | — |
 | 第二章 | — | — | [实验 2-1 · Local LLM Serving](chapter-02/experiments/2-1-local-llm-serving.md) · [实验 2-4 · Prompt Engineering](chapter-02/experiments/2-4-prompt-engineering.md) · [实验 2-5 · Prompt Injection](chapter-02/experiments/2-5-prompt-injection.md) |
-| 第三章 | — | — | [实验 3-2 · Memory Strategy Comparison](chapter-03/experiments/3-2-memory-strategy-comparison.md) |
+| 第三章 | — | — | [实验 3-2 · Memory Strategy Comparison](chapter-03/experiments/3-2-memory-strategy-comparison.md) · [实验 3-9 & 3-11 · Contextual & Dual-Layer Memory](chapter-03/experiments/3-11-contextual-retrieval-user-memory.md) |

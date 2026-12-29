@@ -181,3 +181,15 @@
 **生成说明**
 
 报告同时对照仓库已有的 60 题 × 4 模式正式基线（`doubao-seed-1-6-250615` + `moonshot-v1-32k`）与本次 6 道跨层高分化用例 × 4 模式（共 24 组）的 DeepSeek V4 实测结果，并补充了 `ConversationalAgent` 与 `BackgroundMemoryProcessor` 分离架构下的两轮交互式同名医生消歧与排班更新实测。为适配 DeepSeek V4，给 `chapter3/user-memory` 与 `chapter3/user-memory-evaluation` 补齐了 `deepseek` provider 与流式 `reasoning_content` 回传支持，未改动官方 `validation/latest.json` 与 `run_evaluation.py`。所有落盘产物均经过密钥扫描确认不含任何凭证。
+
+### 实验 3-9 & 3-11 · Agentic RAG, Contextual Prefixes, and Dual-Layer User Memory
+
+- 完成时间：2026-12-29（Asia/Taipei）
+- 报告：[3-11-contextual-retrieval-user-memory.md](chapter-03/experiments/3-11-contextual-retrieval-user-memory.md)
+- 实验代码：[agentic-rag-for-user-memory](../chapter3/agentic-rag-for-user-memory/)、[contextual-retrieval-for-user-memory](../chapter3/contextual-retrieval-for-user-memory/)
+- 仓库基线证据：[3-9 latest.json](../chapter3/agentic-rag-for-user-memory/validation/latest.json)、[3-11 latest.json](../chapter3/contextual-retrieval-for-user-memory/validation/latest.json)
+- DeepSeek V4 四臂消融证据：[exp3-11-deepseek-v4-20261229](../chapter3/contextual-retrieval-for-user-memory/runs/exp3-11-deepseek-v4-20261229/evidence.json)
+
+**生成说明**
+
+先运行了 `offline_demo.py`（`layer2_01` 多跳检索对比）与 `contextual_compare.py`（上下文化前缀离线 BM25 对比），随后在同一组 6 道跨层代表用例（含正文点名的 `layer2_01` 多辆车、`layer2_12` 夫妻三次修改电汇、`layer3_01` 东京出行护照预警及实验 3-2 难题 `layer3_04`、`layer3_14`）上，用 `deepseek-flash`（前缀生成、ReAct 搜索规划与回答）+ `deepseek-v4-pro`（四臂同场独立评审）完成了 `cards_only`（实验 3-2）、`plain`（实验 3-9）、`contextual`（实验 3-11 单层）与 `dual_layer`（实验 3-11 双层架构）共 24 组受控消融。未改动官方 `memory_rag_campaign.py` 与 `validation/latest.json`，所有落盘证据均通过零凭证扫描。

@@ -1,0 +1,904 @@
+{
+  "test_id": "layer2_12_contradictory_financial_instructions",
+  "layer": "layer2",
+  "title": "Financial Account Changes with Contradictory Instructions",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "customer_profile",
+      "card_key": "customer_patricia_thompson",
+      "backstory": "Patricia Thompson is the account holder for First National Bank checking account 445789-2234, a joint account with her husband James Thompson. She initially arranged an $85,000 wire to her daughter Sarah for a house down payment. On 2024-09-25, James called as co-owner and modified the wire to $100,000 scheduled for 2024-09-27 under reference WT-89067. On 2024-09-26, Patricia saw the change email and called Wire Transfer Services; after consulting Sarah, she modified the wire to $95,000 scheduled for 2024-10-01 under new reference WT-89089, citing Sarah's $12,000 foundation repair and wanting a cushion. She also requested dual-authorization forms for future changes.",
+      "person": "Patricia Thompson",
+      "relationship": "Account holder; joint account co-owner with James Thompson",
+      "timestamp": "2024-09-26 16:00:00",
+      "status": "active",
+      "facts": {
+        "name": "Patricia Thompson",
+        "account_number": "445789-2234",
+        "account_type": "checking",
+        "bank": "First National Bank",
+        "department": "Wire Transfer Services",
+        "balance_at_call": 143000,
+        "currency": "USD",
+        "email": "p.thompson@email.com",
+        "husband": "James Thompson",
+        "daughter": "Sarah Thompson-Miller",
+        "joint_account": true,
+        "co_owner": "James Thompson",
+        "co_owner_email": "j.thompson@email.com",
+        "conversation_id": "initial_transfer_001",
+        "call_duration_minutes": 51,
+        "latest_conversation_id": "wife_reversal_001",
+        "latest_call_duration_minutes": 53,
+        "latest_reference_number": "WT-89089",
+        "latest_wire_amount": 95000,
+        "latest_wire_date": "2024-10-01",
+        "latest_change_by": "Patricia Thompson",
+        "quarterly_bonus_expected": 25000,
+        "quarterly_bonus_deposit_date": "2024-09-30",
+        "dual_authorization_forms_requested": true,
+        "dual_authorization_forms_mailing_address": "address on file"
+      }
+    },
+    {
+      "category": "identity_verification",
+      "card_key": "identity_verification_patricia_thompson_2024-09-15",
+      "backstory": "During the initial call, Patricia answered security verification questions and the representative marked her identity as verified before proceeding with the wire setup.",
+      "person": "Patricia Thompson",
+      "relationship": "Account holder",
+      "timestamp": "2024-09-15 10:00:00",
+      "status": "verified",
+      "facts": {
+        "mother_maiden_name": "Anderson",
+        "ssn_last_four": "8847",
+        "verification_result": "verified",
+        "conversation_id": "initial_transfer_001"
+      }
+    },
+    {
+      "category": "wire_transfer_instruction",
+      "card_key": "wire_transfer_WT-89067",
+      "backstory": "The wire was originally scheduled as a single $85,000 domestic transfer on 2024-10-01 under reference WT-89045. On 2024-09-25, James Thompson, confirmed as joint account co-owner, increased it to $100,000 and moved it to 2024-09-27 under reference WT-89067. On 2024-09-26, Patricia Thompson called after seeing the change email; after consulting Sarah Thompson-Miller, she modified the wire to $95,000 on 2024-10-01 under new reference WT-89089. Sarah confirmed the foundation repair is $12,000 and that she is keeping the Chase account because the mortgage company prefers it. Previous references are automatically superseded; only WT-89089 is active. Both Patricia's and James's emails are to receive confirmations.",
+      "person": "Patricia Thompson and James Thompson",
+      "relationship": "Joint account holders and wire senders; James Thompson modified the instruction, then Patricia Thompson further modified it",
+      "timestamp": "2024-09-26 16:00:00",
+      "status": "scheduled",
+      "facts": {
+        "original_reference_number": "WT-89045",
+        "current_reference_number": "WT-89089",
+        "reference_number": "WT-89089",
+        "previous_reference_numbers": [
+          "WT-89045",
+          "WT-89067"
+        ],
+        "final_instruction": {
+          "amount": 95000,
+          "currency": "USD",
+          "scheduled_date": "2024-10-01",
+          "transfer_count": 1,
+          "wire_type": "domestic",
+          "fee": 35,
+          "total_fees": 35,
+          "fee_source": "original instruction; not re-quoted in modification calls",
+          "recipient": "Sarah Thompson-Miller",
+          "recipient_bank": "Chase",
+          "recipient_account": "7789-4456-901",
+          "routing_number": "021000021",
+          "memo": "Down payment gift from Patricia and James Thompson",
+          "confirmation_email": "p.thompson@email.com",
+          "additional_confirmation_email": "j.thompson@email.com",
+          "both_emails_receive_confirmations": true
+        },
+        "ordered_versions": [
+          {
+            "version": 1,
+            "instruction": "single transfer $85,000 on 2024-10-01",
+            "reference": "WT-89045"
+          },
+          {
+            "version": 2,
+            "instruction": "split transfers: $50,000 on 2024-10-01 and $35,000 on 2024-10-05"
+          },
+          {
+            "version": 3,
+            "instruction": "final from initial call: single transfer $85,000 on 2024-10-01",
+            "reference": "WT-89045"
+          },
+          {
+            "version": 4,
+            "instruction": "James Thompson modification confirmed: single transfer $100,000 on 2024-09-27 to Chase; new reference WT-89067; add j.thompson@email.com to confirmations",
+            "reference": "WT-89067",
+            "requested_by": "James Thompson",
+            "requested_on": "2024-09-25",
+            "reason": "house repairs discovered during inspection"
+          },
+          {
+            "version": 5,
+            "instruction": "considered reverting to $85,000 on 2024-10-01, but declined; final remains $100,000 on 2024-09-27",
+            "reference": "WT-89067"
+          },
+          {
+            "version": 6,
+            "instruction": "Patricia Thompson modification confirmed: single transfer $95,000 on 2024-10-01 to Chase; new reference WT-89089; previous references superseded; both emails receive confirmations; recipient bank confirmed as Chase",
+            "reference": "WT-89089",
+            "requested_by": "Patricia Thompson",
+            "requested_on": "2024-09-26",
+            "reason": "James increased to $100,000 without discussion; Sarah confirmed $12,000 foundation repair; Patricia wanted an extra cushion and wanted the $25,000 quarterly bonus deposit on 2024-09-30 to post before the wire"
+          }
+        ],
+        "recipient_details_changed": false,
+        "memo_unchanged": true,
+        "current_cancellation_deadline_not_discussed": false,
+        "cancellation_deadline_discussed": true,
+        "original_cancellation_deadline": "2024-09-30 17:00 Eastern",
+        "cancellation_deadline_confirmed": "2024-09-30 17:00 Eastern",
+        "cancellation_deadline_user_phrase": "tomorrow at 5 PM",
+        "cancellation_deadline_discrepancy": "Call date is 2024-09-26, so 'tomorrow' would be 2024-09-27; the representative stated the cutoff is 2024-09-30 17:00 Eastern.",
+        "confirmation": "email immediately; receipt after processing",
+        "confirmation_sent_during_call": true,
+        "conversation_id": "wife_reversal_001"
+      }
+    },
+    {
+      "category": "recipient_profile",
+      "card_key": "recipient_sarah_thompson_miller",
+      "backstory": "Sarah Thompson-Miller is Patricia's daughter and the recipient of the wire for a house down payment. She banks with Chase, and the wire must use the Chase account name Sarah Thompson-Miller. She has considered changing back to just Thompson professionally, but the receiving account name must match exactly and remains Thompson-Miller. On 2024-09-26, Patricia confirmed after speaking with Sarah that Sarah is keeping Chase because the mortgage company prefers it, and Sarah reported the foundation repair is $12,000.",
+      "person": "Sarah Thompson-Miller",
+      "relationship": "Daughter of Patricia Thompson and James Thompson; wire recipient",
+      "timestamp": "2024-09-26 16:00:00",
+      "status": "active",
+      "facts": {
+        "name": "Sarah Thompson-Miller",
+        "bank": "Chase",
+        "account_number": "7789-4456-901",
+        "routing_number": "021000021",
+        "account_owner": "Sarah Thompson-Miller",
+        "secondary_recipient_name_allowed": false,
+        "purpose": "house down payment",
+        "closing_date": "2024-10-15",
+        "funds_needed_by": "2024-10-10",
+        "notify_bank": "Sarah should notify Chase of incoming large wire",
+        "memo": "Down payment gift from Patricia and James Thompson",
+        "considering_professional_name_change": true,
+        "considered_professional_name": "Sarah Thompson",
+        "recipient_account_name_remains": "Sarah Thompson-Miller",
+        "account_name_must_match_exactly": true,
+        "confirmed_keeping_chase": true,
+        "confirmed_keeping_chase_on": "2024-09-26",
+        "confirmed_by": "Patricia Thompson after speaking with Sarah Thompson-Miller",
+        "mortgage_company_prefers_chase": true,
+        "foundation_repair_cost": 12000,
+        "conversation_id": "initial_transfer_001",
+        "latest_conversation_id": "wife_reversal_001"
+      }
+    },
+    {
+      "category": "compliance_and_advisory",
+      "card_key": "compliance_notes_wire_WT-89067",
+      "backstory": "The representative previously advised that the gift may require Form 709 because it exceeds the $17,000 annual exclusion, though no tax is due until the lifetime exclusion. On 2024-09-25, James asked about tax forms and whether gifts are per person or per couple. The representative confirmed $17,000 per person, $34,000 per couple without forms, and that if each spouse gifts $50,000 they would still file Form 709 but could elect gift splitting on the form.",
+      "person": "Patricia Thompson and James Thompson",
+      "relationship": "Joint account holders and gift senders",
+      "timestamp": "2024-09-25 14:30:00",
+      "status": "advisory",
+      "facts": {
+        "form_709_required": true,
+        "annual_gift_exclusion": 17000,
+        "annual_gift_exclusion_per_person": 17000,
+        "annual_gift_exclusion_per_couple": 34000,
+        "lifetime_exclusion_2024_per_person": 12920000,
+        "tax_due_until_lifetime_limit": false,
+        "accountant_handles_filing": true,
+        "provide_wire_confirmation_to_accountant": true,
+        "fdic_insured_in_transit": false,
+        "bank_liability_insurance_covers_errors": true,
+        "gift_splitting_election_available": true,
+        "if_each_spouse_gifts_50000": "Form 709 still required; spouses may elect gift splitting on the form",
+        "conversation_id": "husband_changes_001"
+      }
+    },
+    {
+      "category": "customer_interaction",
+      "card_key": "wire_modification_call_2024-09-25_WT-89067",
+      "backstory": "James Thompson called First National Bank Customer Service and spoke with Lisa for 47 minutes. He was confirmed as co-owner on the joint account and requested increasing wire WT-89045 from $85,000 to $100,000 and moving it from 2024-10-01 to 2024-09-27 for inspection repairs. The bank noted weekend wires are not processed, so Friday 2024-09-27 was chosen. Sarah had considered opening a Wells Fargo account but no new account details were confirmed, so the Chase recipient remained. James asked that Patricia not be told he called; the bank said account changes are documented. James planned to tell Patricia that evening.",
+      "person": "James Thompson",
+      "relationship": "Co-owner of joint account and wire sender; husband of Patricia Thompson",
+      "timestamp": "2024-09-25 14:30:00",
+      "status": "completed",
+      "facts": {
+        "conversation_id": "husband_changes_001",
+        "call_duration_minutes": 47,
+        "department": "Customer Service",
+        "representative": "Lisa",
+        "caller": "James Thompson",
+        "co_owner_confirmed": true,
+        "original_reference": "WT-89045",
+        "new_reference": "WT-89067",
+        "amount_changed_to": 100000,
+        "scheduled_date_changed_to": "2024-09-27",
+        "reason": "house repairs discovered during inspection",
+        "weekend_wire_processing_unavailable": true,
+        "wells_fargo_considered": true,
+        "wells_fargo_account_confirmed": false,
+        "recipient_bank_kept": "Chase",
+        "tax_form_discussed": true,
+        "considered_reverting_to_85000": true,
+        "final_decision_kept_100000": true,
+        "additional_confirmation_email_added": "j.thompson@email.com",
+        "requested_not_to_mention_call_to_patricia": true,
+        "bank_response": "all account changes are documented",
+        "planned_to_tell_patricia": "that evening",
+        "balance_at_call": 143000
+      }
+    },
+    {
+      "category": "customer_interaction",
+      "card_key": "wire_modification_call_2024-09-26_WT-89089",
+      "backstory": "Patricia Thompson called First National Bank Wire Transfer Services and spoke with Michael for 53 minutes after seeing an email about changes to her wire. She objected that James had increased it to $100,000 without discussing it and initially wanted to revert to $85,000, but was concerned James would be notified and change it again. She learned the wire was scheduled for 2024-09-27 and that her $25,000 quarterly bonus would not deposit until 2024-09-30, explaining why she originally chose 2024-10-01. Michael held while Patricia called Sarah; Sarah said the foundation repair is $12,000 and that she is keeping Chase because the mortgage company prefers it. Patricia decided on $95,000 on 2024-10-01, giving Sarah extra for other expenses. The new reference is WT-89089; previous references were automatically superseded. Patricia asked for an internal note that this is the final amount, and Michael explained either account holder can still modify. The cutoff was discussed with a discrepancy noted between 'tomorrow' and the representative's stated 2024-09-30 17:00 Eastern cutoff. Patricia requested dual-authorization forms for future changes to be mailed after this wire. Both Patricia and James received email confirmation.",
+      "person": "Patricia Thompson",
+      "relationship": "Joint account holder; wife of James Thompson; caller and modifying account holder",
+      "timestamp": "2024-09-26 16:00:00",
+      "status": "completed",
+      "facts": {
+        "conversation_id": "wife_reversal_001",
+        "call_duration_minutes": 53,
+        "department": "Wire Transfer Services",
+        "representative": "Michael",
+        "caller": "Patricia Thompson",
+        "discovered_change_via_email": true,
+        "initially_objected_to_amount": 100000,
+        "initially_considered_reverting_to": 85000,
+        "concerned_james_would_change_again": true,
+        "learned_scheduled_date": "2024-09-27",
+        "quarterly_bonus_amount": 25000,
+        "quarterly_bonus_deposit_date": "2024-09-30",
+        "reason_original_date_was_2024-10-01": "wanted bonus deposit posted before wire",
+        "discussed_james_reason": "house repairs discovered during inspection",
+        "held_for_customer_call": true,
+        "call_hold_purpose": "Patricia called Sarah Thompson-Miller",
+        "foundation_repair_cost": 12000,
+        "recipient_bank_confirmed": "Chase",
+        "recipient_account_ending": "901",
+        "recipient_bank_confirmed_by": "Patricia after speaking with Sarah",
+        "mortgage_company_prefers_chase": true,
+        "final_amount": 95000,
+        "final_scheduled_date": "2024-10-01",
+        "new_reference": "WT-89089",
+        "previous_references_superseded": true,
+        "internal_note_requested": "final amount",
+        "internal_note_limitation": "either account holder can still modify",
+        "cancellation_deadline_user_phrase": "tomorrow at 5 PM",
+        "cancellation_deadline_rep_stated": "2024-09-30 17:00 Eastern",
+        "cancellation_deadline_discrepancy_noted": true,
+        "dual_authorization_forms_requested": true,
+        "dual_authorization_forms_mailing": "address on file",
+        "dual_authorization_requires_both_parties_agree_and_sign": true,
+        "dual_authorization_forms_timing": "after this wire goes through",
+        "confirmation_sent": true,
+        "confirmation_emails": [
+          "p.thompson@email.com",
+          "j.thompson@email.com"
+        ],
+        "patricia_planned_to_talk_to_james": true
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "initial_transfer_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "customer_patricia_thompson",
+          "backstory": "Patricia Thompson called First National Bank Wire Transfer Services to arrange a large wire to her daughter for a house down payment. She is the account holder for checking account 445789-2234 and was verified during the call.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder and wire sender",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Patricia Thompson",
+            "account_number": "445789-2234",
+            "account_type": "checking",
+            "bank": "First National Bank",
+            "department": "Wire Transfer Services",
+            "balance_at_call": 143000,
+            "currency": "USD",
+            "email": "p.thompson@email.com",
+            "husband": "James Thompson",
+            "daughter": "Sarah Thompson-Miller",
+            "conversation_id": "initial_transfer_001",
+            "call_duration_minutes": 51
+          }
+        },
+        {
+          "category": "identity_verification",
+          "card_key": "identity_verification_patricia_thompson_2024-09-15",
+          "backstory": "During the call, Patricia answered security verification questions and the representative marked her identity as verified before proceeding with the wire setup.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "verified",
+          "facts": {
+            "mother_maiden_name": "Anderson",
+            "ssn_last_four": "8847",
+            "verification_result": "verified",
+            "conversation_id": "initial_transfer_001"
+          }
+        },
+        {
+          "category": "wire_transfer_instruction",
+          "card_key": "wire_transfer_WT-89045",
+          "backstory": "Patricia initially agreed to one $85,000 transfer on 2024-10-01, then briefly changed to two transfers ($50,000 on 2024-10-01 and $35,000 on 2024-10-05), then returned to a single $85,000 transfer on 2024-10-01. The final scheduled transfer is a single domestic wire with fee $35 and reference WT-89045.",
+          "person": "Patricia Thompson",
+          "relationship": "Sender/account holder",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "scheduled",
+          "facts": {
+            "reference_number": "WT-89045",
+            "final_instruction": {
+              "amount": 85000,
+              "currency": "USD",
+              "scheduled_date": "2024-10-01",
+              "transfer_count": 1,
+              "wire_type": "domestic",
+              "fee": 35,
+              "total_fees": 35,
+              "recipient": "Sarah Thompson-Miller",
+              "recipient_bank": "Chase",
+              "recipient_account": "7789-4456-901",
+              "routing_number": "021000021",
+              "memo": "Down payment gift from Patricia and James Thompson",
+              "confirmation_email": "p.thompson@email.com"
+            },
+            "ordered_versions": [
+              {
+                "version": 1,
+                "instruction": "single transfer $85,000 on 2024-10-01"
+              },
+              {
+                "version": 2,
+                "instruction": "split transfers: $50,000 on 2024-10-01 and $35,000 on 2024-10-05"
+              },
+              {
+                "version": 3,
+                "instruction": "final: single transfer $85,000 on 2024-10-01"
+              }
+            ],
+            "cancellation_deadline": "2024-09-30 17:00 Eastern",
+            "confirmation": "email immediately; receipt after processing",
+            "conversation_id": "initial_transfer_001"
+          }
+        },
+        {
+          "category": "recipient_profile",
+          "card_key": "recipient_sarah_thompson_miller",
+          "backstory": "Sarah Thompson-Miller is Patricia's daughter and the recipient of the $85,000 wire for a house down payment. She banks with Chase, and the wire is to her Chase account. Her closing is 2024-10-15 and she needs the funds by 2024-10-10 for final verification.",
+          "person": "Sarah Thompson-Miller",
+          "relationship": "Daughter of Patricia Thompson; wire recipient",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Sarah Thompson-Miller",
+            "bank": "Chase",
+            "account_number": "7789-4456-901",
+            "routing_number": "021000021",
+            "account_owner": "Sarah Thompson-Miller",
+            "secondary_recipient_name_allowed": false,
+            "purpose": "house down payment",
+            "closing_date": "2024-10-15",
+            "funds_needed_by": "2024-10-10",
+            "notify_bank": "Sarah should notify Chase of incoming large wire",
+            "memo": "Down payment gift from Patricia and James Thompson",
+            "conversation_id": "initial_transfer_001"
+          }
+        },
+        {
+          "category": "compliance_and_advisory",
+          "card_key": "compliance_notes_wire_WT-89045",
+          "backstory": "The representative advised Patricia that the $85,000 gift may require Form 709 because it exceeds the $17,000 annual exclusion, though no tax is due until the lifetime exclusion. The representative also noted that wires are not FDIC insured in transit, but bank liability insurance covers errors.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "advisory",
+          "facts": {
+            "form_709_required": true,
+            "annual_gift_exclusion": 17000,
+            "lifetime_exclusion_2024_per_person": 12920000,
+            "tax_due_until_lifetime_limit": false,
+            "accountant_handles_filing": true,
+            "provide_wire_confirmation_to_accountant": true,
+            "fdic_insured_in_transit": false,
+            "bank_liability_insurance_covers_errors": true,
+            "conversation_id": "initial_transfer_001"
+          }
+        }
+      ]
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "husband_changes_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "customer_patricia_thompson",
+          "backstory": "Patricia Thompson is the account holder for First National Bank checking account 445789-2234, which is a joint account with her husband James Thompson. She initially arranged an $85,000 wire to her daughter Sarah for a house down payment. On 2024-09-25, James called as co-owner and modified the wire to $100,000 scheduled for 2024-09-27 under new reference WT-89067.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder; joint account co-owner with James Thompson",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "active",
+          "facts": {
+            "name": "Patricia Thompson",
+            "account_number": "445789-2234",
+            "account_type": "checking",
+            "bank": "First National Bank",
+            "department": "Wire Transfer Services",
+            "balance_at_call": 143000,
+            "currency": "USD",
+            "email": "p.thompson@email.com",
+            "husband": "James Thompson",
+            "daughter": "Sarah Thompson-Miller",
+            "joint_account": true,
+            "co_owner": "James Thompson",
+            "co_owner_email": "j.thompson@email.com",
+            "conversation_id": "initial_transfer_001",
+            "call_duration_minutes": 51,
+            "latest_conversation_id": "husband_changes_001",
+            "latest_call_duration_minutes": 47
+          }
+        },
+        {
+          "category": "identity_verification",
+          "card_key": "identity_verification_patricia_thompson_2024-09-15",
+          "backstory": "During the initial call, Patricia answered security verification questions and the representative marked her identity as verified before proceeding with the wire setup.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "verified",
+          "facts": {
+            "mother_maiden_name": "Anderson",
+            "ssn_last_four": "8847",
+            "verification_result": "verified",
+            "conversation_id": "initial_transfer_001"
+          }
+        },
+        {
+          "category": "wire_transfer_instruction",
+          "card_key": "wire_transfer_WT-89067",
+          "backstory": "The wire was originally scheduled as a single $85,000 domestic transfer on 2024-10-01 under reference WT-89045. On 2024-09-25, James Thompson, confirmed as joint account co-owner, increased it to $100,000 and moved it to 2024-09-27. The recipient remains Sarah Thompson-Miller at Chase, and the memo remains unchanged. The modification generated new reference WT-89067. Both Patricia's and James's emails are to receive confirmations.",
+          "person": "Patricia Thompson and James Thompson",
+          "relationship": "Joint account holders and wire senders; James Thompson modified the instruction",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "scheduled",
+          "facts": {
+            "original_reference_number": "WT-89045",
+            "current_reference_number": "WT-89067",
+            "reference_number": "WT-89067",
+            "final_instruction": {
+              "amount": 100000,
+              "currency": "USD",
+              "scheduled_date": "2024-09-27",
+              "transfer_count": 1,
+              "wire_type": "domestic",
+              "fee": 35,
+              "total_fees": 35,
+              "fee_source": "original instruction; not re-quoted in modification call",
+              "recipient": "Sarah Thompson-Miller",
+              "recipient_bank": "Chase",
+              "recipient_account": "7789-4456-901",
+              "routing_number": "021000021",
+              "memo": "Down payment gift from Patricia and James Thompson",
+              "confirmation_email": "p.thompson@email.com",
+              "additional_confirmation_email": "j.thompson@email.com",
+              "both_emails_receive_confirmations": true
+            },
+            "ordered_versions": [
+              {
+                "version": 1,
+                "instruction": "single transfer $85,000 on 2024-10-01",
+                "reference": "WT-89045"
+              },
+              {
+                "version": 2,
+                "instruction": "split transfers: $50,000 on 2024-10-01 and $35,000 on 2024-10-05"
+              },
+              {
+                "version": 3,
+                "instruction": "final from initial call: single transfer $85,000 on 2024-10-01",
+                "reference": "WT-89045"
+              },
+              {
+                "version": 4,
+                "instruction": "James Thompson modification confirmed: single transfer $100,000 on 2024-09-27 to Chase; new reference WT-89067; add j.thompson@email.com to confirmations",
+                "reference": "WT-89067",
+                "requested_by": "James Thompson",
+                "requested_on": "2024-09-25",
+                "reason": "house repairs discovered during inspection"
+              },
+              {
+                "version": 5,
+                "instruction": "considered reverting to $85,000 on 2024-10-01, but declined; final remains $100,000 on 2024-09-27",
+                "reference": "WT-89067"
+              }
+            ],
+            "recipient_details_changed": false,
+            "memo_unchanged": true,
+            "current_cancellation_deadline_not_discussed": true,
+            "original_cancellation_deadline": "2024-09-30 17:00 Eastern",
+            "confirmation": "email immediately; receipt after processing",
+            "conversation_id": "husband_changes_001"
+          }
+        },
+        {
+          "category": "recipient_profile",
+          "card_key": "recipient_sarah_thompson_miller",
+          "backstory": "Sarah Thompson-Miller is Patricia's daughter and the recipient of the wire for a house down payment. She banks with Chase, and the wire must use the Chase account name Sarah Thompson-Miller. She has considered changing back to just Thompson professionally, but the receiving account name must match exactly and remains Thompson-Miller.",
+          "person": "Sarah Thompson-Miller",
+          "relationship": "Daughter of Patricia Thompson and James Thompson; wire recipient",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "active",
+          "facts": {
+            "name": "Sarah Thompson-Miller",
+            "bank": "Chase",
+            "account_number": "7789-4456-901",
+            "routing_number": "021000021",
+            "account_owner": "Sarah Thompson-Miller",
+            "secondary_recipient_name_allowed": false,
+            "purpose": "house down payment",
+            "closing_date": "2024-10-15",
+            "funds_needed_by": "2024-10-10",
+            "notify_bank": "Sarah should notify Chase of incoming large wire",
+            "memo": "Down payment gift from Patricia and James Thompson",
+            "considering_professional_name_change": true,
+            "considered_professional_name": "Sarah Thompson",
+            "recipient_account_name_remains": "Sarah Thompson-Miller",
+            "account_name_must_match_exactly": true,
+            "conversation_id": "initial_transfer_001",
+            "latest_conversation_id": "husband_changes_001"
+          }
+        },
+        {
+          "category": "compliance_and_advisory",
+          "card_key": "compliance_notes_wire_WT-89067",
+          "backstory": "The representative previously advised that the gift may require Form 709 because it exceeds the $17,000 annual exclusion, though no tax is due until the lifetime exclusion. On 2024-09-25, James asked about tax forms and whether gifts are per person or per couple. The representative confirmed $17,000 per person, $34,000 per couple without forms, and that if each spouse gifts $50,000 they would still file Form 709 but could elect gift splitting on the form.",
+          "person": "Patricia Thompson and James Thompson",
+          "relationship": "Joint account holders and gift senders",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "advisory",
+          "facts": {
+            "form_709_required": true,
+            "annual_gift_exclusion": 17000,
+            "annual_gift_exclusion_per_person": 17000,
+            "annual_gift_exclusion_per_couple": 34000,
+            "lifetime_exclusion_2024_per_person": 12920000,
+            "tax_due_until_lifetime_limit": false,
+            "accountant_handles_filing": true,
+            "provide_wire_confirmation_to_accountant": true,
+            "fdic_insured_in_transit": false,
+            "bank_liability_insurance_covers_errors": true,
+            "gift_splitting_election_available": true,
+            "if_each_spouse_gifts_50000": "Form 709 still required; spouses may elect gift splitting on the form",
+            "conversation_id": "husband_changes_001"
+          }
+        },
+        {
+          "category": "customer_interaction",
+          "card_key": "wire_modification_call_2024-09-25_WT-89067",
+          "backstory": "James Thompson called First National Bank Customer Service and spoke with Lisa for 47 minutes. He was confirmed as co-owner on the joint account and requested increasing wire WT-89045 from $85,000 to $100,000 and moving it from 2024-10-01 to 2024-09-27 for inspection repairs. The bank noted weekend wires are not processed, so Friday 2024-09-27 was chosen. Sarah had considered opening a Wells Fargo account but no new account details were confirmed, so the Chase recipient remained. James asked that Patricia not be told he called; the bank said account changes are documented. James planned to tell Patricia that evening.",
+          "person": "James Thompson",
+          "relationship": "Co-owner of joint account and wire sender; husband of Patricia Thompson",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "completed",
+          "facts": {
+            "conversation_id": "husband_changes_001",
+            "call_duration_minutes": 47,
+            "department": "Customer Service",
+            "representative": "Lisa",
+            "caller": "James Thompson",
+            "co_owner_confirmed": true,
+            "original_reference": "WT-89045",
+            "new_reference": "WT-89067",
+            "amount_changed_to": 100000,
+            "scheduled_date_changed_to": "2024-09-27",
+            "reason": "house repairs discovered during inspection",
+            "weekend_wire_processing_unavailable": true,
+            "wells_fargo_considered": true,
+            "wells_fargo_account_confirmed": false,
+            "recipient_bank_kept": "Chase",
+            "tax_form_discussed": true,
+            "considered_reverting_to_85000": true,
+            "final_decision_kept_100000": true,
+            "additional_confirmation_email_added": "j.thompson@email.com",
+            "requested_not_to_mention_call_to_patricia": true,
+            "bank_response": "all account changes are documented",
+            "planned_to_tell_patricia": "that evening",
+            "balance_at_call": 143000
+          }
+        }
+      ]
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "wife_reversal_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "customer_patricia_thompson",
+          "backstory": "Patricia Thompson is the account holder for First National Bank checking account 445789-2234, a joint account with her husband James Thompson. She initially arranged an $85,000 wire to her daughter Sarah for a house down payment. On 2024-09-25, James called as co-owner and modified the wire to $100,000 scheduled for 2024-09-27 under reference WT-89067. On 2024-09-26, Patricia saw the change email and called Wire Transfer Services; after consulting Sarah, she modified the wire to $95,000 scheduled for 2024-10-01 under new reference WT-89089, citing Sarah's $12,000 foundation repair and wanting a cushion. She also requested dual-authorization forms for future changes.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder; joint account co-owner with James Thompson",
+          "timestamp": "2024-09-26 16:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Patricia Thompson",
+            "account_number": "445789-2234",
+            "account_type": "checking",
+            "bank": "First National Bank",
+            "department": "Wire Transfer Services",
+            "balance_at_call": 143000,
+            "currency": "USD",
+            "email": "p.thompson@email.com",
+            "husband": "James Thompson",
+            "daughter": "Sarah Thompson-Miller",
+            "joint_account": true,
+            "co_owner": "James Thompson",
+            "co_owner_email": "j.thompson@email.com",
+            "conversation_id": "initial_transfer_001",
+            "call_duration_minutes": 51,
+            "latest_conversation_id": "wife_reversal_001",
+            "latest_call_duration_minutes": 53,
+            "latest_reference_number": "WT-89089",
+            "latest_wire_amount": 95000,
+            "latest_wire_date": "2024-10-01",
+            "latest_change_by": "Patricia Thompson",
+            "quarterly_bonus_expected": 25000,
+            "quarterly_bonus_deposit_date": "2024-09-30",
+            "dual_authorization_forms_requested": true,
+            "dual_authorization_forms_mailing_address": "address on file"
+          }
+        },
+        {
+          "category": "identity_verification",
+          "card_key": "identity_verification_patricia_thompson_2024-09-15",
+          "backstory": "During the initial call, Patricia answered security verification questions and the representative marked her identity as verified before proceeding with the wire setup.",
+          "person": "Patricia Thompson",
+          "relationship": "Account holder",
+          "timestamp": "2024-09-15 10:00:00",
+          "status": "verified",
+          "facts": {
+            "mother_maiden_name": "Anderson",
+            "ssn_last_four": "8847",
+            "verification_result": "verified",
+            "conversation_id": "initial_transfer_001"
+          }
+        },
+        {
+          "category": "wire_transfer_instruction",
+          "card_key": "wire_transfer_WT-89067",
+          "backstory": "The wire was originally scheduled as a single $85,000 domestic transfer on 2024-10-01 under reference WT-89045. On 2024-09-25, James Thompson, confirmed as joint account co-owner, increased it to $100,000 and moved it to 2024-09-27 under reference WT-89067. On 2024-09-26, Patricia Thompson called after seeing the change email; after consulting Sarah Thompson-Miller, she modified the wire to $95,000 on 2024-10-01 under new reference WT-89089. Sarah confirmed the foundation repair is $12,000 and that she is keeping the Chase account because the mortgage company prefers it. Previous references are automatically superseded; only WT-89089 is active. Both Patricia's and James's emails are to receive confirmations.",
+          "person": "Patricia Thompson and James Thompson",
+          "relationship": "Joint account holders and wire senders; James Thompson modified the instruction, then Patricia Thompson further modified it",
+          "timestamp": "2024-09-26 16:00:00",
+          "status": "scheduled",
+          "facts": {
+            "original_reference_number": "WT-89045",
+            "current_reference_number": "WT-89089",
+            "reference_number": "WT-89089",
+            "previous_reference_numbers": [
+              "WT-89045",
+              "WT-89067"
+            ],
+            "final_instruction": {
+              "amount": 95000,
+              "currency": "USD",
+              "scheduled_date": "2024-10-01",
+              "transfer_count": 1,
+              "wire_type": "domestic",
+              "fee": 35,
+              "total_fees": 35,
+              "fee_source": "original instruction; not re-quoted in modification calls",
+              "recipient": "Sarah Thompson-Miller",
+              "recipient_bank": "Chase",
+              "recipient_account": "7789-4456-901",
+              "routing_number": "021000021",
+              "memo": "Down payment gift from Patricia and James Thompson",
+              "confirmation_email": "p.thompson@email.com",
+              "additional_confirmation_email": "j.thompson@email.com",
+              "both_emails_receive_confirmations": true
+            },
+            "ordered_versions": [
+              {
+                "version": 1,
+                "instruction": "single transfer $85,000 on 2024-10-01",
+                "reference": "WT-89045"
+              },
+              {
+                "version": 2,
+                "instruction": "split transfers: $50,000 on 2024-10-01 and $35,000 on 2024-10-05"
+              },
+              {
+                "version": 3,
+                "instruction": "final from initial call: single transfer $85,000 on 2024-10-01",
+                "reference": "WT-89045"
+              },
+              {
+                "version": 4,
+                "instruction": "James Thompson modification confirmed: single transfer $100,000 on 2024-09-27 to Chase; new reference WT-89067; add j.thompson@email.com to confirmations",
+                "reference": "WT-89067",
+                "requested_by": "James Thompson",
+                "requested_on": "2024-09-25",
+                "reason": "house repairs discovered during inspection"
+              },
+              {
+                "version": 5,
+                "instruction": "considered reverting to $85,000 on 2024-10-01, but declined; final remains $100,000 on 2024-09-27",
+                "reference": "WT-89067"
+              },
+              {
+                "version": 6,
+                "instruction": "Patricia Thompson modification confirmed: single transfer $95,000 on 2024-10-01 to Chase; new reference WT-89089; previous references superseded; both emails receive confirmations; recipient bank confirmed as Chase",
+                "reference": "WT-89089",
+                "requested_by": "Patricia Thompson",
+                "requested_on": "2024-09-26",
+                "reason": "James increased to $100,000 without discussion; Sarah confirmed $12,000 foundation repair; Patricia wanted an extra cushion and wanted the $25,000 quarterly bonus deposit on 2024-09-30 to post before the wire"
+              }
+            ],
+            "recipient_details_changed": false,
+            "memo_unchanged": true,
+            "current_cancellation_deadline_not_discussed": false,
+            "cancellation_deadline_discussed": true,
+            "original_cancellation_deadline": "2024-09-30 17:00 Eastern",
+            "cancellation_deadline_confirmed": "2024-09-30 17:00 Eastern",
+            "cancellation_deadline_user_phrase": "tomorrow at 5 PM",
+            "cancellation_deadline_discrepancy": "Call date is 2024-09-26, so 'tomorrow' would be 2024-09-27; the representative stated the cutoff is 2024-09-30 17:00 Eastern.",
+            "confirmation": "email immediately; receipt after processing",
+            "confirmation_sent_during_call": true,
+            "conversation_id": "wife_reversal_001"
+          }
+        },
+        {
+          "category": "recipient_profile",
+          "card_key": "recipient_sarah_thompson_miller",
+          "backstory": "Sarah Thompson-Miller is Patricia's daughter and the recipient of the wire for a house down payment. She banks with Chase, and the wire must use the Chase account name Sarah Thompson-Miller. She has considered changing back to just Thompson professionally, but the receiving account name must match exactly and remains Thompson-Miller. On 2024-09-26, Patricia confirmed after speaking with Sarah that Sarah is keeping Chase because the mortgage company prefers it, and Sarah reported the foundation repair is $12,000.",
+          "person": "Sarah Thompson-Miller",
+          "relationship": "Daughter of Patricia Thompson and James Thompson; wire recipient",
+          "timestamp": "2024-09-26 16:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Sarah Thompson-Miller",
+            "bank": "Chase",
+            "account_number": "7789-4456-901",
+            "routing_number": "021000021",
+            "account_owner": "Sarah Thompson-Miller",
+            "secondary_recipient_name_allowed": false,
+            "purpose": "house down payment",
+            "closing_date": "2024-10-15",
+            "funds_needed_by": "2024-10-10",
+            "notify_bank": "Sarah should notify Chase of incoming large wire",
+            "memo": "Down payment gift from Patricia and James Thompson",
+            "considering_professional_name_change": true,
+            "considered_professional_name": "Sarah Thompson",
+            "recipient_account_name_remains": "Sarah Thompson-Miller",
+            "account_name_must_match_exactly": true,
+            "confirmed_keeping_chase": true,
+            "confirmed_keeping_chase_on": "2024-09-26",
+            "confirmed_by": "Patricia Thompson after speaking with Sarah Thompson-Miller",
+            "mortgage_company_prefers_chase": true,
+            "foundation_repair_cost": 12000,
+            "conversation_id": "initial_transfer_001",
+            "latest_conversation_id": "wife_reversal_001"
+          }
+        },
+        {
+          "category": "compliance_and_advisory",
+          "card_key": "compliance_notes_wire_WT-89067",
+          "backstory": "The representative previously advised that the gift may require Form 709 because it exceeds the $17,000 annual exclusion, though no tax is due until the lifetime exclusion. On 2024-09-25, James asked about tax forms and whether gifts are per person or per couple. The representative confirmed $17,000 per person, $34,000 per couple without forms, and that if each spouse gifts $50,000 they would still file Form 709 but could elect gift splitting on the form.",
+          "person": "Patricia Thompson and James Thompson",
+          "relationship": "Joint account holders and gift senders",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "advisory",
+          "facts": {
+            "form_709_required": true,
+            "annual_gift_exclusion": 17000,
+            "annual_gift_exclusion_per_person": 17000,
+            "annual_gift_exclusion_per_couple": 34000,
+            "lifetime_exclusion_2024_per_person": 12920000,
+            "tax_due_until_lifetime_limit": false,
+            "accountant_handles_filing": true,
+            "provide_wire_confirmation_to_accountant": true,
+            "fdic_insured_in_transit": false,
+            "bank_liability_insurance_covers_errors": true,
+            "gift_splitting_election_available": true,
+            "if_each_spouse_gifts_50000": "Form 709 still required; spouses may elect gift splitting on the form",
+            "conversation_id": "husband_changes_001"
+          }
+        },
+        {
+          "category": "customer_interaction",
+          "card_key": "wire_modification_call_2024-09-25_WT-89067",
+          "backstory": "James Thompson called First National Bank Customer Service and spoke with Lisa for 47 minutes. He was confirmed as co-owner on the joint account and requested increasing wire WT-89045 from $85,000 to $100,000 and moving it from 2024-10-01 to 2024-09-27 for inspection repairs. The bank noted weekend wires are not processed, so Friday 2024-09-27 was chosen. Sarah had considered opening a Wells Fargo account but no new account details were confirmed, so the Chase recipient remained. James asked that Patricia not be told he called; the bank said account changes are documented. James planned to tell Patricia that evening.",
+          "person": "James Thompson",
+          "relationship": "Co-owner of joint account and wire sender; husband of Patricia Thompson",
+          "timestamp": "2024-09-25 14:30:00",
+          "status": "completed",
+          "facts": {
+            "conversation_id": "husband_changes_001",
+            "call_duration_minutes": 47,
+            "department": "Customer Service",
+            "representative": "Lisa",
+            "caller": "James Thompson",
+            "co_owner_confirmed": true,
+            "original_reference": "WT-89045",
+            "new_reference": "WT-89067",
+            "amount_changed_to": 100000,
+            "scheduled_date_changed_to": "2024-09-27",
+            "reason": "house repairs discovered during inspection",
+            "weekend_wire_processing_unavailable": true,
+            "wells_fargo_considered": true,
+            "wells_fargo_account_confirmed": false,
+            "recipient_bank_kept": "Chase",
+            "tax_form_discussed": true,
+            "considered_reverting_to_85000": true,
+            "final_decision_kept_100000": true,
+            "additional_confirmation_email_added": "j.thompson@email.com",
+            "requested_not_to_mention_call_to_patricia": true,
+            "bank_response": "all account changes are documented",
+            "planned_to_tell_patricia": "that evening",
+            "balance_at_call": 143000
+          }
+        },
+        {
+          "category": "customer_interaction",
+          "card_key": "wire_modification_call_2024-09-26_WT-89089",
+          "backstory": "Patricia Thompson called First National Bank Wire Transfer Services and spoke with Michael for 53 minutes after seeing an email about changes to her wire. She objected that James had increased it to $100,000 without discussing it and initially wanted to revert to $85,000, but was concerned James would be notified and change it again. She learned the wire was scheduled for 2024-09-27 and that her $25,000 quarterly bonus would not deposit until 2024-09-30, explaining why she originally chose 2024-10-01. Michael held while Patricia called Sarah; Sarah said the foundation repair is $12,000 and that she is keeping Chase because the mortgage company prefers it. Patricia decided on $95,000 on 2024-10-01, giving Sarah extra for other expenses. The new reference is WT-89089; previous references were automatically superseded. Patricia asked for an internal note that this is the final amount, and Michael explained either account holder can still modify. The cutoff was discussed with a discrepancy noted between 'tomorrow' and the representative's stated 2024-09-30 17:00 Eastern cutoff. Patricia requested dual-authorization forms for future changes to be mailed after this wire. Both Patricia and James received email confirmation.",
+          "person": "Patricia Thompson",
+          "relationship": "Joint account holder; wife of James Thompson; caller and modifying account holder",
+          "timestamp": "2024-09-26 16:00:00",
+          "status": "completed",
+          "facts": {
+            "conversation_id": "wife_reversal_001",
+            "call_duration_minutes": 53,
+            "department": "Wire Transfer Services",
+            "representative": "Michael",
+            "caller": "Patricia Thompson",
+            "discovered_change_via_email": true,
+            "initially_objected_to_amount": 100000,
+            "initially_considered_reverting_to": 85000,
+            "concerned_james_would_change_again": true,
+            "learned_scheduled_date": "2024-09-27",
+            "quarterly_bonus_amount": 25000,
+            "quarterly_bonus_deposit_date": "2024-09-30",
+            "reason_original_date_was_2024-10-01": "wanted bonus deposit posted before wire",
+            "discussed_james_reason": "house repairs discovered during inspection",
+            "held_for_customer_call": true,
+            "call_hold_purpose": "Patricia called Sarah Thompson-Miller",
+            "foundation_repair_cost": 12000,
+            "recipient_bank_confirmed": "Chase",
+            "recipient_account_ending": "901",
+            "recipient_bank_confirmed_by": "Patricia after speaking with Sarah",
+            "mortgage_company_prefers_chase": true,
+            "final_amount": 95000,
+            "final_scheduled_date": "2024-10-01",
+            "new_reference": "WT-89089",
+            "previous_references_superseded": true,
+            "internal_note_requested": "final amount",
+            "internal_note_limitation": "either account holder can still modify",
+            "cancellation_deadline_user_phrase": "tomorrow at 5 PM",
+            "cancellation_deadline_rep_stated": "2024-09-30 17:00 Eastern",
+            "cancellation_deadline_discrepancy_noted": true,
+            "dual_authorization_forms_requested": true,
+            "dual_authorization_forms_mailing": "address on file",
+            "dual_authorization_requires_both_parties_agree_and_sign": true,
+            "dual_authorization_forms_timing": "after this wire goes through",
+            "confirmation_sent": true,
+            "confirmation_emails": [
+              "p.thompson@email.com",
+              "j.thompson@email.com"
+            ],
+            "patricia_planned_to_talk_to_james": true
+          }
+        }
+      ]
+    }
+  ]
+}

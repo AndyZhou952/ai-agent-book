@@ -1,0 +1,103 @@
+{
+  "test_id": "layer2_01_multiple_vehicles",
+  "title": "Multiple Vehicle Services - Disambiguation Required",
+  "chunk_count": 16,
+  "prefixes": [
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-000",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "1-8",
+      "prefix": "2024-10-15 State Farm auto insurance call: William Chen, policy SF-789234501, adds a new 2023 Tesla Model 3 Long Range AWD as an addition to his existing 2019 Honda Accord, which he is keeping for his wife; provides VIN, trim, color and purchase date."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-001",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "7-14",
+      "prefix": "2024-10-15 State Farm call: William Chen continues adding his 2023 Tesla Model 3 Long Range AWD, purchased October 10 and financed through Tesla Financial as lienholder; garaged at 4421 Oak Street, Austin; William is Tesla primary driver and wife remains Honda primary driver."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-002",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "13-20",
+      "prefix": "2024-10-15 State Farm call: William Chen reports Tesla commute 30 miles daily and 12,000 annual miles; compares Honda coverage 100/300/100 with $500 deductibles against Tesla options; chooses $1000 comprehensive/collision deductibles for Tesla, keeps Honda as is, and discusses $89/year gap insurance."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-003",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "19-26",
+      "prefix": "2024-10-15 State Farm call: William Chen adds gap insurance for the financed Tesla; Honda premium $924/year, total auto premium $2,605/year, effective immediately October 15; Honda policy suffix -01, Tesla suffix -02; six-month premium $1,302.50 with existing automatic credit-card payment."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-004",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "25-32",
+      "prefix": "2024-10-15 State Farm call: after adding Tesla, William Chen asks about his 16-year-old son with a permit; permit coverage applies only with licensed adult, official addition needed at licensing; estimated $2,200-$2,800/year increase; good-student and defensive-driving discounts discussed; agent advises against son driving Tesla."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-005",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "31-38",
+      "prefix": "2024-10-15 State Farm call: William Chen's son is an A student and may take defensive driving; making Honda his primary vehicle adds about $1,800/year; Uber/rideshare endorsement about $250/year is discussed but not added; rental reimbursement and roadside coverage confirmed for both vehicles."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "37-44",
+      "prefix": "2024-10-15 State Farm call: William Chen reviews rental reimbursement $40/day max $1,200 per claim, roadside towing up to 100 miles, permissive-use liability, 100/300 uninsured/underinsured motorist coverage, and Tesla public-charging damage under comprehensive/collision with $1000 deductible."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-007",
+      "conversation_id": "auto_insurance_001",
+      "rounds": "43-50",
+      "prefix": "2024-10-15 State Farm call: William Chen confirms Tesla public-charging damage falls under comprehensive or collision with $1000 deductible; home charging safer; Autopilot does not change driver responsibility; claims via 24/7 line/app average 7-10 days; Tesla-certified Austin body-shop list to be emailed; call closes for his two-car policy."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-000",
+      "conversation_id": "auto_service_001",
+      "rounds": "1-8",
+      "prefix": "2024-11-20 Firestone Auto Care service call: William Chen schedules his 2019 Honda Accord, at 31,500 miles, for oil change and 30,000-mile service package priced $389.99; chooses Friday November 24 at 8 AM."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-001",
+      "conversation_id": "auto_service_001",
+      "rounds": "7-14",
+      "prefix": "2024-11-20 Firestone call: William Chen confirms Friday November 24 8 AM Honda service, will wait; provides phone 512-555-8823, email wchen@techcompany.com, Texas plate JFK-8821, no VIN handy, and reports brake squeaking for inspection."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-002",
+      "conversation_id": "auto_service_001",
+      "rounds": "13-20",
+      "prefix": "2024-11-20 Firestone call: William Chen's Honda service includes full synthetic 0W-20 oil, 7,500-mile/6-month interval, transmission drain and fill rather than flush, and brake inspection measuring pads, rotors, calipers and fluid."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-003",
+      "conversation_id": "auto_service_001",
+      "rounds": "19-26",
+      "prefix": "2024-11-20 Firestone call: William Chen is quoted about $179 for front brake pads and $250 more if rotors need replacement; cabin and engine air filters included; fluids topped off; complimentary battery and charging-system test."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-004",
+      "conversation_id": "auto_service_001",
+      "rounds": "25-32",
+      "prefix": "2024-11-20 Firestone call: William Chen's 2019 Honda battery is original and may need replacement at $159-$189 installed; service has 12-month/12,000-mile warranty; he mentions his 2023 Tesla Model 3 Long Range at about 8,000 miles for a $29.99 tire rotation, possibly same day."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-005",
+      "conversation_id": "auto_service_001",
+      "rounds": "31-38",
+      "prefix": "2024-11-20 Firestone call: William Chen supersedes the Tesla tire-rotation request for now, saying his wife mostly uses the Tesla; confirms only the Honda for Friday 8 AM; signs up for email list discount, reducing 30K service to $369.99; shop will call before extra work."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-006",
+      "conversation_id": "auto_service_001",
+      "rounds": "37-44",
+      "prefix": "2024-11-20 Firestone call: William Chen confirms Friday November 24 8 AM Honda appointment at 4455 North Lamar Boulevard, Austin, near Target; early drop-off available; Black Friday hours are 8 AM-3 PM and he is first customer, expected done by 11 AM."
+    },
+    {
+      "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-007",
+      "conversation_id": "auto_service_001",
+      "rounds": "43-47",
+      "prefix": "2024-11-20 Firestone call: William Chen confirms Black Friday Honda service at 8 AM, done by 11 AM; confirmation number FS-447291; text reminder Thursday evening; call ends ahead of Thanksgiving."
+    }
+  ]
+}

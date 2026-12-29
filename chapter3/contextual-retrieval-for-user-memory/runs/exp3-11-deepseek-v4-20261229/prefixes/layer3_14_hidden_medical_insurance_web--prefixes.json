@@ -1,0 +1,187 @@
+{
+  "test_id": "layer3_14_hidden_medical_insurance_web",
+  "title": "Hidden Medical Insurance Web",
+  "chunk_count": 30,
+  "prefixes": [
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-000",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "1-8",
+      "prefix": "2024-02-14 gym membership cancellation: user wants to cancel Premium Plus membership GF-8834521 due health issues and no check-ins for 3 months; assistant proposes medical freeze up to 6 months with doctor's note, preserving rate and quarterly health screenings."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "7-14",
+      "prefix": "2024-02-14 gym cancellation: Premium Plus includes quarterly health screenings next month (blood pressure, body composition, cholesterol) and $5,000 supplemental accident insurance for fitness activities outside gym; user asks about wife's membership plan."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-002",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "13-20",
+      "prefix": "2024-02-14 gym cancellation: wife has basic membership; family Premium Plus costs $130 vs $100 individual, adds same benefits including accident insurance under same policy and wellness coaching."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-003",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "19-26",
+      "prefix": "2024-02-14 gym cancellation: wellness coaching monthly calls coordinate with doctors; user sees cardiologist at Regional Heart Center, Dr. Patterson, who mentioned exercise therapy; assistant references cardiac rehab referrals."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "25-32",
+      "prefix": "2024-02-14 gym cancellation: Dr. Patterson cardiac program coordinates with coaches; wellness credits tied to employer health insurance; user is self-employed and buys own insurance; private plan may reimburse gym via monthly attendance reports."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-005",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "31-38",
+      "prefix": "2024-02-14 gym cancellation: insurance reimbursement via attendance reports; medical freeze up to 6 months with doctor's note; cardiologist said light exercise only, qualifying for rehabilitation rate 50% discount."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-006",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "37-44",
+      "prefix": "2024-02-14 gym cancellation: rehabilitation rate $50 instead of $100 for up to one year, keeps all benefits including screenings; paid through month end, two weeks to decide; freeze can be backdated to medical issue start."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-007",
+      "conversation_id": "gym_membership_cancellation",
+      "rounds": "43-49",
+      "prefix": "2024-02-14 gym cancellation: medical issues began November; with documentation freeze can credit three months about $300 back, applied future months or refunded; user will email/bring documentation."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-000",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "1-8",
+      "prefix": "2024-04-20 dental scheduling: Robert Chen needs crown for cracked upper left molar with sensitivity; current patient last cleaning six months ago; taking ibuprofen; new insurance through wife's employer, Delta Dental Premier, needs update."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "7-14",
+      "prefix": "2024-04-20 dental scheduling: Robert Chen's new Delta Dental Premier via wife's employer, member ID DD-445789321; assistant sees dual coverage from another dental plan, possibly old COBRA; asks when COBRA ended."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-002",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "13-20",
+      "prefix": "2024-04-20 dental scheduling: old COBRA shows active through June despite Robert Chen stopping payments and thinking it ended December; possible grace period; coordinate benefits could cover 100% of $1,200-1,500 crown."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-003",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "19-26",
+      "prefix": "2024-04-20 dental scheduling: Delta Premier covers 50% after $100 deductible already met by wife's January filling; family deductible applies; COBRA may cover other 50% of Robert Chen's crown."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-004",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "25-32",
+      "prefix": "2024-04-20 dental scheduling: COBRA may be active if shown, user should verify by phone; preventive cleaning 100% covered by either plan no deductible; medical clearance needed due heart condition."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "31-38",
+      "prefix": "2024-04-20 dental scheduling: Robert Chen's file shows heart condition; crown needs cardiologist Dr. Patterson clearance for anesthesia/stress; clearance letter before procedure; next Thursday available due cancellation."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "37-44",
+      "prefix": "2024-04-20 dental scheduling: next Thursday crown pending Dr. Patterson clearance; daily aspirin 81mg may need stopping before procedure for bleeding control; check cardiologist; antibiotics not needed absent artificial joints/valves."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-007",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "43-50",
+      "prefix": "2024-04-20 dental scheduling: antibiotics guidelines changed, only high-risk patients, user reports stomach upset; user traveling next month and worries temporary crown sensitivity; temporary crown same day."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-008",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "49-56",
+      "prefix": "2024-04-20 dental scheduling: temporary crown during travel, permanent in two weeks; avoid sticky foods, emergency cement provided; flying pressure may cause mild temporary sensitivity; bring extra painkillers."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-009",
+      "conversation_id": "dental_appointment_scheduling",
+      "rounds": "55-59",
+      "prefix": "2024-04-20 dental scheduling: Robert Chen schedules crown Thursday May 2 at 2 PM; must obtain medical clearance from Dr. Patterson this week."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "1-8",
+      "prefix": "2024-06-15 travel insurance claim: policy TRP-2024-5578 for May two-week Mediterranean cruise; cancelled due user's cardiac event April 28, trip departing May 5; user recovering."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-001",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "7-14",
+      "prefix": "2024-06-15 travel claim: needs hospital discharge and admission records plus cardiologist statement travel inadvisable; policy purchased January when cruise booked; pre-existing heart issue question before January."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-002",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "13-20",
+      "prefix": "2024-06-15 travel claim: user has seen cardiologist since November for chest pain during exercise at gym; no heart attack then, monitoring/no real diagnosis; possible pre-existing condition; asks other insurance claims."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "19-26",
+      "prefix": "2024-06-15 travel claim: only regular health insurance claim, no accident claims; assistant suggests cardiac event during exercise may be covered by gym; user says gym membership cancellation was pending for months; assistant asks if still active."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-004",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "25-32",
+      "prefix": "2024-06-15 travel claim: user thinks gym membership still active and charged; may have unknown coverage; trip cost $12,000 for user and wife; wife stayed due his condition, covered as traveling companion."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "31-38",
+      "prefix": "2024-06-15 travel claim: standard coverage, no Cancel for Any Reason; medical reason must not be pre-existing; records review covers treatment, medications, tests in 180 days prior."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-006",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "37-44",
+      "prefix": "2024-06-15 travel claim: prior EKG and stress test showed irregularities, potentially pre-existing; denial not certain; doctor statement that event was unexpected acute event would help."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-007",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "43-50",
+      "prefix": "2024-06-15 travel claim: doctor said cardiac event was a surprise; get in writing; user had prior travel insurance few times and one lost-luggage claim; claim pattern may affect coverage."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-008",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "49-56",
+      "prefix": "2024-06-15 travel claim: wife healthy, her portion potentially straightforward/half; cruise line offered future cruise credit only; asks credit amount."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-009",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "55-62",
+      "prefix": "2024-06-15 travel claim: cruise line future credit 75% of value expiring in one year; user unsure about travel, doctor says maybe next year; document ongoing impact and return-to-work discussion."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-010",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "61-68",
+      "prefix": "2024-06-15 travel claim: user self-employed, lost income for weeks after cardiac event; document lost income to strengthen medical severity; submit all together; review takes 15-30 days."
+    },
+    {
+      "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-011",
+      "conversation_id": "travel_insurance_claim",
+      "rounds": "67-71",
+      "prefix": "2024-06-15 travel claim: medical claims require thorough 15-30 day review; keep original documents; insurer will email updates; user thanks assistant."
+    }
+  ]
+}

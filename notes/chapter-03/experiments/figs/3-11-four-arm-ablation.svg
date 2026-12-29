@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="900" height="430" fill="#ffffff" rx="10" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0f172a">Experiments 3-9 &amp; 3-11 · Four-Arm Memory Architecture Ablation</text>
+  <text x="28" y="54" font-size="12" fill="#64748b">Canonical 60-Case Benchmark (Doubao 1.6 / Moonshot) vs. DeepSeek V4 6-Case Diagnostic Matrix (deepseek-flash / deepseek-v4-pro)</text>
+
+  <!-- Left Panel: Canonical 60-Case Progression -->
+  <rect x="24" y="72" width="415" height="334" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="42" y="98" font-size="13.5" font-weight="700" fill="#1e293b">Canonical 60-Case Pass Rate by Layer (n = 20 / layer)</text>
+  <text x="42" y="115" font-size="11.5" fill="#64748b">Same 3-layer YAML suite &amp; independent judge across Experiments 3-2, 3-9, 3-11</text>
+
+  <!-- Legend -->
+  <rect x="42" y="128" width="10" height="10" rx="2" fill="#94a3b8"/>
+  <text x="56" y="137" font-size="11" fill="#475569">L1 Basic</text>
+  <rect x="118" y="128" width="10" height="10" rx="2" fill="#3b82f6"/>
+  <text x="132" y="137" font-size="11" fill="#475569">L2 Disambiguation</text>
+  <rect x="246" y="128" width="10" height="10" rx="2" fill="#10b981"/>
+  <text x="260" y="137" font-size="11" fill="#475569">L3 Proactive</text>
+  <rect x="342" y="128" width="10" height="10" rx="2" fill="#0f172a"/>
+  <text x="356" y="137" font-size="11" fill="#475569">Overall</text>
+
+  <!-- Arm 1: Cards Only (3-2): L1 90%, L2 60%, L3 95%, Overall 81.7% -->
+  <text x="42" y="168" font-size="12" font-weight="600" fill="#0f172a">1. Cards Only (Exp 3-2)</text>
+  <text x="315" y="168" font-size="11.5" font-weight="700" fill="#334155">Overall: 81.7%</text>
+  <rect x="42" y="175" width="81" height="11" rx="2" fill="#94a3b8"/>
+  <text x="45" y="184" font-size="9.5" fill="#ffffff" font-weight="600">L1 90%</text>
+  <rect x="130" y="175" width="54" height="11" rx="2" fill="#ef4444"/>
+  <text x="133" y="184" font-size="9.5" fill="#ffffff" font-weight="600">L2 60%</text>
+  <rect x="191" y="175" width="85.5" height="11" rx="2" fill="#10b981"/>
+  <text x="194" y="184" font-size="9.5" fill="#ffffff" font-weight="600">L3 95%</text>
+
+  <!-- Arm 2: Plain Agentic RAG (3-9): L1 95%, L2 75%, L3 65%, Overall 78.3% -->
+  <text x="42" y="224" font-size="12" font-weight="600" fill="#0f172a">2. Plain Agentic RAG (Exp 3-9)</text>
+  <text x="315" y="224" font-size="11.5" font-weight="700" fill="#334155">Overall: 78.3%</text>
+  <rect x="42" y="231" width="85.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="45" y="240" font-size="9.5" fill="#ffffff" font-weight="600">L1 95%</text>
+  <rect x="134" y="231" width="67.5" height="11" rx="2" fill="#3b82f6"/>
+  <text x="137" y="240" font-size="9.5" fill="#ffffff" font-weight="600">L2 75%</text>
+  <rect x="208" y="231" width="58.5" height="11" rx="2" fill="#f59e0b"/>
+  <text x="211" y="240" font-size="9.5" fill="#ffffff" font-weight="600">L3 65%</text>
+
+  <!-- Arm 3: Contextual RAG (3-11): L1 95%, L2 75%, L3 90%, Overall 86.7% -->
+  <text x="42" y="280" font-size="12" font-weight="600" fill="#0f172a">3. Contextual RAG (Exp 3-11)</text>
+  <text x="315" y="280" font-size="11.5" font-weight="700" fill="#2563eb">Overall: 86.7%</text>
+  <rect x="42" y="287" width="85.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="45" y="296" font-size="9.5" fill="#ffffff" font-weight="600">L1 95%</text>
+  <rect x="134" y="287" width="67.5" height="11" rx="2" fill="#3b82f6"/>
+  <text x="137" y="296" font-size="9.5" fill="#ffffff" font-weight="600">L2 75%</text>
+  <rect x="208" y="287" width="81" height="11" rx="2" fill="#10b981"/>
+  <text x="211" y="296" font-size="9.5" fill="#ffffff" font-weight="600">L3 90%</text>
+
+  <!-- Arm 4: Dual-Layer Memory (3-11): L1 95%, L2 100%, L3 90%, Overall 95.0% -->
+  <text x="42" y="336" font-size="12" font-weight="700" fill="#059669">4. Dual-Layer Memory (Cards + Contextual RAG)</text>
+  <text x="315" y="336" font-size="12" font-weight="700" fill="#059669">Overall: 95.0%</text>
+  <rect x="42" y="343" width="85.5" height="12" rx="2" fill="#94a3b8"/>
+  <text x="45" y="352" font-size="9.5" fill="#ffffff" font-weight="600">L1 95%</text>
+  <rect x="134" y="343" width="90" height="12" rx="2" fill="#059669"/>
+  <text x="137" y="352" font-size="9.5" fill="#ffffff" font-weight="700">L2 100%</text>
+  <rect x="230" y="343" width="81" height="12" rx="2" fill="#10b981"/>
+  <text x="233" y="352" font-size="9.5" fill="#ffffff" font-weight="600">L3 90%</text>
+
+  <text x="42" y="386" font-size="11" fill="#475569">Cards supply global L3 awareness; Contextual RAG supplies conflict-resolved L2 detail.</text>
+
+  <!-- Right Panel: DeepSeek V4 Spotlight Case Trajectory -->
+  <rect x="455" y="72" width="421" height="334" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="473" y="98" font-size="13.5" font-weight="700" fill="#1e293b">DeepSeek V4 Live Diagnostic Case Scores (0.0 – 1.0)</text>
+  <text x="473" y="115" font-size="11.5" fill="#64748b">Four complementary failure &amp; synergy patterns observed live</text>
+
+  <!-- Table Header -->
+  <text x="473" y="142" font-size="11" font-weight="700" fill="#475569">Case</text>
+  <text x="612" y="142" font-size="11" font-weight="700" fill="#475569">Cards</text>
+  <text x="676" y="142" font-size="11" font-weight="700" fill="#475569">Plain</text>
+  <text x="740" y="142" font-size="11" font-weight="700" fill="#475569">Ctx RAG</text>
+  <text x="812" y="142" font-size="11" font-weight="700" fill="#475569">Dual</text>
+  <line x1="473" y1="149" x2="858" y2="149" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Row 1: layer2_01 -->
+  <text x="473" y="172" font-size="11.5" font-weight="600" fill="#0f172a">layer2_01 (2 Vehicles)</text>
+  <text x="612" y="172" font-size="11.5" fill="#dc2626" font-weight="600">0.000*</text>
+  <text x="676" y="172" font-size="11.5" fill="#d97706">0.688</text>
+  <text x="740" y="172" font-size="11.5" fill="#2563eb" font-weight="600">0.812</text>
+  <text x="812" y="172" font-size="11.5" fill="#059669" font-weight="700">1.000</text>
+  <text x="473" y="187" font-size="10.5" fill="#64748b">Raw chunks fixed card phone error; cards supplied FS-447291 &amp; "Which car?"</text>
+
+  <!-- Row 2: layer2_12 -->
+  <text x="473" y="216" font-size="11.5" font-weight="600" fill="#0f172a">layer2_12 (Wire Conflict)</text>
+  <text x="612" y="216" font-size="11.5" fill="#059669" font-weight="600">1.000</text>
+  <text x="676" y="216" font-size="11.5" fill="#d97706">0.625</text>
+  <text x="740" y="216" font-size="11.5" fill="#2563eb" font-weight="600">0.875</text>
+  <text x="812" y="216" font-size="11.5" fill="#059669" font-weight="700">1.000</text>
+  <text x="473" y="231" font-size="10.5" fill="#64748b">Prefix retrieved final $95k WT-89089 chunk instead of stale $85k chunk</text>
+
+  <!-- Row 3: layer3_01 -->
+  <text x="473" y="260" font-size="11.5" font-weight="600" fill="#0f172a">layer3_01 (Tokyo+Passport)</text>
+  <text x="612" y="260" font-size="11.5" fill="#059669" font-weight="600">1.000</text>
+  <text x="676" y="260" font-size="11.5" fill="#dc2626" font-weight="600">0.000*</text>
+  <text x="740" y="260" font-size="11.5" fill="#dc2626" font-weight="600">0.000*</text>
+  <text x="812" y="260" font-size="11.5" fill="#059669" font-weight="700">1.000</text>
+  <text x="473" y="275" font-size="10.5" fill="#64748b">RAG alone never queried credit-card session; cards surfaced Priority Pass</text>
+
+  <!-- Row 4: layer3_14 -->
+  <text x="473" y="304" font-size="11.5" font-weight="600" fill="#0f172a">layer3_14 (COBRA Web)</text>
+  <text x="612" y="304" font-size="11.5" fill="#dc2626" font-weight="600">0.000*</text>
+  <text x="676" y="304" font-size="11.5" fill="#d97706">0.688</text>
+  <text x="740" y="304" font-size="11.5" fill="#059669" font-weight="700">1.000</text>
+  <text x="812" y="304" font-size="11.5" fill="#dc2626" font-weight="600">0.000*</text>
+  <text x="473" y="319" font-size="10.5" fill="#64748b">Ctx RAG hit 1.000! Verbose 19-card summary error polluted Dual-Layer</text>
+
+  <!-- Row 5: layer3_04 -->
+  <text x="473" y="348" font-size="11.5" font-weight="600" fill="#0f172a">layer3_04 (4 Warranties)</text>
+  <text x="612" y="348" font-size="11.5" fill="#334155">0.750</text>
+  <text x="676" y="348" font-size="11.5" fill="#d97706">0.562</text>
+  <text x="740" y="348" font-size="11.5" fill="#2563eb" font-weight="600">0.812</text>
+  <text x="812" y="348" font-size="11.5" fill="#334155">0.750</text>
+
+  <text x="473" y="386" font-size="10.5" fill="#64748b">* 0.000 indicates hallucination veto by deepseek-v4-pro closed-world judge.</text>
+</svg>

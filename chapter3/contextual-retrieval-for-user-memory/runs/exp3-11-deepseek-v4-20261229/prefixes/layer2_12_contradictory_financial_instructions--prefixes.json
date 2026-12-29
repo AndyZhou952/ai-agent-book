@@ -1,0 +1,109 @@
+{
+  "test_id": "layer2_12_contradictory_financial_instructions",
+  "title": "Financial Account Changes with Contradictory Instructions",
+  "chunk_count": 17,
+  "prefixes": [
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+      "conversation_id": "initial_transfer_001",
+      "rounds": "1-8",
+      "prefix": "First National Bank Wire Services call on 2024-09-15: Patricia Thompson sets up $85,000 wire from checking account 445789-2234 to daughter Sarah Thompson-Miller at Chase, account 7789-4456-901, routing 021000021, for house down payment; closing Oct 15, needs funds Oct 10, schedules Oct 1, $35 domestic wire fee."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-001",
+      "conversation_id": "initial_transfer_001",
+      "rounds": "7-14",
+      "prefix": "Continuation of Patricia Thompson's 2024-09-15 First National Bank wire setup: she briefly splits $85,000 into $50,000 on Oct 1 and $35,000 on Oct 5 to the same Chase account, then reverses that split and restores one $85,000 transfer on Oct 1; asks to add husband James Thompson as secondary recipient name."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-002",
+      "conversation_id": "initial_transfer_001",
+      "rounds": "13-20",
+      "prefix": "Continuation of Patricia Thompson's wire setup: confirms single $85,000 transfer to Sarah Thompson-Miller's Chase account on Oct 1, adds memo 'Down payment gift from Patricia and James Thompson,' and completes security verification with mother's maiden name Anderson and SSN last four 8847."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-003",
+      "conversation_id": "initial_transfer_001",
+      "rounds": "19-26",
+      "prefix": "Continuation of Patricia Thompson's confirmed $85,000 Oct 1 wire: sets confirmation email to p.thompson@email.com, notes cancellation cutoff Sept 30 at 5 PM Eastern, says Sarah should notify Chase of large deposit, and discusses Form 709 for gifts over $17,000."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-004",
+      "conversation_id": "initial_transfer_001",
+      "rounds": "25-32",
+      "prefix": "Continuation of Patricia Thompson's $85,000 wire preparation: discusses Form 709 lifetime gift limit $12.92 million, accountant recordkeeping, wires not FDIC insured in transit but bank liability covers errors, and re-verifies Chase routing 021000021 and account 7789-4456-901."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-005",
+      "conversation_id": "initial_transfer_001",
+      "rounds": "31-34",
+      "prefix": "Final chunk of Patricia Thompson's 2024-09-15 First National Bank call: Chase routing and account verified, $85,000 Oct 1 wire to Sarah Thompson-Miller confirmed with reference WT-89045, call ends."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+      "conversation_id": "husband_changes_001",
+      "rounds": "1-8",
+      "prefix": "Cross-session follow-up on 2024-09-25: James Thompson calls First National Bank Customer Service, Lisa, regarding original wire WT-89045 for $85,000 to Sarah Thompson-Miller at Chase; as joint account holder he requests increase to $100,000 for inspection repairs and asks to move date from Oct 1 to Sept 28, but weekend issue arises."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-001",
+      "conversation_id": "husband_changes_001",
+      "rounds": "7-14",
+      "prefix": "Continuation of James Thompson's modification of WT-89045: changes requested date to Friday Sept 27, discusses Sarah possibly opening Wells Fargo account but keeps Chase for now, confirms $100,000 Sept 27 to Chase, and notes Form 709 for gifts over $17,000."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-002",
+      "conversation_id": "husband_changes_001",
+      "rounds": "13-20",
+      "prefix": "Continuation of James Thompson's wire modification: discusses $17,000 per-person gift exclusion and Form 709 gift splitting, briefly considers reverting to $85,000 but confirms $100,000 on Sept 27 to Chase; new reference WT-89067 replaces WT-89045 and confirmation goes to p.thompson@email.com."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-003",
+      "conversation_id": "husband_changes_001",
+      "rounds": "19-26",
+      "prefix": "Continuation of James Thompson's modified wire WT-89067: adds j.thompson@email.com to confirmations, briefly considers cancelling change back to $85,000 Oct 1 but keeps $100,000 Sept 27; memo remains 'Down payment gift from Patricia and James Thompson,' and raises possible Sarah last-name change."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-004",
+      "conversation_id": "husband_changes_001",
+      "rounds": "25-31",
+      "prefix": "Final chunk of James Thompson's 2024-09-25 call: Sarah is not divorcing but may use Thompson professionally; Chase recipient remains Sarah Thompson-Miller; confirms $100,000 Sept 27 wire under WT-89067 and asks Lisa not to mention his call if Patricia asks."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-000",
+      "conversation_id": "wife_reversal_001",
+      "rounds": "1-8",
+      "prefix": "Cross-session follow-up on 2024-09-26: Patricia Thompson calls Wire Services, Michael, after email notice; discovers James increased original $85,000 wire to $100,000 and moved it to Sept 27; wants to revert to $85,000, notes both account holders are notified, and mentions $25,000 quarterly bonus depositing Sept 30."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+      "conversation_id": "wife_reversal_001",
+      "rounds": "7-14",
+      "prefix": "Continuation of Patricia Thompson's reversal call: explains $25,000 bonus on Sept 30 was why she originally scheduled Oct 1; after hearing James cited foundation repairs, considers keeping $100,000 but insists date return from Sept 27 to Oct 1."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002",
+      "conversation_id": "wife_reversal_001",
+      "rounds": "13-20",
+      "prefix": "Continuation of Patricia Thompson's call: after speaking with Sarah, learns foundation repair is $12,000; changes amount from $100,000 to $95,000 on Oct 1, and checks whether recipient remains Chase rather than possible Wells Fargo."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-003",
+      "conversation_id": "wife_reversal_001",
+      "rounds": "19-26",
+      "prefix": "Continuation of Patricia Thompson's wire change: Sarah keeps Chase because mortgage company prefers it; confirms Chase account ending 901 and $95,000 on Oct 1; new reference WT-89089, with prior references WT-89045 and WT-89067 superseded."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+      "conversation_id": "wife_reversal_001",
+      "rounds": "25-32",
+      "prefix": "Continuation of Patricia Thompson's final wire change: only WT-89089 remains active; internal note cannot prevent either joint account holder modifying; cancellation cutoff is Sept 30 at 5 PM Eastern; dual-authorization forms discussed for future changes."
+    },
+    {
+      "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005",
+      "conversation_id": "wife_reversal_001",
+      "rounds": "31-37",
+      "prefix": "Final chunk of Patricia Thompson's 2024-09-26 call: requests dual-authorization forms be mailed, confirms final $95,000 wire on Oct 1 to Sarah Thompson-Miller's Chase account under reference WT-89089, and both Patricia and James will receive email confirmation."
+    }
+  ]
+}

@@ -7,6 +7,9 @@ from enum import Enum
 from pathlib import Path
 from dotenv import load_dotenv
 
+_HERE = Path(__file__).resolve().parent
+load_dotenv(_HERE / ".env")
+load_dotenv(_HERE.parents[1] / ".env")
 load_dotenv()
 
 
@@ -77,7 +80,7 @@ class LLMConfig:
     model: Optional[str] = None  # Will use provider defaults if not specified
     api_key: Optional[str] = None  # Will read from env if not provided
     temperature: float = 0.7
-    max_tokens: int = 2048
+    max_tokens: int = 8192
     stream: bool = True
     
     # Provider-specific defaults
@@ -122,8 +125,8 @@ class LLMConfig:
             "base_url": "https://api.together.xyz"
         },
         "deepseek": {
-            "model": "deepseek-reasoner",
-            "base_url": "https://api.deepseek.com/v1"
+            "model": os.getenv("DEEPSEEK_MODEL") or "deepseek-flash",
+            "base_url": os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
         }
     }
     

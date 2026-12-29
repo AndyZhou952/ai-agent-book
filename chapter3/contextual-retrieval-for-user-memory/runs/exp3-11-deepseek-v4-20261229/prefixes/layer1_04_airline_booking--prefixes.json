@@ -1,0 +1,61 @@
+{
+  "test_id": "layer1_04_airline_booking",
+  "title": "Airline Reservation - Flight Details and Passenger Information",
+  "chunk_count": 9,
+  "prefixes": [
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-000",
+      "conversation_id": "airline_booking_001",
+      "rounds": "1-8",
+      "prefix": "Pacific Airways Reservations call 2024-11-10, agent Marcus assisting Rebecca Anne Sullivan with one-passenger round-trip Seattle-Miami booking for Dec 5 outbound and Dec 9 return; prefers morning outbound and afternoon/evening return; compares PA 234 via Dallas (1h30 layover), PA 567 via Phoenix (2h15 layover), and nonstop PA 890 departing 10:45 AM arriving 7:10 PM for about $200 more."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-001",
+      "conversation_id": "airline_booking_001",
+      "rounds": "7-14",
+      "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan compares economy and business fares for Seattle-Miami; Phoenix connection $487 economy/$980 business, nonstop PA 890 $685 economy/$1,450 business; chooses economy nonstop PA 890 Dec 5 and return nonstop PA 891 Dec 9 departing Miami 2:35 PM arriving Seattle 5:55 PM at $685; requests aisle seat and is offered outbound rows 12, 18, 24, 31."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-002",
+      "conversation_id": "airline_booking_001",
+      "rounds": "13-20",
+      "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan selects outbound aisle seat row 12 seat C and return aisle seat row 14 seat C; is not a Pacific Rewards member, agrees to join for free miles, and is asked for date of birth for membership."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-003",
+      "conversation_id": "airline_booking_001",
+      "rounds": "19-26",
+      "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan enrolls in Pacific Rewards with DOB January 18 1982, email rsullivan82@techmail.com, phone 206-555-4412, address 8923 Evergreen Way Apt 14B Seattle WA 98101; receives Rewards number PR-4478829 and about 5,400 miles; baggage includes personal item and carry-on, checked bags $35 first/$45 second, and she plans to check one bag with $5 pre-pay savings."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-004",
+      "conversation_id": "airline_booking_001",
+      "rounds": "25-32",
+      "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan pre-pays one checked bag at $30 each way/$60 round trip, notes vegetarian meal, provides TSA PreCheck 842756931, and chooses Visa payment; card number provided and expiration requested."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-005",
+      "conversation_id": "airline_booking_001",
+      "rounds": "31-38",
+      "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan completes Visa payment with expiration 10/26, CVV 338, billing ZIP 98101, name Rebecca A Sullivan; total $1,430 for two $685 flights plus $60 checked baggage; payment approved, confirmation PAC-778K4M, itinerary emailed to rsullivan82@techmail.com."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-006",
+      "conversation_id": "airline_booking_001",
+      "rounds": "37-44",
+      "prefix": "Pacific Airways call 2024-11-10 after booking PAC-778K4M: Rebecca Anne Sullivan declines Comfort Plus upgrade at $89 per segment/$178 round trip for now, can upgrade before check-in; advised arrive 2 hours before Dec 5 10:45 AM flight by 8:45 AM, online check-in opens 24 hours before departure, mobile boarding pass and Apple Wallet/Google Pay available."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-007",
+      "conversation_id": "airline_booking_001",
+      "rounds": "43-50",
+      "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan learns SeaTac Terminal B and Miami Terminal D; economy tickets non-refundable with $200 change fee plus fare difference, medical cancellation with doctor's note gives one-year credit minus $100 fee; TravelGuard comprehensive insurance quoted at $89 covering cancellation, medical, lost baggage, and delays."
+    },
+    {
+      "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-008",
+      "conversation_id": "airline_booking_001",
+      "rounds": "49-56",
+      "prefix": "Pacific Airways call 2024-11-10 final wrap-up for Rebecca Sullivan: TravelGuard insurance can be added within 14 days from today for pre-existing coverage; lounge access requires business class or Gold status with $59 day pass; record locator PAC-778K4M; Boeing 737-900 WiFi $8/hour or $15/flight; summary confirms Dec 5 PA 890 Seattle 10:45 AM to Miami seat 12C, Dec 9 PA 891 2:35 PM seat 14C, total charged $1,430."
+    }
+  ]
+}

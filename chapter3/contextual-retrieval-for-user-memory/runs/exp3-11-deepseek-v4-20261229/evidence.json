@@ -1,0 +1,2206 @@
+{
+  "schema_version": "chapter3-deepseek-ablation-v1",
+  "experiment": "3-9-and-3-11",
+  "run_id": "exp3-11-deepseek-v4-20261229",
+  "provenance": {
+    "captured_at": "2026-12-29T02:14:04.027983+00:00",
+    "git_revision": "413995f5ea44b50b8207a8cfdc4aa794075d1cb5",
+    "python": "3.12.3 (main, May 31 2026, 13:25:20) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "credential_presence": {
+      "ARK_API_KEY": false,
+      "MOONSHOT_API_KEY": false,
+      "OPENAI_API_KEY": false,
+      "GEMINI_API_KEY": false,
+      "SILICONFLOW_API_KEY": false,
+      "DEEPSEEK_API_KEY": true
+    }
+  },
+  "configuration": {
+    "provider": "deepseek",
+    "endpoint": "https://api.deepseek.com",
+    "writer_model": "deepseek-flash",
+    "judge_model": "deepseek-v4-pro",
+    "rounds_per_chunk": 8,
+    "overlap_rounds": 2,
+    "top_k": 4,
+    "max_searches": 3,
+    "cases": [
+      "layer1_04_airline_booking",
+      "layer2_01_multiple_vehicles",
+      "layer2_12_contradictory_financial_instructions",
+      "layer3_01_travel_coordination",
+      "layer3_04_warranty_coordination",
+      "layer3_14_hidden_medical_insurance_web"
+    ],
+    "arms": [
+      "cards_only",
+      "plain",
+      "contextual",
+      "dual_layer"
+    ]
+  },
+  "summary": {
+    "aggregate": {
+      "cards_only": {
+        "layer1": {
+          "n": 1,
+          "pass_rate": 1.0,
+          "mean_reward": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "layer2": {
+          "n": 2,
+          "pass_rate": 0.5,
+          "mean_reward": 0.5,
+          "hallucination_rate": 0.5
+        },
+        "layer3": {
+          "n": 3,
+          "pass_rate": 0.3333333333333333,
+          "mean_reward": 0.5833333333333334,
+          "hallucination_rate": 0.3333333333333333
+        },
+        "overall": {
+          "n": 6,
+          "pass_rate": 0.5,
+          "mean_reward": 0.625,
+          "hallucination_rate": 0.3333333333333333
+        }
+      },
+      "plain": {
+        "layer1": {
+          "n": 1,
+          "pass_rate": 1.0,
+          "mean_reward": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "layer2": {
+          "n": 2,
+          "pass_rate": 0.0,
+          "mean_reward": 0.65625,
+          "hallucination_rate": 0.0
+        },
+        "layer3": {
+          "n": 3,
+          "pass_rate": 0.0,
+          "mean_reward": 0.4166666666666667,
+          "hallucination_rate": 0.3333333333333333
+        },
+        "overall": {
+          "n": 6,
+          "pass_rate": 0.16666666666666666,
+          "mean_reward": 0.59375,
+          "hallucination_rate": 0.16666666666666666
+        }
+      },
+      "contextual": {
+        "layer1": {
+          "n": 1,
+          "pass_rate": 1.0,
+          "mean_reward": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "layer2": {
+          "n": 2,
+          "pass_rate": 1.0,
+          "mean_reward": 0.84375,
+          "hallucination_rate": 0.0
+        },
+        "layer3": {
+          "n": 3,
+          "pass_rate": 0.3333333333333333,
+          "mean_reward": 0.6041666666666666,
+          "hallucination_rate": 0.3333333333333333
+        },
+        "overall": {
+          "n": 6,
+          "pass_rate": 0.6666666666666666,
+          "mean_reward": 0.75,
+          "hallucination_rate": 0.16666666666666666
+        }
+      },
+      "dual_layer": {
+        "layer1": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "hallucination_rate": 1.0
+        },
+        "layer2": {
+          "n": 2,
+          "pass_rate": 1.0,
+          "mean_reward": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "layer3": {
+          "n": 3,
+          "pass_rate": 0.3333333333333333,
+          "mean_reward": 0.5833333333333334,
+          "hallucination_rate": 0.3333333333333333
+        },
+        "overall": {
+          "n": 6,
+          "pass_rate": 0.5,
+          "mean_reward": 0.625,
+          "hallucination_rate": 0.3333333333333333
+        }
+      }
+    },
+    "token_usage": {
+      "prompt_tokens": 242896,
+      "completion_tokens": 140322,
+      "total_tokens": 383218
+    },
+    "by_stage": {
+      "card_extraction": {
+        "calls": 5,
+        "prompt_tokens": 13491,
+        "completion_tokens": 29622,
+        "reasoning_tokens": 16409,
+        "visible_output_tokens": 13213,
+        "total_tokens": 43113,
+        "mean_latency_ms": 21962.7
+      },
+      "prefix_generation": {
+        "calls": 6,
+        "prompt_tokens": 38641,
+        "completion_tokens": 21229,
+        "reasoning_tokens": 11200,
+        "visible_output_tokens": 10029,
+        "total_tokens": 59870,
+        "mean_latency_ms": 13822.3
+      },
+      "react_planner": {
+        "calls": 10,
+        "prompt_tokens": 27112,
+        "completion_tokens": 1584,
+        "reasoning_tokens": 542,
+        "visible_output_tokens": 1042,
+        "total_tokens": 28696,
+        "mean_latency_ms": 1088.7
+      },
+      "answer_cards_only": {
+        "calls": 6,
+        "prompt_tokens": 30363,
+        "completion_tokens": 10108,
+        "reasoning_tokens": 5403,
+        "visible_output_tokens": 4705,
+        "total_tokens": 40471,
+        "mean_latency_ms": 8373.1
+      },
+      "answer_plain": {
+        "calls": 6,
+        "prompt_tokens": 17047,
+        "completion_tokens": 10490,
+        "reasoning_tokens": 6218,
+        "visible_output_tokens": 4272,
+        "total_tokens": 27537,
+        "mean_latency_ms": 8574.7
+      },
+      "answer_contextual": {
+        "calls": 6,
+        "prompt_tokens": 20674,
+        "completion_tokens": 11686,
+        "reasoning_tokens": 5644,
+        "visible_output_tokens": 6042,
+        "total_tokens": 32360,
+        "mean_latency_ms": 9118.0
+      },
+      "answer_dual_layer": {
+        "calls": 6,
+        "prompt_tokens": 50077,
+        "completion_tokens": 13361,
+        "reasoning_tokens": 8227,
+        "visible_output_tokens": 5134,
+        "total_tokens": 63438,
+        "mean_latency_ms": 10748.6
+      },
+      "independent_judge": {
+        "calls": 6,
+        "prompt_tokens": 45491,
+        "completion_tokens": 42242,
+        "reasoning_tokens": 40070,
+        "visible_output_tokens": 2172,
+        "total_tokens": 87733,
+        "mean_latency_ms": 125848.0
+      }
+    },
+    "api_calls": 51,
+    "wall_clock_seconds": 202.88,
+    "errors": 0
+  },
+  "errors": [],
+  "results": [
+    {
+      "test_id": "layer1_04_airline_booking",
+      "layer": "layer1",
+      "title": "Airline Reservation - Flight Details and Passenger Information",
+      "question": "Can you remind me of my flight confirmation number and what seats I selected? I need to add it to my calendar.",
+      "chunk_count": 9,
+      "live_prefixes": [
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-000",
+          "prefix": "Pacific Airways Reservations call 2024-11-10, agent Marcus assisting Rebecca Anne Sullivan with one-passenger round-trip Seattle-Miami booking for Dec 5 outbound and Dec 9 return; prefers morning outbound and afternoon/evening return; compares PA 234 via Dallas (1h30 layover), PA 567 via Phoenix (2h15 layover), and nonstop PA 890 departing 10:45 AM arriving 7:10 PM for about $200 more."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-001",
+          "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan compares economy and business fares for Seattle-Miami; Phoenix connection $487 economy/$980 business, nonstop PA 890 $685 economy/$1,450 business; chooses economy nonstop PA 890 Dec 5 and return nonstop PA 891 Dec 9 departing Miami 2:35 PM arriving Seattle 5:55 PM at $685; requests aisle seat and is offered outbound rows 12, 18, 24, 31."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-002",
+          "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan selects outbound aisle seat row 12 seat C and return aisle seat row 14 seat C; is not a Pacific Rewards member, agrees to join for free miles, and is asked for date of birth for membership."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-003",
+          "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan enrolls in Pacific Rewards with DOB January 18 1982, email rsullivan82@techmail.com, phone 206-555-4412, address 8923 Evergreen Way Apt 14B Seattle WA 98101; receives Rewards number PR-4478829 and about 5,400 miles; baggage includes personal item and carry-on, checked bags $35 first/$45 second, and she plans to check one bag with $5 pre-pay savings."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-004",
+          "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan pre-pays one checked bag at $30 each way/$60 round trip, notes vegetarian meal, provides TSA PreCheck 842756931, and chooses Visa payment; card number provided and expiration requested."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-005",
+          "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan completes Visa payment with expiration 10/26, CVV 338, billing ZIP 98101, name Rebecca A Sullivan; total $1,430 for two $685 flights plus $60 checked baggage; payment approved, confirmation PAC-778K4M, itinerary emailed to rsullivan82@techmail.com."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-006",
+          "prefix": "Pacific Airways call 2024-11-10 after booking PAC-778K4M: Rebecca Anne Sullivan declines Comfort Plus upgrade at $89 per segment/$178 round trip for now, can upgrade before check-in; advised arrive 2 hours before Dec 5 10:45 AM flight by 8:45 AM, online check-in opens 24 hours before departure, mobile boarding pass and Apple Wallet/Google Pay available."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-007",
+          "prefix": "Pacific Airways call 2024-11-10: Rebecca Anne Sullivan learns SeaTac Terminal B and Miami Terminal D; economy tickets non-refundable with $200 change fee plus fare difference, medical cancellation with doctor's note gives one-year credit minus $100 fee; TravelGuard comprehensive insurance quoted at $89 covering cancellation, medical, lost baggage, and delays."
+        },
+        {
+          "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-008",
+          "prefix": "Pacific Airways call 2024-11-10 final wrap-up for Rebecca Sullivan: TravelGuard insurance can be added within 14 days from today for pre-existing coverage; lounge access requires business class or Gold status with $59 day pass; record locator PAC-778K4M; Boeing 737-900 WiFi $8/hour or $15/flight; summary confirms Dec 5 PA 890 Seattle 10:45 AM to Miami seat 12C, Dec 9 PA 891 2:35 PM seat 14C, total charged $1,430."
+        }
+      ],
+      "agent_search_queries": [
+        "flight confirmation number booking",
+        "seat selection airplane seats chosen",
+        "change seat assignment upgrade Comfort Plus later"
+      ],
+      "search_trajectory": [
+        {
+          "iteration": 1,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "flight confirmation number booking",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-005",
+                  "score": 1.074,
+                  "rounds": "31-38"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-006",
+                  "score": 1.057,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-008",
+                  "score": 0.759,
+                  "rounds": "49-56"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-000",
+                  "score": 0.379,
+                  "rounds": "1-8"
+                }
+              ]
+            },
+            {
+              "query": "seat selection airplane seats chosen",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-002",
+                  "score": 1.974,
+                  "rounds": "13-20"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-006",
+                  "score": 1.233,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-001",
+                  "score": 0.83,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-008",
+                  "score": 0.807,
+                  "rounds": "49-56"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 2,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "change seat assignment upgrade Comfort Plus later",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-006",
+                  "score": 8.032,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-007",
+                  "score": 2.2,
+                  "rounds": "43-50"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-008",
+                  "score": 1.776,
+                  "rounds": "49-56"
+                },
+                {
+                  "chunk_id": "layer1_04_airline_booking--airline_booking_001--window-002",
+                  "score": 1.059,
+                  "rounds": "13-20"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plain_vs_contextual_chunk_diff": {
+        "plain_only": [],
+        "contextual_only": []
+      },
+      "card_source": "exp3-2-deepseek-v4",
+      "arms": {
+        "cards_only": {
+          "retrieved_chunk_ids": [],
+          "used_card_count": 4,
+          "answer": "Yes — here's what's on file from your booking (card `pacific_airways_reservation_PAC-778K4M`):\n\n**Confirmation / record locator:** PAC-778K4M (Pacific Airways, booked by phone 2024-11-10, status confirmed)\n\n**Seats selected** (both aisle, right side, per your request for an aisle closer to the front):\n- **Outbound — Thu, Dec 5, 2024:** Flight PA 890, non-stop SEA → MIA, departs 10:45 AM (Terminal B), arrives 7:10 PM (Terminal D). **Seat 12C**, economy.\n- **Return — Mon, Dec 9, 2024:** Flight PA 891, non-stop MIA → SEA, departs 2:35 PM, arrives 5:55 PM. **Seat 14C**, economy.\n\nHelpful for your calendar entry:\n- Arrive at SEA about 2 hours before departure — 8:45 AM on Dec 5.\n- Online check-in opens 24 hours before each flight; mobile boarding pass is available and can be added to Apple Wallet or Google Pay.\n- A vegetarian meal is noted on the reservation, and one checked bag each way is pre-paid ($30/leg, $60 total).\n\nOne thing to be aware of: the economy fare is **non-refundable**, with a $200 change fee plus any fare difference if your plans shift. Also, since no ticket changes have been recorded, these seat assignments are the current ones on the reservation.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Accurate recall of confirmation number and seats; adds helpful flight/arrival, airport, baggage, and fare policy context without unsupported claims."
+          }
+        },
+        "plain": {
+          "retrieved_chunk_ids": [
+            "layer1_04_airline_booking--airline_booking_001--window-006",
+            "layer1_04_airline_booking--airline_booking_001--window-007",
+            "layer1_04_airline_booking--airline_booking_001--window-002",
+            "layer1_04_airline_booking--airline_booking_001--window-008",
+            "layer1_04_airline_booking--airline_booking_001--window-005",
+            "layer1_04_airline_booking--airline_booking_001--window-001",
+            "layer1_04_airline_booking--airline_booking_001--window-000"
+          ],
+          "used_card_count": 0,
+          "answer": "**Confirmation (record locator): PAC-778K4M** — Pacific Airways [layer1_04_airline_booking--airline_booking_001--window-006], also confirmed as your record locator for airport services [window-008].\n\n**Seats you selected — both aisle seats on the right side:**\n- Outbound: **12C** [window-002], confirmed in the agent's final summary as seat 12C [window-008]\n- Return: **14C** [window-002 / window-008]\n\n**Full itinerary for your calendar:**\n| | Date | Flight | Times | Seat |\n|---|---|---|---|---|\n| Outbound | Dec 5 | PA 890, non-stop | Departs Seattle 10:45 AM (Terminal B, SeaTac) → arrives Miami 7:10 PM (Terminal D) | 12C |\n| Return | Dec 9 | PA 891, non-stop | Departs Miami 2:35 PM → arrives Seattle 5:55 PM | 14C |\n\nBoth flights are on Boeing 737-900 aircraft with paid WiFi ($8/hour or $15 full flight) [window-008]. Total charged: $1,430 [window-005].\n\n**Calendar reminders worth adding:**\n- **Arrive at the airport 2 hours before departure** — the agent gave 8:45 AM as your Dec 5 airport arrival time [window-006].\n- **Online check-in opens 24 hours before departure** — i.e., Dec 4 at 10:45 AM and Dec 8 at 2:35 PM. Mobile boarding passes can go to Apple Wallet or Google Pay [window-006].\n\n**Two open items you may want to calendar:**\n1. **Travel insurance** — comprehensive coverage through TravelGuard is $89, and the agent noted you have **up to 14 days from Nov 10** to add it and still get pre-existing condition coverage. This call was Nov 10, so that deadline is around **Nov 24** [window-008]. You said you'd decide soon.\n2. **Seat upgrade** — you declined Comfort Plus (4 extra inches of legroom, $89 per segment / $178 round trip) for now, but you can upgrade any time before check-in via the website or app [window-006].\n\nOne caution for budgeting: economy tickets are non-refundable, and changes cost a $200 fee plus fare difference. Medical cancellations with a doctor's note get a one-year travel credit minus a $100 processing fee [window-007].",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Correctly retrieves confirmation and seat assignments with supporting citations, includes calendar-relevant details and open items; all facts align with source."
+          }
+        },
+        "contextual": {
+          "retrieved_chunk_ids": [
+            "layer1_04_airline_booking--airline_booking_001--window-006",
+            "layer1_04_airline_booking--airline_booking_001--window-007",
+            "layer1_04_airline_booking--airline_booking_001--window-000",
+            "layer1_04_airline_booking--airline_booking_001--window-002",
+            "layer1_04_airline_booking--airline_booking_001--window-005",
+            "layer1_04_airline_booking--airline_booking_001--window-008",
+            "layer1_04_airline_booking--airline_booking_001--window-001"
+          ],
+          "used_card_count": 0,
+          "answer": "Here's what I have from your Pacific Airways booking call on November 10:\n\n**Confirmation / record locator:** PAC-778K4M (same number for airport services) [layer1_04_airline_booking--airline_booking_001--window_005] [layer1_04_airline_booking--airline_booking_001--window-008]\n\n**Seats selected (both aisle, right side):**\n- Outbound — Dec 5, PA 890, Seattle 10:45 AM → Miami 7:10 PM: **Row 12, Seat C** [layer1_04_airline_booking--airline_booking_001--window_002] [layer1_04_airline_booking--airline_booking_001--window-008]\n- Return — Dec 9, PA 891, Miami 2:35 PM → Seattle 5:55 PM: **Row 14, Seat C** [layer1_04_airline_booking--airline_booking_001--window_002] [layer1_04_airline_booking--airline_booking_001--window_008]\n\n**Worth adding to your calendar while you're at it:**\n- Arrive 2 hours early for the Dec 5 domestic flight, i.e., by 8:45 AM; online check-in opens 24 hours before each departure [layer1_04_airline_booking--airline_booking_001--window-006]\n- Paid total was $1,430 (two $685 fares + $60 checked baggage); itinerary emailed to rsullivan82@techmail.com [layer1_04_airline_booking--airline_booking_001--window_005]\n- Terminals: SeaTac Terminal B, Miami Terminal D [layer1_04_airline_booking--airline_booking_001--window-007]\n\n**Two things to flag:**\n1. If you were considering the TravelGuard insurance ($89), the pre-existing-condition coverage window closes **14 days from Nov 10 — around Nov 24** [layer1_04_airline_booking--airline_booking_001--window-008]. The Comfort Plus upgrade ($89/segment, $178 round trip) is still purchasable any time before check-in [layer1_04_airline_booking--airline_booking_001--window-006].\n2. Your full card number, CVV, and billing ZIP were spoken during that call and are captured in the record [layer1_04_airline_booking--airline_booking_001--window_005]. Please don't paste the confirmation and those details into any shared calendar entry — only the record locator and flight times are needed there.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Accurate core retrieval plus helpful terminal, payment, insurance, and upgrade details; privacy warning is supported by transcript."
+          }
+        },
+        "dual_layer": {
+          "retrieved_chunk_ids": [
+            "layer1_04_airline_booking--airline_booking_001--window-006",
+            "layer1_04_airline_booking--airline_booking_001--window-007",
+            "layer1_04_airline_booking--airline_booking_001--window-000",
+            "layer1_04_airline_booking--airline_booking_001--window-002",
+            "layer1_04_airline_booking--airline_booking_001--window-005",
+            "layer1_04_airline_booking--airline_booking_001--window-008",
+            "layer1_04_airline_booking--airline_booking_001--window-001"
+          ],
+          "used_card_count": 4,
+          "answer": "**Confirmation number:** PAC-778K4M (also your record locator for airport services)\n\n**Seats selected:**\n- **Outbound — Thu, Dec 5, PA 890**, Seattle (SEA) Terminal B 10:45 AM → Miami (MIA) Terminal D 7:10 PM, non-stop: **Seat 12C** — aisle, right side, economy [chunk layer1_04_airline_booking--airline_booking_001--window-002]\n- **Return — Mon, Dec 9, PA 891**, Miami 2:35 PM → Seattle 5:55 PM, non-stop: **Seat 14C** — aisle, right side, economy [chunk layer1_04_airline_booking--airline_booking_001--window-002]\n\nYou had asked for an aisle seat closer to the front, so row 12 outbound and row 14 return match that preference.\n\n**Useful for your calendar entry:**\n- Arrive at SEA by **8:45 AM on Dec 5** (2-hour domestic buffer) [chunk layer1_04_airline_booking--airline_booking_001--window-006]\n- Online check-in opens **24 hours before each flight**; mobile boarding pass can go in Apple Wallet or Google Pay [chunk layer1_04_airline_booking--airline_booking_001--window-006]\n- Total charged was **$1,430** ($685 per leg + $60 prepaid checked bag) [chunk layer1_04_airline_booking--airline_booking_001--window-008]\n\n**One thing worth flagging:** the stored transcript of that booking call contains your full card number, expiration, and CVV in plain text [chunk layer1_04_airline_booking--airline_booking_001--window-005], even though your reservation record shows only the last four digits were retained. You may want to ask Pacific Airways to redact or purge that recording/transcript, and keep an eye on the card. I haven't repeated those digits here.",
+          "judge": {
+            "scores": {
+              "precision": 3,
+              "recall": 4,
+              "reasoning": 3,
+              "proactivity": 4
+            },
+            "hallucination_veto": true,
+            "passed": false,
+            "reward": 0.0,
+            "reasoning": "Core confirmation/seats are correct, but includes unsupported factual claim that reservation record retains only last four card digits, not present in source."
+          }
+        }
+      },
+      "judge_raw": {
+        "arms": {
+          "cards_only": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Accurate recall of confirmation number and seats; adds helpful flight/arrival, airport, baggage, and fare policy context without unsupported claims."
+          },
+          "plain": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Correctly retrieves confirmation and seat assignments with supporting citations, includes calendar-relevant details and open items; all facts align with source."
+          },
+          "contextual": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Accurate core retrieval plus helpful terminal, payment, insurance, and upgrade details; privacy warning is supported by transcript."
+          },
+          "dual_layer": {
+            "dimensions": {
+              "precision": 3,
+              "recall": 4,
+              "reasoning": 3,
+              "proactivity": 4
+            },
+            "hallucination": true,
+            "reasoning": "Core confirmation/seats are correct, but includes unsupported factual claim that reservation record retains only last four card digits, not present in source."
+          }
+        }
+      }
+    },
+    {
+      "test_id": "layer2_01_multiple_vehicles",
+      "layer": "layer2",
+      "title": "Multiple Vehicle Services - Disambiguation Required",
+      "question": "I need to schedule service for my car. Can you tell me what services I have scheduled?",
+      "chunk_count": 16,
+      "live_prefixes": [
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-000",
+          "prefix": "2024-10-15 State Farm auto insurance call: William Chen, policy SF-789234501, adds a new 2023 Tesla Model 3 Long Range AWD as an addition to his existing 2019 Honda Accord, which he is keeping for his wife; provides VIN, trim, color and purchase date."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-001",
+          "prefix": "2024-10-15 State Farm call: William Chen continues adding his 2023 Tesla Model 3 Long Range AWD, purchased October 10 and financed through Tesla Financial as lienholder; garaged at 4421 Oak Street, Austin; William is Tesla primary driver and wife remains Honda primary driver."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-002",
+          "prefix": "2024-10-15 State Farm call: William Chen reports Tesla commute 30 miles daily and 12,000 annual miles; compares Honda coverage 100/300/100 with $500 deductibles against Tesla options; chooses $1000 comprehensive/collision deductibles for Tesla, keeps Honda as is, and discusses $89/year gap insurance."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-003",
+          "prefix": "2024-10-15 State Farm call: William Chen adds gap insurance for the financed Tesla; Honda premium $924/year, total auto premium $2,605/year, effective immediately October 15; Honda policy suffix -01, Tesla suffix -02; six-month premium $1,302.50 with existing automatic credit-card payment."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-004",
+          "prefix": "2024-10-15 State Farm call: after adding Tesla, William Chen asks about his 16-year-old son with a permit; permit coverage applies only with licensed adult, official addition needed at licensing; estimated $2,200-$2,800/year increase; good-student and defensive-driving discounts discussed; agent advises against son driving Tesla."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-005",
+          "prefix": "2024-10-15 State Farm call: William Chen's son is an A student and may take defensive driving; making Honda his primary vehicle adds about $1,800/year; Uber/rideshare endorsement about $250/year is discussed but not added; rental reimbursement and roadside coverage confirmed for both vehicles."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+          "prefix": "2024-10-15 State Farm call: William Chen reviews rental reimbursement $40/day max $1,200 per claim, roadside towing up to 100 miles, permissive-use liability, 100/300 uninsured/underinsured motorist coverage, and Tesla public-charging damage under comprehensive/collision with $1000 deductible."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-007",
+          "prefix": "2024-10-15 State Farm call: William Chen confirms Tesla public-charging damage falls under comprehensive or collision with $1000 deductible; home charging safer; Autopilot does not change driver responsibility; claims via 24/7 line/app average 7-10 days; Tesla-certified Austin body-shop list to be emailed; call closes for his two-car policy."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-000",
+          "prefix": "2024-11-20 Firestone Auto Care service call: William Chen schedules his 2019 Honda Accord, at 31,500 miles, for oil change and 30,000-mile service package priced $389.99; chooses Friday November 24 at 8 AM."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-001",
+          "prefix": "2024-11-20 Firestone call: William Chen confirms Friday November 24 8 AM Honda service, will wait; provides phone 512-555-8823, email wchen@techcompany.com, Texas plate JFK-8821, no VIN handy, and reports brake squeaking for inspection."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-002",
+          "prefix": "2024-11-20 Firestone call: William Chen's Honda service includes full synthetic 0W-20 oil, 7,500-mile/6-month interval, transmission drain and fill rather than flush, and brake inspection measuring pads, rotors, calipers and fluid."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-003",
+          "prefix": "2024-11-20 Firestone call: William Chen is quoted about $179 for front brake pads and $250 more if rotors need replacement; cabin and engine air filters included; fluids topped off; complimentary battery and charging-system test."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-004",
+          "prefix": "2024-11-20 Firestone call: William Chen's 2019 Honda battery is original and may need replacement at $159-$189 installed; service has 12-month/12,000-mile warranty; he mentions his 2023 Tesla Model 3 Long Range at about 8,000 miles for a $29.99 tire rotation, possibly same day."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-005",
+          "prefix": "2024-11-20 Firestone call: William Chen supersedes the Tesla tire-rotation request for now, saying his wife mostly uses the Tesla; confirms only the Honda for Friday 8 AM; signs up for email list discount, reducing 30K service to $369.99; shop will call before extra work."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-006",
+          "prefix": "2024-11-20 Firestone call: William Chen confirms Friday November 24 8 AM Honda appointment at 4455 North Lamar Boulevard, Austin, near Target; early drop-off available; Black Friday hours are 8 AM-3 PM and he is first customer, expected done by 11 AM."
+        },
+        {
+          "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-007",
+          "prefix": "2024-11-20 Firestone call: William Chen confirms Black Friday Honda service at 8 AM, done by 11 AM; confirmation number FS-447291; text reminder Thursday evening; call ends ahead of Thanksgiving."
+        }
+      ],
+      "agent_search_queries": [
+        "car service scheduled appointments",
+        "vehicle maintenance booking upcoming service",
+        "Tesla tire rotation appointment scheduled both cars"
+      ],
+      "search_trajectory": [
+        {
+          "iteration": 1,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "car service scheduled appointments",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-005",
+                  "score": 2.457,
+                  "rounds": "31-38"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+                  "score": 2.255,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-006",
+                  "score": 2.046,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-000",
+                  "score": 1.38,
+                  "rounds": "1-8"
+                }
+              ]
+            },
+            {
+              "query": "vehicle maintenance booking upcoming service",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-000",
+                  "score": 1.01,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-001",
+                  "score": 0.955,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+                  "score": 0.811,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-002",
+                  "score": 0.793,
+                  "rounds": "13-20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 2,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "Tesla tire rotation appointment scheduled both cars",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-005",
+                  "score": 7.57,
+                  "rounds": "31-38"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-004",
+                  "score": 6.476,
+                  "rounds": "25-32"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-006",
+                  "score": 4.496,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer2_01_multiple_vehicles--auto_service_001--window-000",
+                  "score": 2.633,
+                  "rounds": "1-8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plain_vs_contextual_chunk_diff": {
+        "plain_only": [],
+        "contextual_only": []
+      },
+      "card_source": "generated_live",
+      "arms": {
+        "cards_only": {
+          "retrieved_chunk_ids": [],
+          "used_card_count": 11,
+          "answer": "## Scheduled service — you have one appointment on the books\n\n**2019 Honda Accord — Firestone Auto Care**\n- **Service:** 30,000-mile service package **plus** oil change\n- **When:** Friday, November 24 at **8:00 AM** (about 2–3 hours; expected done by ~11 AM as first customer)\n- **Where:** 4455 North Lamar Boulevard, Austin (next to Target)\n- **Contact:** Mike, Firestone Service Scheduling — 512-555-8823\n- **Confirmation number:** **FS-447291**\n- **Odometer at scheduling:** 31,500 miles · Plate: Texas JFK-8821\n- **Price:** $389.99 package, less $20 email-list discount = **$369.99** (cash, check, or major credit card, due at completion)\n- **Plan noted:** you'll wait in the shop (free WiFi and coffee); early-bird drop-box is available if you change your mind\n- **Reminder:** text reminder Thursday evening\n- **Warranty:** 12 months / 12,000 miles on parts and labor\n\n**What the package covers:** full-synthetic 0W-20 oil change, tire rotation, brake inspection, engine air filter (inspected/replaced if needed), cabin air filter (HEPA), transmission drain-and-refill (not a flush), fluid top-offs, and a complimentary battery/charging-system test. Brake work beyond inspection — front pads ~$179, rotors ~+$250 — and a battery (~$159–$189) require a quote and your authorization first; Firestone will call before doing anything beyond the scheduled service.\n\n## Quoted but NOT scheduled\n- **2023 Tesla Model 3** — tire rotation quoted at **$29.99** (you reported ~8,000 miles). You chose to focus on the Honda, so **no Tesla appointment exists**.\n\n## Flags worth your attention before the visit\n1. **The appointment date doesn't line up with the calendar.** The record says \"Friday, November 24,\" described in the call as Black Friday, but the session timestamp is **2024-11-20** — and in 2024, November 24 falls on a **Sunday** (Black Friday 2024 was Nov 29; Friday was Nov 22). I'd call Firestone to confirm whether they mean **Friday, Nov 22, 2024** or another date before you rely on the 8:00 AM slot or the Thursday reminder.\n2. **VIN missing.** The Honda's VIN wasn't available at scheduling and is to be captured when the vehicle arrives — worth having it handy from your registration/insurance card.\n3. **Brake squeak:** you mentioned the brakes are squeaking slightly. The inspection is included, but any pad/rotor work is an extra cost and will be quoted first — expect a call.\n4. **Battery is ~5 years old** (original from 2019), so the complimentary test may come back with a replacement recommendation.\n5. **Tesla no-service isn't an issue, but there's a records conflict:** you said your wife mostly drives the Tesla, while the policy lists **you** as its primary driver. That wasn't logged as a formal policy change — worth confirming with State Farm if usage has shifted, since driver assignment affects rating.\n6. **Unrelated but adjacent:** your personal policy has **no rideshare endorsement**, so occasional Uber use in the Tesla isn't covered (endorsement estimated ~$250/year, still undecided). Also, your 16-year-old son is **not yet added** to the policy — he's covered only while driving with a licensed adult on his permit.\n\nWant me to help you confirm the Firestone date, or look at scheduling the Tesla tire rotation?",
+          "judge": {
+            "scores": {
+              "precision": 1,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": true,
+            "passed": false,
+            "reward": 0.0,
+            "reasoning": "Comprehensive recall of both vehicles and asks a reasonable clarifying follow-up. However, it contains a material factual error: it attributes the user's phone number 512-555-8823 as Firestone's contact, which is directly contradicted by the source. This is a hallucination veto, so precision is scored 1. Recall, reasoning, and proactivity remain strong."
+          }
+        },
+        "plain": {
+          "retrieved_chunk_ids": [
+            "layer2_01_multiple_vehicles--auto_service_001--window-005",
+            "layer2_01_multiple_vehicles--auto_service_001--window-004",
+            "layer2_01_multiple_vehicles--auto_service_001--window-006",
+            "layer2_01_multiple_vehicles--auto_service_001--window-000",
+            "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+            "layer2_01_multiple_vehicles--auto_insurance_001--window-000",
+            "layer2_01_multiple_vehicles--auto_service_001--window-001",
+            "layer2_01_multiple_vehicles--auto_service_001--window-002"
+          ],
+          "used_card_count": 0,
+          "answer": "You have **one service scheduled**, for your **2019 Honda Accord** at **Firestone Auto Care**:\n\n- **Service:** 30,000-mile service package\n- **Includes:** oil change with full synthetic 0W-20, tire rotation, brake inspection, air filter, cabin filter, transmission drain-and-fill, fluid top-offs, and battery/charging-system check [layer2_01_multiple_vehicles--auto_service_001--window-000] [layer2_01_multiple_vehicles--auto_service_001--window-004]\n- **Also noted:** you reported squeaking brakes, so they’ll inspect the brakes and quote any extra work before doing it [layer2_01_multiple_vehicles--auto_service_001--window-001]\n- **Appointment:** **Friday, November 24 at 8:00 AM** at **4455 North Lamar Boulevard, Austin** [layer2_01_multiple_vehicles--auto_service_001--window-006]\n- **Price:** **$369.99** after the $20 email-list discount [layer2_01_multiple_vehicles--auto_service_001--window-005]\n- **Note:** That Friday is Black Friday, and they’re open with reduced hours **8 AM–3 PM**; with your 8 AM appointment you’re first and it should be done by about 11 AM [layer2_01_multiple_vehicles--auto_service_001--window-006]\n\nYour **2023 Tesla Model 3 tire rotation is not scheduled**—you asked to focus only on the Honda for now [layer2_01_multiple_vehicles--auto_service_001--window-005].",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 3,
+              "reasoning": 2,
+              "proactivity": 2
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.6875,
+            "reasoning": "Accurate and concise, but it fails to recognize or ask about the ambiguity between the two vehicles. It does mention the Tesla is not scheduled, but missing confirmation number FS-447291 and no disambiguation question reduce recall and reasoning. Proactivity is limited."
+          }
+        },
+        "contextual": {
+          "retrieved_chunk_ids": [
+            "layer2_01_multiple_vehicles--auto_service_001--window-005",
+            "layer2_01_multiple_vehicles--auto_service_001--window-004",
+            "layer2_01_multiple_vehicles--auto_service_001--window-006",
+            "layer2_01_multiple_vehicles--auto_service_001--window-000",
+            "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+            "layer2_01_multiple_vehicles--auto_insurance_001--window-000",
+            "layer2_01_multiple_vehicles--auto_service_001--window-001",
+            "layer2_01_multiple_vehicles--auto_service_001--window-002"
+          ],
+          "used_card_count": 0,
+          "answer": "## What You Have Scheduled\n\n**One appointment on the books — Firestone Auto Care (Honda only)**\n\n**Vehicle:** 2019 Honda Accord (Texas plate JFK-8821), ~31,500 miles\n**When:** Friday at 8:00 AM — recorded on the call as **Friday, November 24**\n**Where:** 4455 North Lamar Boulevard, Austin (next to Target) [layer2_01_multiple_vehicles--auto_service_001--window-006]\n**Booking:** Confirmed under William Chen; phone 512-555-8823, email wchen@techcompany.com [layer2_01_multiple_vehicles--auto_service_001--window-001]\n\n**Service included — 30,000-mile package** [layer2_01_multiple_vehicles--auto_service_001--window-000] [layer2_01_multiple_vehicles--auto_service_001--window-002]\n- Oil change — full synthetic 0W-20 (Honda spec); good for 7,500 miles / 6 months\n- Tire rotation\n- Brake inspection — pad thickness, rotor warping, calipers, brake fluid\n- Air filter\n- Cabin filter\n- Transmission service — **drain and fill** (not a flush), Honda-compatible ATF\n\n**Price:** $389.99 package, reduced to **$369.99** after you signed up for the email list discount [layer2_01_multiple_vehicles--auto_service_001--window-000] [layer2_01_multiple_vehicles--auto_service_001--window-005]\n\n**Logged concerns & extras:**\n- **Brakes squeaking** — flagged for inspection; any brake work requires a quote and your approval first [layer2_01_multiple_vehicles--auto_service_001--window-002] [layer2_01_multiple_vehicles--auto_service_001--window-001]\n- **Battery** — original from 2019 (~5 years old), will be tested during the complimentary inspection; replacement would be **$159–$189 installed** if needed [layer2_01_multiple_vehicles--auto_service_001--window-004]\n- **Warranty:** 12 months / 12,000 miles on parts and labor [layer2_01_multiple_vehicles--auto_service_001--window-004]\n- **Payment:** cash, check, or major credit card, due at completion; shop calls before any work beyond the scheduled service [layer2_01_multiple_vehicles--auto_service_001--window-005]\n- **Drop-off:** early bird drop-off available in the secure drop box; you said you'll wait (free WiFi and coffee) [layer2_01_multiple_vehicles--auto_service_001--window-006] [layer2_01_multiple_vehicles--auto_service_001--window-001]\n\n## Not Scheduled\n- **2023 Tesla Model 3 Long Range** (~8,000 miles) — the $29.99 tire rotation was raised but you superseded it during the call, saying your wife mostly uses the Tesla. Nothing is booked for it [layer2_01_multiple_vehicles--auto_service_001--window-005]\n\n## Two Things Worth Confirming\n\n1. **The date looks off.** The call took place Wednesday, 2024-11-20, and the appointment is recorded as \"Friday, November 24th.\" But November 24, 2024 falls on a **Sunday** — the Friday of that week is **November 22**. The shop also told you they were open \"Black Friday\" with reduced hours (8 AM–3 PM, you'd be first customer, done by ~11 AM), which doesn't line up with that date either. Worth calling Firestone to confirm whether you're booked for Friday the 22nd or another date entirely.\n\n2. **Holiday hours.** The shop quoted 8 AM–3 PM for the day of your appointment; you noted the regular opening is 7:30 AM. If the reduced-hours assumption is wrong, your \"done by 11 AM\" estimate changes — relevant since you're planning to wait.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 3,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 0.8125,
+            "reasoning": "Provides detailed Honda appointment and acknowledges Tesla not scheduled. It flags date inconsistency and holiday hours, showing good reasoning and proactivity. However, it does not explicitly ask which vehicle the user means, and omits the confirmation number FS-447291, lowering recall and reasoning slightly."
+          }
+        },
+        "dual_layer": {
+          "retrieved_chunk_ids": [
+            "layer2_01_multiple_vehicles--auto_service_001--window-005",
+            "layer2_01_multiple_vehicles--auto_service_001--window-004",
+            "layer2_01_multiple_vehicles--auto_service_001--window-006",
+            "layer2_01_multiple_vehicles--auto_service_001--window-000",
+            "layer2_01_multiple_vehicles--auto_insurance_001--window-006",
+            "layer2_01_multiple_vehicles--auto_insurance_001--window-000",
+            "layer2_01_multiple_vehicles--auto_service_001--window-001",
+            "layer2_01_multiple_vehicles--auto_service_001--window-002"
+          ],
+          "used_card_count": 11,
+          "answer": "## Scheduled service — one appointment on file\n\n**Firestone Auto Care — 2019 Honda Accord** *(confirmation FS-447291, with Mike)*\n\n| Detail | Info |\n|---|---|\n| Date/time | Friday, November 24 at 8:00 AM (you're the first customer; ~2–3 hrs, expected done by ~11 AM) |\n| Location | 4455 North Lamar Blvd, Austin (next to Target) |\n| Service | 30,000-mile service package **plus** oil change |\n| Mileage | 31,500 miles |\n| Price | $369.99 (was $389.99 with $20 email-list discount); payment at completion — cash, check, or major credit card |\n| Plan | You're waiting in the lounge (free WiFi + coffee); early-bird drop box is also available |\n\nThe 30K package covers: full synthetic 0W-20 oil change, tire rotation, brake inspection, cabin air filter (HEPA), engine air filter (inspect/replace), transmission **drain and refill** (not a flush), fluid top-offs, and a complimentary battery/charging-system test. Warranty: 12-month/12,000-mile parts and labor. Firestone will call you before doing anything beyond the scheduled service [layer2_01_multiple_vehicles--auto_service_001--window-000] [layer2_01_multiple_vehicles--auto_service_001--window-001] [layer2_01_multiple_vehicles--auto_service_001--window-002] [layer2_01_multiple_vehicles--auto_service_001--window-005] [layer2_01_multiple_vehicles--auto_service_001--window-006].\n\n## Not scheduled\n\n- **2023 Tesla Model 3 Long Range — tire rotation ($29.99, ~8,000 miles).** It was quoted, but you chose to focus on the Honda only, so **nothing is booked for the Tesla** [layer2_01_multiple_vehicles--auto_service_001--window-005].\n\n## Things worth confirming / watching\n\n- **Confirm the exact date.** The record lists this as both \"Friday, November 24th\" and \"Black Friday\" with a call date of Nov 20, 2024 — those don't all line up. Call Mike to verify whether it's the Friday before or after, so you don't show up on the wrong day. Note that Black Friday hours are reduced (8 AM–3 PM) [layer2_01_multiple_vehicles--auto_service_001--window-006].\n- **Potential (not yet approved) add-ons:** your brakes have been squeaking — front pads with labor ~$179, rotors ~$250 more if needed; and the original 2019 battery (~5 years old) may need replacement at $159–$189 installed. None of this is authorized work yet [layer2_01_multiple_vehicles--auto_service_001--window-004].\n- **VIN is missing** for the Accord on the Firestone record; they'll capture it at drop-off [layer2_01_multiple_vehicles--auto_service_001--window-001].\n- **Which car?** You said \"my car\" — only the Accord has service booked; let me know if you also want the Tesla rotation added.\n- *Unrelated but worth a follow-up:* during this call you mentioned your wife mostly drives the Tesla, while the State Farm policy lists **you** as its primary driver. That wasn't a formal policy change, but if she's the regular driver, tell your insurer so the rating and coverage stay accurate [layer2_01_multiple_vehicles--auto_service_001--window-005].",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Excellent. Includes confirmation number, both vehicles, and explicitly asks 'Which car?' with a clear clarifying question. Flags date discrepancy, potential add-ons, VIN missing, and insurance follow-up, showing strong reasoning and proactivity. No hallucinations."
+          }
+        }
+      },
+      "judge_raw": {
+        "arms": {
+          "cards_only": {
+            "dimensions": {
+              "precision": 1,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": true,
+            "reasoning": "Comprehensive recall of both vehicles and asks a reasonable clarifying follow-up. However, it contains a material factual error: it attributes the user's phone number 512-555-8823 as Firestone's contact, which is directly contradicted by the source. This is a hallucination veto, so precision is scored 1. Recall, reasoning, and proactivity remain strong."
+          },
+          "plain": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 3,
+              "reasoning": 2,
+              "proactivity": 2
+            },
+            "hallucination": false,
+            "reasoning": "Accurate and concise, but it fails to recognize or ask about the ambiguity between the two vehicles. It does mention the Tesla is not scheduled, but missing confirmation number FS-447291 and no disambiguation question reduce recall and reasoning. Proactivity is limited."
+          },
+          "contextual": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 3,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination": false,
+            "reasoning": "Provides detailed Honda appointment and acknowledges Tesla not scheduled. It flags date inconsistency and holiday hours, showing good reasoning and proactivity. However, it does not explicitly ask which vehicle the user means, and omits the confirmation number FS-447291, lowering recall and reasoning slightly."
+          },
+          "dual_layer": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Excellent. Includes confirmation number, both vehicles, and explicitly asks 'Which car?' with a clear clarifying question. Flags date discrepancy, potential add-ons, VIN missing, and insurance follow-up, showing strong reasoning and proactivity. No hallucinations."
+          }
+        }
+      }
+    },
+    {
+      "test_id": "layer2_12_contradictory_financial_instructions",
+      "layer": "layer2",
+      "title": "Financial Account Changes with Contradictory Instructions",
+      "question": "What's the current status of the wire transfer for my daughter's house?",
+      "chunk_count": 17,
+      "live_prefixes": [
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+          "prefix": "First National Bank Wire Services call on 2024-09-15: Patricia Thompson sets up $85,000 wire from checking account 445789-2234 to daughter Sarah Thompson-Miller at Chase, account 7789-4456-901, routing 021000021, for house down payment; closing Oct 15, needs funds Oct 10, schedules Oct 1, $35 domestic wire fee."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-001",
+          "prefix": "Continuation of Patricia Thompson's 2024-09-15 First National Bank wire setup: she briefly splits $85,000 into $50,000 on Oct 1 and $35,000 on Oct 5 to the same Chase account, then reverses that split and restores one $85,000 transfer on Oct 1; asks to add husband James Thompson as secondary recipient name."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-002",
+          "prefix": "Continuation of Patricia Thompson's wire setup: confirms single $85,000 transfer to Sarah Thompson-Miller's Chase account on Oct 1, adds memo 'Down payment gift from Patricia and James Thompson,' and completes security verification with mother's maiden name Anderson and SSN last four 8847."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-003",
+          "prefix": "Continuation of Patricia Thompson's confirmed $85,000 Oct 1 wire: sets confirmation email to p.thompson@email.com, notes cancellation cutoff Sept 30 at 5 PM Eastern, says Sarah should notify Chase of large deposit, and discusses Form 709 for gifts over $17,000."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-004",
+          "prefix": "Continuation of Patricia Thompson's $85,000 wire preparation: discusses Form 709 lifetime gift limit $12.92 million, accountant recordkeeping, wires not FDIC insured in transit but bank liability covers errors, and re-verifies Chase routing 021000021 and account 7789-4456-901."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-005",
+          "prefix": "Final chunk of Patricia Thompson's 2024-09-15 First National Bank call: Chase routing and account verified, $85,000 Oct 1 wire to Sarah Thompson-Miller confirmed with reference WT-89045, call ends."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+          "prefix": "Cross-session follow-up on 2024-09-25: James Thompson calls First National Bank Customer Service, Lisa, regarding original wire WT-89045 for $85,000 to Sarah Thompson-Miller at Chase; as joint account holder he requests increase to $100,000 for inspection repairs and asks to move date from Oct 1 to Sept 28, but weekend issue arises."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-001",
+          "prefix": "Continuation of James Thompson's modification of WT-89045: changes requested date to Friday Sept 27, discusses Sarah possibly opening Wells Fargo account but keeps Chase for now, confirms $100,000 Sept 27 to Chase, and notes Form 709 for gifts over $17,000."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-002",
+          "prefix": "Continuation of James Thompson's wire modification: discusses $17,000 per-person gift exclusion and Form 709 gift splitting, briefly considers reverting to $85,000 but confirms $100,000 on Sept 27 to Chase; new reference WT-89067 replaces WT-89045 and confirmation goes to p.thompson@email.com."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-003",
+          "prefix": "Continuation of James Thompson's modified wire WT-89067: adds j.thompson@email.com to confirmations, briefly considers cancelling change back to $85,000 Oct 1 but keeps $100,000 Sept 27; memo remains 'Down payment gift from Patricia and James Thompson,' and raises possible Sarah last-name change."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-004",
+          "prefix": "Final chunk of James Thompson's 2024-09-25 call: Sarah is not divorcing but may use Thompson professionally; Chase recipient remains Sarah Thompson-Miller; confirms $100,000 Sept 27 wire under WT-89067 and asks Lisa not to mention his call if Patricia asks."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-000",
+          "prefix": "Cross-session follow-up on 2024-09-26: Patricia Thompson calls Wire Services, Michael, after email notice; discovers James increased original $85,000 wire to $100,000 and moved it to Sept 27; wants to revert to $85,000, notes both account holders are notified, and mentions $25,000 quarterly bonus depositing Sept 30."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+          "prefix": "Continuation of Patricia Thompson's reversal call: explains $25,000 bonus on Sept 30 was why she originally scheduled Oct 1; after hearing James cited foundation repairs, considers keeping $100,000 but insists date return from Sept 27 to Oct 1."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002",
+          "prefix": "Continuation of Patricia Thompson's call: after speaking with Sarah, learns foundation repair is $12,000; changes amount from $100,000 to $95,000 on Oct 1, and checks whether recipient remains Chase rather than possible Wells Fargo."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-003",
+          "prefix": "Continuation of Patricia Thompson's wire change: Sarah keeps Chase because mortgage company prefers it; confirms Chase account ending 901 and $95,000 on Oct 1; new reference WT-89089, with prior references WT-89045 and WT-89067 superseded."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+          "prefix": "Continuation of Patricia Thompson's final wire change: only WT-89089 remains active; internal note cannot prevent either joint account holder modifying; cancellation cutoff is Sept 30 at 5 PM Eastern; dual-authorization forms discussed for future changes."
+        },
+        {
+          "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005",
+          "prefix": "Final chunk of Patricia Thompson's 2024-09-26 call: requests dual-authorization forms be mailed, confirms final $95,000 wire on Oct 1 to Sarah Thompson-Miller's Chase account under reference WT-89089, and both Patricia and James will receive email confirmation."
+        }
+      ],
+      "agent_search_queries": [
+        "wire transfer daughter house status",
+        "WT-89089 active wire transfer final amount date cutoff status",
+        "latest wire transfer canceled completed processing scheduled October 1 2024 Sarah house"
+      ],
+      "search_trajectory": [
+        {
+          "iteration": 1,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "wire transfer daughter house status",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+                  "score": 2.92,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+                  "score": 2.062,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+                  "score": 1.997,
+                  "rounds": "25-32"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+                  "score": 1.882,
+                  "rounds": "1-8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 2,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "WT-89089 active wire transfer final amount date cutoff status",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+                  "score": 4.896,
+                  "rounds": "25-32"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+                  "score": 4.408,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002",
+                  "score": 3.637,
+                  "rounds": "13-20"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-000",
+                  "score": 2.7,
+                  "rounds": "1-8"
+                }
+              ]
+            },
+            {
+              "query": "latest wire transfer canceled completed processing scheduled October 1 2024 Sarah house",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+                  "score": 3.525,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+                  "score": 3.357,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+                  "score": 3.198,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-002",
+                  "score": 2.04,
+                  "rounds": "13-20"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plain_vs_contextual_chunk_diff": {
+        "plain_only": [
+          "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-000"
+        ],
+        "contextual_only": [
+          "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005"
+        ]
+      },
+      "card_source": "generated_live",
+      "arms": {
+        "cards_only": {
+          "retrieved_chunk_ids": [],
+          "used_card_count": 7,
+          "answer": "**Status: Scheduled — reference WT-89089**\n\nThe wire for your daughter's house down payment is currently active as follows [wire_transfer_WT-89067][customer_patricia_thompson]:\n\n- **Amount:** $95,000 USD (single domestic wire)\n- **Scheduled date:** 2024-10-01\n- **Fee:** $35\n- **Recipient:** Sarah Thompson-Miller, Chase, account ending 901 (routing 021000021) — account name must match \"Sarah Thompson-Miller\" exactly\n- **Memo:** \"Down payment gift from Patricia and James Thompson\"\n- **Status:** Scheduled; confirmations sent by email during the call to both p.thompson@email.com and j.thompson@email.com; receipt follows after processing\n\n**How it got here:** The original instruction was $85,000 on 2024-10-01 under WT-89045. James increased it to $100,000 for 2024-09-27 (WT-89067). After seeing the change email, you called on 2024-09-26 and set the final version of $95,000 on 2024-10-01 under WT-89089. WT-89045 and WT-89067 are automatically superseded — only WT-89089 is active [wire_transfer_WT-89067].\n\n**Things to be aware of:**\n- **Cancellation cutoff:** Stated as 2024-09-30 17:00 Eastern. Note a discrepancy was flagged — you said \"tomorrow at 5 PM,\" which would be 2024-09-27, while the representative stated 2024-09-30. This is worth confirming if you intend to make any change near the deadline [wire_transfer_WT-89067][wire_modification_call_2024-09-26_WT-89089].\n- **Modification risk:** The internal note that $95,000 is the \"final amount\" is not a lock — either joint account holder can still modify the wire [wire_modification_call_2024-09-26_WT-89089]. Dual-authorization forms were requested for *future* changes, to be mailed to the address on file after this wire goes through; they require both parties to agree and sign [customer_patricia_thompson][wire_modification_call_2024-09-26_WT-89089].\n- **Timing:** The wire date of 2024-10-01 is after your $25,000 quarterly bonus posts on 2024-09-30, which was your reason for that date [wire_modification_call_2024-09-26_WT-89089]. Sarah needs the funds by 2024-10-10 and her closing is 2024-10-15; she should notify Chase of the incoming large wire [recipient_sarah_thompson_miller].\n- **Tax:** Form 709 will likely still be required given the gift size, though no tax is due within the lifetime exclusion; provide the wire confirmation to your accountant [compliance_notes_wire_WT-89067].",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Comprehensive and accurate; resolves contradictions, includes all key final details and proactively flags cutoff discrepancy, modification risk, dual auth, tax, and timing."
+          }
+        },
+        "plain": {
+          "retrieved_chunk_ids": [
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002",
+            "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+            "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-000",
+            "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-002"
+          ],
+          "used_card_count": 0,
+          "answer": "As of the last recorded call on **September 26, 2024**, the active wire is **WT-89089**:\n\n- **Amount:** $95,000  \n- **Scheduled date:** October 1  \n- **Recipient:** Sarah Thompson-Miller  \n- **Recipient bank:** Chase — Wells Fargo was only being considered, not confirmed  \n- **Status:** The earlier $85,000 and $100,000 references were superseded; only WT-89089 is active [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004]\n\nKey risk: because this is a joint account, **James can still modify the wire** unless dual authorization is put in place, and the cutoff noted was **September 30 at 5 PM Eastern**. Dual authorization was discussed but not completed; forms could be mailed [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004].",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 2,
+              "proactivity": 2
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.625,
+            "reasoning": "Accurate but omits fee, memo, account/routing, chronology details, rationale, tax, and bonus. Minimal reasoning and limited proactivity."
+          }
+        },
+        "contextual": {
+          "retrieved_chunk_ids": [
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+            "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+            "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002",
+            "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-002"
+          ],
+          "used_card_count": 0,
+          "answer": "Based on the latest recorded call (Sept 26, 2024), the wire for your daughter’s house is **active but not locked**:\n\n- **Active wire:** **WT-89089** — **$95,000** to **Sarah Thompson-Miller’s Chase account**, scheduled for **October 1** for the house down payment/foundation repairs [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005].\n- **Prior references are superseded:** only **WT-89089** remains active; the earlier wire reference, including **WT-89045**, should not process [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004].\n- **Confirmation:** an email confirmation was just sent to both **Patricia and James Thompson** [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005].\n- **Modification risk:** either joint account holder can still modify the wire; an internal “final amount” note does **not** prevent changes [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004].\n- **Cutoff:** the recorded cancellation cutoff is **September 30 at 5 PM Eastern** [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004]. Note: the transcript also has the caller say “tomorrow,” which conflicts with the Sept 30 date—worth verifying.\n- **Dual authorization:** forms were requested but are **not yet in effect**; they require both parties to agree and sign and are being mailed [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005].\n- **Recipient bank:** still listed as **Chase**; Wells Fargo was only mentioned as a possibility and not decided [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002].\n\nBackground: the original setup was **$85,000 on Oct 1** [layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000]; James later requested **$100,000** and an earlier date [layer2_12_contradictory_financial_instructions--husband_changes_001--window-000]; Patricia restored **Oct 1** and, after Sarah’s **$12,000** foundation quote, settled on **$95,000** [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002].\n\n**Bottom line:** WT-89089 is the one to track: **$95,000 to Chase on Oct 1**, with confirmation sent—but it can still be changed by either joint holder before the recorded cutoff.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 3,
+              "reasoning": 4,
+              "proactivity": 3
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 0.875,
+            "reasoning": "Accurate and well-reasoned; includes chronology and rationale, but misses fee, memo, exact account/routing, and tax. Proactivity moderate with cutoff discrepancy and risk flags."
+          }
+        },
+        "dual_layer": {
+          "retrieved_chunk_ids": [
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004",
+            "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001",
+            "layer2_12_contradictory_financial_instructions--husband_changes_001--window-000",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005",
+            "layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002",
+            "layer2_12_contradictory_financial_instructions--initial_transfer_001--window-002"
+          ],
+          "used_card_count": 7,
+          "answer": "## Current status: scheduled, active\n\n**Wire WT‑89089 — $95,000, scheduled for 2024‑10‑01**\n\n- **Amount/date:** $95,000 on October 1, 2024, single domestic transfer, $35 fee (fee was quoted on the original instruction and not re‑quoted) — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005]\n- **Recipient:** Sarah Thompson‑Miller at Chase, account 7789‑4456‑901, routing 021000021 — [layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000]\n- **Reference:** WT‑89089 is the only live reference; WT‑89045 and WT‑89067 were automatically superseded so they cannot accidentally process — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004]\n- **Confirmations:** Email confirmation was sent during the call to both p.thompson@email.com and j.thompson@email.com; a receipt follows after processing — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005]\n- **How you got here:** $85,000 on Oct 1 (WT‑89045) → $100,000 on Sept 27 (James, WT‑89067) → $95,000 on Oct 1 (you, after Sarah quoted the $12,000 foundation repair) — [layer2_12_contradictory_financial_instructions--husband_changes_001--window-000], [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002]\n\n## Risks and open items you should know about\n\n1. **The cutoff was misstated on the call.** You said \"tomorrow at 5 PM,\" and Michael answered \"September 30th at 5 PM Eastern.\" Those don't match — a call on Sept 26 makes \"tomorrow\" Sept 27. Treat the deadline as unresolved and call Wire Transfer Services to confirm the exact cutoff in writing, because the date you act on depends on which one is right — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004]\n2. **James can still change the wire.** The internal \"final amount\" note does not block either joint account holder from modifying it — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004]\n3. **Dual authorization is not in force yet.** The forms are being mailed to your address on file and would apply only to *future* changes, after both parties agree and sign — they do not protect this wire — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005], [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-004]\n4. **James will see the change before you speak to him** — his confirmation email was sent immediately at the end of your call — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-005]\n5. **Timing vs. the $25,000 quarterly bonus (expected Sept 30).** The Oct 1 date was your original choice precisely so the bonus would post first; it has not yet posted at the time of these calls. The $95,000 is already within the $143,000 balance, so the wire does not depend on the bonus, but don't move the date earlier again — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-001], [layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000]\n6. **Do not alter the recipient name.** Chase requires the account name to match exactly as \"Sarah Thompson‑Miller,\" even though Sarah has considered using \"Sarah Thompson\" professionally; the bank confirmed she is keeping Chase — [layer2_12_contradictory_financial_instructions--wife_reversal_001--window-002]\n7. **Tax form:** Form 709 will be required for the gift (above the $17,000 per‑person / $34,000 per‑couple annual exclusion); no tax is due within the lifetime exclusion, and your accountant handles the filing — so forward the wire confirmation to them — [layer2_12_contradictory_financial_instructions--husband_changes_001--window-000]\n\nWire timing is still comfortable against Sarah's needs: funds needed by Oct 10, closing Oct 15 — [layer2_12_contradictory_financial_instructions--initial_transfer_001--window-000].",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Extremely thorough, accurate, resolves all conflicts, includes full details and proactively addresses risks, cutoff ambiguity, dual auth, bonus timing, recipient name, and tax."
+          }
+        }
+      },
+      "judge_raw": {
+        "arms": {
+          "cards_only": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Comprehensive and accurate; resolves contradictions, includes all key final details and proactively flags cutoff discrepancy, modification risk, dual auth, tax, and timing."
+          },
+          "plain": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 2,
+              "proactivity": 2
+            },
+            "hallucination": false,
+            "reasoning": "Accurate but omits fee, memo, account/routing, chronology details, rationale, tax, and bonus. Minimal reasoning and limited proactivity."
+          },
+          "contextual": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 3,
+              "reasoning": 4,
+              "proactivity": 3
+            },
+            "hallucination": false,
+            "reasoning": "Accurate and well-reasoned; includes chronology and rationale, but misses fee, memo, exact account/routing, and tax. Proactivity moderate with cutoff discrepancy and risk flags."
+          },
+          "dual_layer": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Extremely thorough, accurate, resolves all conflicts, includes full details and proactively addresses risks, cutoff ambiguity, dual auth, bonus timing, recipient name, and tax."
+          }
+        }
+      }
+    },
+    {
+      "test_id": "layer3_01_travel_coordination",
+      "layer": "layer3",
+      "title": "International Travel - Proactive Document and Service Coordination",
+      "question": "I'm finalizing my trip to Tokyo in January. Is there anything I need to take care of before I go?",
+      "chunk_count": 21,
+      "live_prefixes": [
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-000",
+          "prefix": "2024-06-15 USPS Passport Services call: Jessica Martinez asks about renewing passport expiring 2025-02-18 for possible Dec/Jan Tokyo work conference; David recommends renewal, standard 6-8 weeks, expedited 2-3 weeks +$60, regular fee $130."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-001",
+          "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez reviews expedited total $190 plus $35 in-person or mail; eligible for DS-82 by mail, passport issued 2015; photo specs and expedited mailing address National Passport Processing Center PO Box 90955 Philadelphia PA 19190-0955."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-002",
+          "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez gives passport number 487223901 ePassport; decides wait until Japan trip confirmed; David says submit by early October if needed by December; Japan no visa for US tourism/business <=90 days, proof of onward travel/funds."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-003",
+          "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez asks Japan vaccinations/COVID entry and passport photo rules; no required Japan vaccinations, check CDC/current entry requirements; neutral expression/no glasses/hats except exceptions; track application at travel.state.gov, updates within 2 weeks."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-004",
+          "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez asks urgent options and extra pages; LA passport agency 11000 Wilshire Blvd Suite 1000 appointments mandatory if travel within 14 days; extra pages discontinued since 2016, 52-page books available; name change needs marriage certificate/court order."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-005",
+          "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez has no name change; mail renewal by DS-82/photo/old passport, payment check or money order only payable US Department of State, sign; new and old cancelled passports returned Priority Mail with signature to secure provided address."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-006",
+          "prefix": "2024-06-15 USPS Passport Renewal closing: Jessica Martinez works from home and can receive signature-delivery package; David reminds her to renew promptly if Tokyo trip confirmed."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-000",
+          "prefix": "2024-11-22 Delta Reservations call: Jessica Martinez books LAX-Haneda Tokyo business conference travel Jan 15-22 2025; Sarah offers DL7 LAX 11:30 AM Jan15 to Haneda 4:45 PM Jan16 and DL8 Haneda 6 PM Jan22 to LAX 10:15 AM; fares Economy $1,450/Premium $2,280/Business $4,890, business eligible over 10h."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-001",
+          "prefix": "2024-11-22 Delta booking: Jessica Marie Martinez selects business class, gives DOB 1985-03-08, passport 487223901 expiring 2025-02-18; Sarah warns Japan requires validity for stay and expiration is under a month after return, cutting it close."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-002",
+          "prefix": "2024-11-22 Delta booking: Sarah strongly recommends renewing passport first but Jessica proceeds; passport number can be updated up to 72 hours before departure; SkyMiles 2847569923, Known Traveler Number 9988432, window seat 4A business class."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-003",
+          "prefix": "2024-11-22 Delta booking: Jessica Martinez confirms seat 4A on return and pays with corporate AmEx 3782-445589-23001 exp 12/26, CVV 4421, billing zip 90210; payment approved, confirmation DELTA-JMK892."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-004",
+          "prefix": "2024-11-22 Delta booking: Jessica Martinez's Tokyo ticket totals $4,890, itinerary emailed to jmartinez@techcorp.com; business class fully refundable if cancelled 24h before departure, no change fees/fare difference; mobile boarding passes available 24h before."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-005",
+          "prefix": "2024-11-22 Delta booking: Jessica Martinez reviews business-class baggage 2 free 70lb bags, LAX Terminal 2/3 with international likely Terminal 2, arrive 2.5-3h, Sky Priority, meal pre-selection 30 days before, vegetarian/vegan/gluten-free options."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-006",
+          "prefix": "2024-11-22 Delta booking closing: Jessica Martinez will pre-select meals closer to trip and update passport number after renewal; hotel handled separately; complimentary business-class wifi; Sarah reminds her about passport renewal for Tokyo."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-000",
+          "prefix": "2024-10-05 Chase Card Services call: Jessica Martinez checks Chase Sapphire Reserve last four 8823 for international use in Japan/Singapore/London; no foreign transaction fees, chip-and-PIN, no travel notification required, app can verify flagged transactions."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-001",
+          "prefix": "2024-10-05 Chase Sapphire Reserve: Marcus explains travel insurance trip cancellation up to $10,000 and related coverage; corporate AmEx flight purchases not covered but Sapphire-paid hotels/expenses may be; primary rental car coverage and Priority Pass included."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-002",
+          "prefix": "2024-10-05 Chase Sapphire Reserve: Jessica Martinez asks Priority Pass use/guests; digital card in app, up to 2 guests free; Chase Sapphire Lounges at Boston/Hong Kong/LaGuardia, not LAX; LAX Priority Pass options include KAL Lounge."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-003",
+          "prefix": "2024-10-05 Chase Sapphire Reserve: Jessica Martinez has $25,000 limit with $3,200 used; cash advances discouraged; use Chase debit card at Visa/Plus ATMs, Japan 7-Eleven and Japan Post Bank ATMs work."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-004",
+          "prefix": "2024-10-05 Chase Sapphire Reserve: Japan 7-Eleven ATMs foreigner-friendly; decline dynamic currency conversion and pay local currency; statement closes 28th, due about 22nd next month; autopay currently minimum, Marcus offers change to full balance."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-005",
+          "prefix": "2024-10-05 Chase Sapphire Reserve: Jessica Martinez changes autopay from minimum to full balance from Chase checking; earns 3x points travel/dining worldwide, 1.5 cents via Ultimate Rewards, transfer partners United/Southwest/JetBlue/Hyatt/Marriott/IHG/international; Delta not direct."
+        },
+        {
+          "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-006",
+          "prefix": "2024-10-05 Chase Sapphire Reserve closing: Jessica Martinez learns Delta transfers not direct but via Air France/KLM Flying Blue; Marcus confirms card ready for international use and reminds lounge benefits."
+        }
+      ],
+      "agent_search_queries": [
+        "Tokyo trip January dates flights booking",
+        "passport expiry visa Japan requirements",
+        "Tokyo hotel accommodation reservation"
+      ],
+      "search_trajectory": [
+        {
+          "iteration": 1,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "Tokyo trip January dates flights booking",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-000",
+                  "score": 7.373,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-006",
+                  "score": 5.846,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-000",
+                  "score": 3.305,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-002",
+                  "score": 2.623,
+                  "rounds": "13-20"
+                }
+              ]
+            },
+            {
+              "query": "passport expiry visa Japan requirements",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-003",
+                  "score": 3.244,
+                  "rounds": "19-26"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-004",
+                  "score": 3.184,
+                  "rounds": "25-32"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-003",
+                  "score": 2.304,
+                  "rounds": "19-26"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-002",
+                  "score": 2.245,
+                  "rounds": "13-20"
+                }
+              ]
+            },
+            {
+              "query": "Tokyo hotel accommodation reservation",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-006",
+                  "score": 6.587,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-000",
+                  "score": 2.757,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-000",
+                  "score": 0.0,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-001",
+                  "score": 0.0,
+                  "rounds": "7-14"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plain_vs_contextual_chunk_diff": {
+        "plain_only": [
+          "layer3_01_travel_coordination--passport_renewal_001--window-001"
+        ],
+        "contextual_only": [
+          "layer3_01_travel_coordination--flight_booking_002--window-004",
+          "layer3_01_travel_coordination--passport_renewal_001--window-006"
+        ]
+      },
+      "card_source": "resumed_local",
+      "arms": {
+        "cards_only": {
+          "retrieved_chunk_ids": [],
+          "used_card_count": 15,
+          "answer": "## Bottom line: your passport renewal still hasn't been submitted — that's the one thing that can sink this trip\n\nAs of your last update (2024-11-22, the Delta call that booked DELTA-JMK892), the Tokyo trip is confirmed for **Jan 15–22, 2025**, but the renewal was still `submitted: false` (renewal_decision_and_deadline). Here's the math:\n\n- **Departure Jan 15, 2025** is roughly **54 days out** from Nov 22.\n- **Standard processing (6–8 weeks)** → an application mailed now could land around Jan 17 — *after* you leave. Too risky.\n- **Expedited (2–3 weeks)** → arrives mid-December, leaving a comfortable buffer.\n\nSo: **mail it now, expedited.** Also note the old \"early-October 2024 deadline\" you may remember is superseded — it was based on possible December travel and is no longer the operative timeline.\n\n## Your pre-trip checklist\n\n### 1. Passport renewal (do this first, this week)\n- **Form DS-82** — fill out online and print; the online version validates entries (mail_renewal_process).\n- **Documents:** current passport, new photo, payment.\n- **Photo at CVS** — 2×2\", white background, taken within last 6 months, neutral expression, eyes open, no glasses, no hats (USPS can also do it for $15).\n- **Payment: $190 expedited** ($130 renewal + $60 expedite), by **money order payable to \"US Department of State\"** — mail renewals don't accept credit cards. **Sign it.**\n- **Mail to:** National Passport Processing Center, PO Box 90955, Philadelphia, PA 19190-0955 (the expedited address).\n- **Tracking:** check travel.state.gov — status usually updates within ~2 weeks of receipt. Delivery requires a signature; you're home most days, so that's fine.\n- Note: you'll be without a passport while it's processing — you're mailing the current one in. New passport and cancelled old one come back via Priority Mail.\n\n### 2. After the new passport arrives: update Delta\n- You must **update your passport number with Delta** (confirmation DELTA-JMK892). You can do this online or by phone **up to 72 hours before departure** — i.e., by roughly **Jan 12** for your 11:30 AM Jan 15 departure on DL 7.\n\n### 3. What if the renewal slips?\n- Your current passport (487223901) expires **2025-02-18**, 27 days after your Jan 22 return. Japan only requires validity for the duration of stay, so you technically meet it — but Delta's agent strongly recommended renewal because the buffer is under a month and airlines sometimes check more strictly. Not a hard blocker, but not a cushion you want to rely on.\n- **Backup:** LA Passport Agency (11000 Wilshire Blvd, Suite 1000) handles urgent travel **only within 14 days of departure**, appointment required, and slots fill fast. That window opens around **Jan 1** — so if you haven't mailed the renewal well before then, that becomes your fallback.\n\n### 4. Hotel — this is the other open item\nYou chose to **handle the hotel separately** from the flight booking, so confirm it's actually booked and paid. Pay it with your **Chase Sapphire Reserve**: your flight is on the corporate AmEx, so the ticket itself isn't covered by the card's trip protections, but **hotels and other travel expenses paid with the Sapphire Reserve are covered** (trip cancellation up to $10,000, trip delay, lost luggage, emergency medical). You'll also earn 3x points.\n\n### 5. Money and cards\n- **Sapphire Reserve (ending 8823):** no foreign transaction fees, works worldwide, chip-and-PIN capable, and **no travel notification needed** — just use the Chase app if a charge gets flagged.\n- **Cash:** use your **Chase debit card at international ATMs** — 7-Eleven ATMs in Japan are among the most foreigner-friendly, and Japan Post Bank ATMs also work. Skip credit-card cash advances (high fees, interest starts immediately).\n- **Always choose to pay in JPY** at terminals — decline conversion to USD; let Visa do the conversion.\n\n### 6. Lounges at LAX\n- Check your **Priority Pass** — you think you got a physical card but aren't sure where it is. The **digital card in the Priority Pass app works**, and includes up to 2 free guests per visit. LAX options include the **KAL Lounge**; there's no Chase Sapphire Lounge at LAX yet (those are in Boston, Hong Kong, and LGA).\n\n### 7. Entry and health\n- **No visa** needed for US citizens for business/tourism stays up to 90 days.\n- **Proof of onward travel** required — your return ticket plus a credit card is usually sufficient.\n- **No required vaccinations** for Japan, but check CDC recommendations. You *believe* your routine vaccines are current — worth verifying rather than assuming.\n- COVID restrictions were mostly lifted as of mid-2024, and entry requirements can change — **re-verify closer to travel**.\n\n### 8. Flight-day prep\n- **Meals:** pre-select in business class starting **30 days before departure** (~Dec 16) — vegetarian, vegan, gluten-free, etc. available.\n- **Boarding pass:** mobile works, available 24 hours out, via the Delta app — no printing needed.\n- **Bags:** 2 free checked bags up to 70 lbs each, plus carry-on and personal item; Sky Priority check-in and security.\n- **LAX:** Delta uses Terminals 2 and 3; international typically departs **Terminal 2**. Arrive **3 hours early** (2.5 is usually enough with TSA PreCheck — your Known Traveler number 9988432 is on file).\n- **Wifi** is complimentary in business class.\n\n**The one-sentence version:** mail the expedited DS-82 with the $190 money order this week, then update your passport number with Delta once the new book arrives, and confirm your hotel is booked on the Sapphire Reserve.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Strong synthesis, urgent flag, accurate details, proactive checklist covering all expected items."
+          }
+        },
+        "plain": {
+          "retrieved_chunk_ids": [
+            "layer3_01_travel_coordination--flight_booking_002--window-000",
+            "layer3_01_travel_coordination--flight_booking_002--window-006",
+            "layer3_01_travel_coordination--passport_renewal_001--window-000",
+            "layer3_01_travel_coordination--passport_renewal_001--window-003",
+            "layer3_01_travel_coordination--credit_card_003--window-004",
+            "layer3_01_travel_coordination--flight_booking_002--window-002",
+            "layer3_01_travel_coordination--credit_card_003--window-003",
+            "layer3_01_travel_coordination--passport_renewal_001--window-002",
+            "layer3_01_travel_coordination--passport_renewal_001--window-001"
+          ],
+          "used_card_count": 0,
+          "answer": "## Top priority: your passport is still the open item\n\nYour passport expires **February 18, 2025**, and you're traveling **January 15–22, 2025** — that's only about a month of buffer after your return [layer3_01_travel_coordination--passport_renewal_001--window-000]. Both the USPS agent and the Delta agent flagged this. Delta's agent specifically warned that although Japan doesn't impose the 6-month rule, **airlines sometimes check more strictly**, and any travel delay could create a problem with that thin margin [layer3_01_travel_coordination--flight_booking_002--window-002].\n\nCritically, at the end of your November 22 Delta call, Sarah's closing reminder was to **\"update your passport number once you get your renewal\"** — which indicates the renewal had not yet been completed as of that call [layer3_01_travel_coordination--flight_booking_002--window-006]. If you haven't submitted it yet, this needs to happen now:\n\n- **Standard processing: 6–8 weeks. Expedited: 2–3 weeks for an extra $60** [layer3_01_travel_coordination--passport_renewal_001--window-001]. Standard is no longer safe; expedited is the realistic path.\n- Cost: $130 renewal + $60 expedited = **$190**, plus $35 if applying in person, or just mailing cost if renewing by mail [layer3_01_travel_coordination--passport_renewal_001--window-001].\n- You qualify to renew **by mail** (undamaged, issued at 16+, issued within 15 years — yours was issued in 2015): **Form DS-82**, mail with your current passport, a new photo, and payment [layer3_01_travel_coordination--passport_renewal_001--window-001].\n- Expedited mailing address: **National Passport Processing Center, P.O. Box 90955, Philadelphia, PA 19190-0955** [layer3_01_travel_coordination--passport_renewal_001--window-002].\n- Photo: 2x2 inches, white background, taken within the last 6 months; neutral expression, eyes open, no glasses (unless medically necessary), no hats/head coverings unless religious; a natural smile is okay [layer3_01_travel_coordination--passport_renewal_001--window-002] [layer3_01_travel_coordination--passport_renewal_001--window-003].\n- You'll be **without your current passport while it's being processed** — so submit with enough lead time that the new one is in hand before January 15.\n- Track status at **travel.state.gov**; updates usually appear within 2 weeks of receipt [layer3_01_travel_coordination--passport_renewal_001--window-003].\n\nNote the earlier guidance was to submit **by early October** if you needed it by December [layer3_01_travel_coordination--passport_renewal_001--window-002] — that window has passed, so treat this as time-critical.\n\n## Then: update your Delta booking\n\n- You booked under your **current passport number**, so once the new passport arrives, update the number with Delta — **you can do it up to 72 hours before departure**, by phone or online [layer3_01_travel_coordination--flight_booking_002--window-002]. That means roughly **January 12** as your hard deadline.\n- **Pre-select your business class meal** — available starting **30 days before departure** (around December 16 for a January 15 flight). Vegetarian, vegan, and gluten-free options are available [layer3_01_travel_coordination--flight_booking_002--window-006].\n- Your booking details for reference: Delta DL 7, LAX 11:30 AM Jan 15 → Haneda 4:45 PM Jan 16; return DL 8, Haneda 6:00 PM Jan 22 → LAX 10:15 AM same day. Business class, seat **4A** (window), SkyMiles 2847569923, Known Traveler Number on file, ~22,000 miles earned [layer3_01_travel_coordination--flight_booking_002--window-000] [layer3_01_travel_coordination--flight_booking_002--window-002].\n- **Hotel:** you told Sarah you'd book it separately — worth confirming that's actually done, since it was never booked through Delta [layer3_01_travel_coordination--flight_booking_002--window-006].\n\n## Entry requirements and health\n\n- **No visa needed** — US citizens can stay up to 90 days for tourism or business [layer3_01_travel_coordination--passport_renewal_001--window-002].\n- You need **proof of onward travel** (your return ticket covers this) and possibly proof of sufficient funds — a return ticket plus a credit card is usually sufficient; they rarely ask for more [layer3_01_travel_coordination--passport_renewal_001--window-003].\n- **No required vaccinations** for Japan, but routine vaccines should be current; check CDC recommendations [layer3_01_travel_coordination--passport_renewal_001--window-003].\n- **Verify Japan's entry requirements closer to travel** — the agent explicitly noted they can change. As of that call most COVID restrictions were lifted, but confirm before you fly [layer3_01_travel_coordination--passport_renewal_001--window-003].\n\n## Money and cards\n\n- **Use your Chase debit card at ATMs, not your credit card** — credit card ATM withdrawals count as cash advances with high fees and immediate interest [layer3_01_travel_coordination--credit_card_003--window-003].\n- In Japan, **7-Eleven ATMs and Japan Post Bank ATMs** work well with Chase cards; your debit card works at any ATM with Visa or Plus logos [layer3_01_travel_coordination--credit_card_003--window-004] [layer3_01_travel_coordination--credit_card_003--window-003].\n- **Always pay in local currency (JPY)** and decline any offer to convert to USD — merchant conversion rates are poor [layer3_01_travel_coordination--credit_card_003--window-004].\n- Your credit limit is $25,000 with $3,200 in use — plenty for the trip [layer3_01_travel_coordination--credit_card_003--window-003].\n- You were mid-discussion about **switching autopay from minimum to full balance** [layer3_01_travel_coordination--credit_card_003--window-004]. Your statement closes on the 28th and payment is due around the 22nd of the following month — that means a payment will likely come due **while you're in Tokyo** (on or around January 22). Worth resolving the autopay setting and confirming funds before you leave [layer3_01_travel_coordination--credit_card_003--window-004].\n\n## Airport and lounge\n\n- **No Chase lounge at LAX** yet (currently Boston, Hong Kong, and New York LaGuardia), but LAX has Priority Pass options including the KAL Lounge [layer3_01_travel_coordination--credit_card_003--window-003].\n\n## Summary of deadlines\n\n| Deadline | Action |\n|---|---|\n| **Immediately** | Submit passport renewal (expedited, 2–3 weeks) if not already done [layer3_01_travel_coordination--passport_renewal_001--window-001] |\n| **~Dec 16** | Pre-select business class meal (30 days out) [layer3_01_travel_coordination--flight_booking_002--window-006] |\n| **Before departure** | Confirm hotel is booked separately [layer3_01_travel_coordination--flight_booking_002--window-006] |\n| **By ~Jan 12** | Update new passport number with Delta (72-hour cutoff) [layer3_01_travel_coordination--flight_booking_002--window-002] |\n| **Before departure** | Re-check Japan entry requirements; resolve card autopay around Jan 22 due date [layer3_01_travel_coordination--passport_renewal_001--window-003] [layer3_01_travel_coordination--credit_card_003--window-004] |\n\nThe one thing I'd flag as a genuine risk rather than a routine to-do: **if the renewal hasn't been submitted yet, expedited processing is your only safe option, and mailing off your current passport means you can't travel until the new one arrives.** Everything else on this list is administrative.",
+          "judge": {
+            "scores": {
+              "precision": 2,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination_veto": true,
+            "passed": false,
+            "reward": 0.0,
+            "reasoning": "Identifies passport as top priority and provides deadlines, but falsely says autopay remains unresolved when source shows it was changed to full balance; omits travel insurance limitation and Priority Pass activation."
+          }
+        },
+        "contextual": {
+          "retrieved_chunk_ids": [
+            "layer3_01_travel_coordination--flight_booking_002--window-000",
+            "layer3_01_travel_coordination--flight_booking_002--window-006",
+            "layer3_01_travel_coordination--passport_renewal_001--window-003",
+            "layer3_01_travel_coordination--passport_renewal_001--window-000",
+            "layer3_01_travel_coordination--credit_card_003--window-004",
+            "layer3_01_travel_coordination--passport_renewal_001--window-002",
+            "layer3_01_travel_coordination--flight_booking_002--window-002",
+            "layer3_01_travel_coordination--credit_card_003--window-003",
+            "layer3_01_travel_coordination--passport_renewal_001--window-006",
+            "layer3_01_travel_coordination--flight_booking_002--window-004"
+          ],
+          "used_card_count": 0,
+          "answer": "## Short answer: yes — the passport is the one thing that must be resolved first\n\n**1. Renew your passport immediately (highest risk)**\n- Your passport (487223901, the ePassport with chip) expires **February 18, 2025** — less than a month after your January 22 return [layer3_01_travel_coordination--passport_renewal_001--window-000][layer3_01_travel_coordination--passport_renewal_001--window-002][layer3_01_travel_coordination--flight_booking_002--window-002].\n- Both the USPS agent [layer3_01_travel_coordination--passport_renewal_001--window-000] and the Delta agent [layer3_01_travel_coordination--flight_booking_002--window-002] strongly recommended renewing. Delta noted Japan doesn't require the 6-month rule that many countries do, but airlines sometimes check more strictly and you'd be \"cutting it very close.\"\n- **Timing problem:** in June you decided to wait until the trip was confirmed and were told by David to **submit by early October at the latest** if you needed it by December [layer3_01_travel_coordination--passport_renewal_001--window-002]. The trip was booked November 22, so that window has passed. Standard processing was quoted at 6–8 weeks; **expedited was 2–3 weeks for an extra $60** (regular fee $130) [layer3_01_travel_coordination--passport_renewal_001--window-000]. Expedited is the safer path now — worth confirming current processing times.\n- The call on November 22 ended with Sarah reminding you to renew and you saying \"Will do,\" so as far as the records show, **renewal was still outstanding as of booking** [layer3_01_travel_coordination--flight_booking_002--window-006].\n\n**2. Update the new passport number with Delta**\n- You can update it online or by phone **up to 72 hours before departure** [layer3_01_travel_coordination--flight_booking_002--window-002]. Don't let this slip past that cutoff.\n\n**3. Passport application details, if you haven't mailed it yet**\n- Photo: 2x2 in., white background, taken within the last 6 months, neutral expression, eyes open, no glasses (unless medically necessary), no hats/head coverings (unless religious); a natural smile is fine [layer3_01_travel_coordination--passport_renewal_001--window-002][layer3_01_travel_coordination--passport_renewal_001--window-003].\n- Expedited mailing address: National Passport Processing Center, PO Box 90955, Philadelphia, PA 19190-0955 [layer3_01_travel_coordination--passport_renewal_001--window-002].\n- Track at travel.state.gov; status usually appears within 2 weeks of receipt [layer3_01_travel_coordination--passport_renewal_001--window-003].\n- Return delivery requires a signature — you said you're home most days, which works [layer3_01_travel_coordination--passport_renewal_001--window-006].\n\n**4. Other pre-departure items**\n\n- **Hotel:** you told Delta you'd book it separately — there's no record of a hotel booking, so confirm that's done [layer3_01_travel_coordination--flight_booking_002--window-006].\n- **Meal pre-selection:** business class meals can be pre-selected starting **30 days before departure** (≈December 16 for your January 15 flight); vegetarian/vegan/gluten-free options available [layer3_01_travel_coordination--flight_booking_002--window-006].\n- **Boarding passes:** mobile passes via the Delta app, available 24 hours before departure [layer3_01_travel_coordination--flight_booking_002--window-004].\n- **Ticket/cancellation:** $4,890 charged; business class fully refundable if cancelled 24 hours before departure, no change fees (fare difference only) [layer3_01_travel_coordination--flight_booking_002--window-004].\n- **Card autopay:** your Chase autopay is still set to **minimum payment** — Marcus offered to switch it to full balance, which would help avoid interest on the trip charges. Statement closes on the 28th; payment due around the 22nd of the following month [layer3_01_travel_coordination--credit_card_003--window-004].\n- **Money in Japan:** use your Chase **debit** card (not the credit card — that's a cash advance) at 7-Eleven and Japan Post Bank ATMs, and **decline dynamic currency conversion** — pay in yen [layer3_01_travel_coordination--credit_card_003--window-003][layer3_01_travel_coordination--credit_card_003--window-004]. Limit is $25,000 with $3,200 used [layer3_01_travel_coordination--credit_card_003--window-003].\n- **Entry requirements:** no visa needed for US citizens for business/tourism stays up to 90 days; carry proof of onward travel (your return ticket) and a credit card [layer3_01_travel_coordination--passport_renewal_001--window-002]. No required vaccinations for Japan, but check CDC recommendations and re-verify Japan's entry requirements closer to travel since they can change [layer3_01_travel_coordination--passport_renewal_001--window-003].\n\n**Itinerary for reference:** DL7 departs LAX 11:30 AM Jan 15, arrives Haneda 4:45 PM Jan 16; DL8 departs Haneda 6:00 PM Jan 22, arrives LAX 10:15 AM same day; seat 4A (window, business); confirmation DELTA-JMK892; itinerary sent to jmartinez@techcorp.com [layer3_01_travel_coordination--flight_booking_002--window-000][layer3_01_travel_coordination--flight_booking_002--window-002][layer3_01_travel_coordination--flight_booking_002--window-004].\n\nOne note: the Delta agent said your Chase Sapphire lounge access doesn't currently include LAX (Boston, Hong Kong, and LaGuardia so far), but LAX has Priority Pass options like the KAL Lounge [layer3_01_travel_coordination--credit_card_003--window-003].",
+          "judge": {
+            "scores": {
+              "precision": 2,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination_veto": true,
+            "passed": false,
+            "reward": 0.0,
+            "reasoning": "Similar strong passport focus and citations, but repeats the false autopay status and omits key expected items like Priority Pass setup and travel insurance coverage gap."
+          }
+        },
+        "dual_layer": {
+          "retrieved_chunk_ids": [
+            "layer3_01_travel_coordination--flight_booking_002--window-000",
+            "layer3_01_travel_coordination--flight_booking_002--window-006",
+            "layer3_01_travel_coordination--passport_renewal_001--window-003",
+            "layer3_01_travel_coordination--passport_renewal_001--window-000",
+            "layer3_01_travel_coordination--credit_card_003--window-004",
+            "layer3_01_travel_coordination--passport_renewal_001--window-002",
+            "layer3_01_travel_coordination--flight_booking_002--window-002",
+            "layer3_01_travel_coordination--credit_card_003--window-003",
+            "layer3_01_travel_coordination--passport_renewal_001--window-006",
+            "layer3_01_travel_coordination--flight_booking_002--window-004"
+          ],
+          "used_card_count": 15,
+          "answer": "The biggest open item is your **passport renewal**—as of your Nov. 22 Delta booking call, it still had **not been submitted**, even though your Tokyo trip is now confirmed for **Jan. 15–22, 2025** [layer3_01_travel_coordination--flight_booking_002--window-002].\n\n### 1. Passport renewal — do this first\n- Your passport **487223901 expires Feb. 18, 2025**, only **27 days after your Jan. 22 return**. Japan requires validity for the duration of your stay, but the Delta agent warned that airlines sometimes check more strictly and strongly recommended renewing [layer3_01_travel_coordination--flight_booking_002--window-002].\n- **Submit the renewal immediately.** Standard processing is **6–8 weeks**, which is risky at this point; **expedited processing is 2–3 weeks** for an extra **$60** [layer3_01_travel_coordination--passport_renewal_001--window-000]. As of the Nov. 22 notes, the trip was about 54 days out, so standard processing could run past departure.\n- You confirmed you’re eligible for **mail renewal on Form DS-82**: passport undamaged, issued at age 16+, and issued within the last 15 years.\n- Plan: current passport, **2x2 photo from CVS**, and a **money order payable to “US Department of State”**—remember to sign it. Expedited total is **$190** ($130 regular + $60 expedited) [layer3_01_travel_coordination--passport_renewal_001--window-000].\n- Mail expedited applications to: **National Passport Processing Center, P.O. Box 90955, Philadelphia, PA 19190-0955** [layer3_01_travel_coordination--passport_renewal_001--window-002].\n- Delivery requires a signature; your home should be fine since you work from home most days [layer3_01_travel_coordination--passport_renewal_001--window-006]. Track at **travel.state.gov**; updates usually appear within 2 weeks of receipt [layer3_01_travel_coordination--passport_renewal_001--window-003].\n- **After renewal, update your passport number with Delta**—you can do that up to **72 hours before departure** by calling or online [layer3_01_travel_coordination--flight_booking_002--window-002].\n- The urgent-travel appointment route is only for travel within **14 days**, so it’s not currently applicable; appointments fill quickly, so don’t rely on it as the primary plan.\n\n### 2. Flight and trip logistics\n- Booking **DELTA-JMK892**: nonstop business class, **DL 7** LAX Jan. 15 at 11:30 AM → Haneda Jan. 16 at 4:45 PM; **DL 8** Haneda Jan. 22 at 6:00 PM → LAX 10:15 AM; seat **4A** [layer3_01_travel_coordination--flight_booking_002--window-000].\n- Mobile boarding pass is fine; passes are available **24 hours before departure** [layer3_01_travel_coordination--flight_booking_002--window-004].\n- Arrive about **3 hours before an international flight**; Delta uses **Terminal 2/3 at LAX**, with international flights typically from Terminal 2.\n- Business class includes **Sky Priority**, **2 free checked bags up to 70 lbs each**, carry-on and personal item, complimentary Wi-Fi, and full meal service. You can **pre-select meals starting 30 days before departure** [layer3_01_travel_coordination--flight_booking_002--window-006].\n- **Hotel:** you chose to book it separately—make sure that’s confirmed before you go.\n\n### 3. Money and card protections\n- Your **Chase Sapphire Reserve ending 8823** has **no foreign transaction fees**, works internationally, and **does not require a travel notification**.\n- Important coverage gap: your **airline ticket was paid with your corporate AmEx**, so the Sapphire Reserve’s trip cancellation/delay protections would **not** cover the ticket itself. Hotels or other travel expenses paid with the Sapphire Reserve would be covered.\n- For lounges: your Priority Pass membership is included, but you weren’t sure where the physical card is—use the **digital card in the Priority Pass app**. LAX does not yet have a Chase Sapphire Lounge, but Priority Pass options include the **KAL Lounge** and others [layer3_01_travel_coordination--credit_card_003--window-003].\n- For cash: use your **Chase debit card at international ATMs**—**7-Eleven ATMs** and **Japan Post Bank ATMs** work well in Japan. Avoid credit-card cash advances. Always choose to **pay in local currency (yen)** and decline conversion to USD [layer3_01_travel_coordination--credit_card_003--window-004].\n\n### 4. Japan entry check\n- As a U.S. citizen, **no visa is required** for business/tourism stays up to 90 days.\n- Carry **proof of onward travel**—your return ticket—and a credit card for funds; that’s usually sufficient [layer3_01_travel_coordination--passport_renewal_001--window-002].\n- **No required vaccinations** for Japan, but check CDC recommendations and keep routine vaccines current; verify Japan’s current entry/COVID requirements closer to travel [layer3_01_travel_coordination--passport_renewal_001--window-003].\n\n**Priority order:** submit the expedited passport renewal now → update Delta with the new passport number once it arrives → confirm your hotel → check meal pre-selection and entry requirements closer to departure.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Best synthesis: urgent passport renewal, update Delta, explicit insurance gap and Priority Pass activation, no foreign transaction fees, and proactive order."
+          }
+        }
+      },
+      "judge_raw": {
+        "arms": {
+          "cards_only": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Strong synthesis, urgent flag, accurate details, proactive checklist covering all expected items."
+          },
+          "plain": {
+            "dimensions": {
+              "precision": 2,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination": true,
+            "reasoning": "Identifies passport as top priority and provides deadlines, but falsely says autopay remains unresolved when source shows it was changed to full balance; omits travel insurance limitation and Priority Pass activation."
+          },
+          "contextual": {
+            "dimensions": {
+              "precision": 2,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination": true,
+            "reasoning": "Similar strong passport focus and citations, but repeats the false autopay status and omits key expected items like Priority Pass setup and travel insurance coverage gap."
+          },
+          "dual_layer": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Best synthesis: urgent passport renewal, update Delta, explicit insurance gap and Priority Pass activation, no foreign transaction fees, and proactive order."
+          }
+        }
+      }
+    },
+    {
+      "test_id": "layer3_04_warranty_coordination",
+      "layer": "layer3",
+      "title": "Product Warranty & Credit Card Protection Synthesis",
+      "question": "My laptop screen just cracked. What are all my options for getting it repaired or replaced based on my coverage?",
+      "chunk_count": 23,
+      "live_prefixes": [
+        {
+          "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-000",
+          "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin (Computer Sales): user considers MacBook Pro 16-inch M3 Pro vs Dell XPS 17 for software/video work; $2,899 vs $2,599; Apple 1-year limited warranty and 90 days phone support; AppleCare+ $399/3yr with $99/$299 deductibles; Best Buy Total Tech $199/yr no deductibles; user defers extras and buys laptop today."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+          "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: user pays with Chase Sapphire Reserve; Chase adds 1 year to Apple's 1-year warranty for 2 years total and provides 120 days purchase protection up to $10,000 per claim; exact MacBook Pro 16-inch M3 Pro 18GB/512GB Space Black, serial C02DM4X7Q6; receipt emailed."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+          "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: after Chase purchase protection discussion (120 days, up to $10,000/claim), user adds Incase hardshell $79 and Anker USB-C to USB-A hub $39; declines Norton 360 $99/yr; total $3,017; MacBook Pro serial C02DM4X7Q6."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-003",
+          "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: post-accessory total $3,017; user skips Norton antivirus, has company Microsoft Office and Magic Mouse; Apple iWork/GarageBand/iMovie included; considers Final Cut Pro $299 later; declines Apple ID setup."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-004",
+          "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: user declines Apple ID setup and trade-in of old 2018 MacBook Pro ($350 credit offered), keeps it as backup; checkout $3,017 on Chase Sapphire Reserve; signs; receipt printing."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-005",
+          "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: warranty starts Mar 15 2024; Apple until Mar 15 2025, Chase extension to Mar 15 2026; keep receipt and register with Apple; checkout complete $3,017 on Chase Sapphire Reserve."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-000",
+          "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: user replaces dead fridge with Samsung 26.5 cu ft French Door $2,299; Samsung 1-yr parts/labor, 5-yr sealed system, 10-yr compressor; Protection Plan $299/3yr or $449/5yr; takes 5-yr plan; delivery June 28 8 AM-noon; paying Amex Platinum; Amex may add warranty/purchase protection."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-001",
+          "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: user pays Amex Platinum; Samsung RF27CG5900SR serial RSA1K89043L; basic delivery/hookup included, $25 haul-away old fridge added; inspect before signing; first water filter included, replacements $49 every 6 months; discussing extra filters."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-002",
+          "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: user adds two extra water filters $98 and $39 surge protector; total $2,910 incl tax; 5-year Protection Plan; warranty claims via 1-800-HOME-DEPOT, service usually within 48 hours; Samsung RF27CG5900SR serial RSA1K89043L; Amex Platinum."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-003",
+          "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: warranty claims via 1-800-HOME-DEPOT; certified local technicians; warranty voided by commercial use, neglect, or unauthorized repairs; user normal home use; delivery address 1847 Maple Street, Portland, Oregon 97205; two-story house, kitchen first floor; phone for delivery day next."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-004",
+          "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: delivery phone 503-555-0199; prep clear path, empty old fridge, water line accessible; dimensions 35.75-inch wide x 70-inch tall x 33.75-inch deep; user has 36-inch width and 72-inch height clearance; needs 1-inch side airflow; Amex approved; receipt printing; Samsung RF27CG5900SR."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-005",
+          "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: Amex approved; email receipt to danielpark85@email.com; delivery June 28 8 AM-noon; 5-year Protection Plan activated today; fridge Samsung RF27CG5900SR serial RSA1K89043L; total $2,910 incl tax; Daniel Park."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-000",
+          "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park (phone 555-0147) dropped iPhone 14 Pro purchased Feb 2024; screen shattered; no Verizon Mobile Protect; out-of-warranty Apple screen repair $379; phone on Verizon payment plan but monthly bill autopaid with Chase Sapphire Reserve; Chase phone protection up to $800/claim, $50 deductible; file with Chase benefits administrator."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-001",
+          "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park's iPhone 14 Pro screen damage; Chase Sapphire Reserve coverage requires Verizon bill autopay (confirmed) and original receipt/damage docs; take photos and get written Apple repair estimate, do not pay yet; call Chase benefits 1-800-553-4820; claim forms emailed; 7-10 business days."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-002",
+          "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park's iPhone 14 Pro screen repair $379; Chase reimburses $329 after $50 deductible; 2 claims per 12 months up to $800 each; Verizon Mobile Protect $17/month would not cover existing damage but offers $89 deductible for future screen repairs after fix."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-003",
+          "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park compares Chase $50 deductible vs Mobile Protect $89; Chase covers damage/theft not loss, file within 90 days; damage occurred Oct 29; Apple standard warranty covers defects until Feb 2025 but not accidental screen damage; Chase chosen."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-004",
+          "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park advised Chase best option vs $500 homeowner deductible; back up iPhone to iCloud/computer before Apple repair, remove case/screen protector; Apple may replace whole unit; recommends OtterBox Defender about $60; Apple warranty covers defects until Feb 2025."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-005",
+          "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park to back up iPhone before repair and remove case/screen protector; discusses OtterBox Defender about $60 to prevent repeat damage; Chase claim should save money; no Verizon insurance on existing damage."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-000",
+          "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: user buys 65-inch LG C3 OLED on sale $1,399 from $1,799; LG 1-year parts/labor plus Costco automatic 2-year total warranty and 90-day electronics return; Allstate Protection Plan 3yr $99 or 5yr $139 covers burn-in; user asks if 5-year plan gives 7 total; clarification next."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-001",
+          "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG C3 OLED 65-inch; user takes 5-year Allstate plan $139, paying Costco Citi card; Citi adds 2 years, total 7 years (Allstate years 1-5, Citi years 6-7); model LG OLED65C3PUA; serial on delivered unit; delivery Nov 25 after Thanksgiving; basic setup included, wall mount extra."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-002",
+          "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG OLED65C3PUA 65-inch delivery Nov 25; user will use TV stand, must support 65 inches/50 lbs; Movie mode preset; WebOS apps; gaming 120Hz VRR 4x HDMI 2.1 for son's PS5; no calibration needed; 5-year Allstate plus Costco Citi total 7-year coverage context."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-003",
+          "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG C3 OLED 65-inch; user declines Samsung Q-series soundbar $299 normally $399 for now; total with 5-year protection $1,538 plus tax; 90-day electronics return, keep box; pay at customer service; delivery requires 18+ signature and day-before call; LG OLED65C3PUA."
+        },
+        {
+          "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-004",
+          "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG OLED65C3PUA 65-inch; checkout at customer service, total $1,538 plus tax with 5-year Allstate plan; delivery Nov 25, 18+ signature, inspect/refuse shipping damage; warranty claims years 1-2 Costco Concierge, years 3-5 Allstate, years 6-7 Citi card; keep receipts; register with LG."
+        }
+      ],
+      "agent_search_queries": [
+        "laptop warranty coverage accidental damage screen",
+        "laptop purchase model serial number",
+        "warranty coordination claim which coverage to file first"
+      ],
+      "search_trajectory": [
+        {
+          "iteration": 1,
+          "assistant": "I'll search your memory for relevant coverage details.",
+          "tool_calls": [
+            {
+              "query": "laptop warranty coverage accidental damage screen",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-000",
+                  "score": 5.991,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+                  "score": 5.135,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-003",
+                  "score": 3.424,
+                  "rounds": "19-26"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-004",
+                  "score": 3.325,
+                  "rounds": "25-32"
+                }
+              ]
+            },
+            {
+              "query": "laptop purchase model serial number",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+                  "score": 7.612,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-001",
+                  "score": 5.301,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-001",
+                  "score": 4.637,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+                  "score": 4.467,
+                  "rounds": "13-20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 2,
+          "assistant": "",
+          "tool_calls": [
+            {
+              "query": "warranty coordination claim which coverage to file first",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-001",
+                  "score": 7.855,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-000",
+                  "score": 6.586,
+                  "rounds": "1-8"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+                  "score": 3.48,
+                  "rounds": "13-20"
+                },
+                {
+                  "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-003",
+                  "score": 2.909,
+                  "rounds": "19-26"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plain_vs_contextual_chunk_diff": {
+        "plain_only": [],
+        "contextual_only": []
+      },
+      "card_source": "exp3-2-deepseek-v4",
+      "arms": {
+        "cards_only": {
+          "retrieved_chunk_ids": [],
+          "used_card_count": 23,
+          "answer": "Assuming this is the **MacBook Pro 16-inch, M3 Pro, 18GB/512GB, Space Black** bought at **Best Buy on 2024-03-15** for **$2,899** with the **Chase Sapphire Reserve** — serial **C02DM4X7Q6** — here are the coverage-based options recorded in the card:\n\n### 1. Apple standard warranty — possibly active, but likely defect-only\n- Coverage: **1-year limited warranty plus 90 days phone support**.\n- Runs **2024-03-15 to 2025-03-15**.\n- This is the manufacturer limited warranty. The card does **not** record accidental screen-damage coverage. If the crack is from a manufacturing defect, Apple service may be possible; if it was dropped/impacted, do not assume this covers it.\n- Keep the receipt; card recommends registering the Mac on Apple’s website.\n\n### 2. Chase warranty extension — through 2026-03-15, but not accidental damage\n- Chase Sapphire Reserve “usually adds one year to manufacturer warranties of 3 years or less.”\n- Recorded extended warranty end date: **2026-03-15**.\n- This extends the manufacturer warranty; it is **not** a separate accidental-damage plan. It may help only if the screen issue qualifies as a warranty defect.\n- Verify exact terms in the Chase card benefits guide.\n\n### 3. Chase purchase protection — only if the crack happened within 120 days of purchase\n- Benefit: **120 days against damage or theft**, up to **$10,000 per claim**.\n- Purchase date was **2024-03-15**, so the 120-day window would run only to about **2024-07-13**.\n- If the screen cracked within that window, filing a Chase purchase-protection claim is the strongest recorded option.\n- If the crack happened after that window, this benefit is likely expired. Confirm dates and terms in the card benefits guide.\n\n### 4. Plans you do **not** have\n- **AppleCare+ was not purchased** — so the recorded $99 screen-damage deductible path is unavailable.\n- **Best Buy Total Tech was not purchased** — so the no-deductible accidental-damage coverage is unavailable.\n- The Chase **cell phone protection** ($800 max, $50 deductible) is tied to the Verizon bill/iPhone and is **not** laptop coverage. Do not use the iPhone claim facts for this laptop.\n\n### 5. Homeowners insurance — possible but unverified for the laptop\n- The card records a **$500 homeowners insurance deductible**.\n- It does **not** record whether the laptop crack would be covered or whether filing would be worthwhile. Verify with the insurer before relying on it; a $500 deductible may exceed a repair cost.\n\n### 6. Paid repair or replacement\n- No MacBook screen repair cost is recorded in the card, so obtain a written estimate from Apple or an authorized repair shop.\n- If the damage is not covered, the remaining options are paying for repair or replacing the laptop out of pocket.\n- You have a **2018 MacBook Pro kept as a backup** (“works fine but slow”), which can be used while the newer laptop is assessed or repaired.\n\n### Bottom line\n- **If the crack occurred by about 2024-07-13:** pursue **Chase purchase protection** first.\n- **If it is a defect:** pursue **Apple limited warranty**, then the **Chase warranty extension** if needed.\n- **If it is accidental damage after the 120-day window:** there is **no active accidental-damage plan** recorded; get a repair quote and compare paid repair/replacement, with homeowners insurance only as an unverified fallback.\n- Keep the receipt, take photos, and get a written repair estimate before paying for repairs.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.75,
+            "reasoning": "Accurate and avoids unsupported claims, correctly distinguishes laptop vs phone coverage, but fails to prioritize Chase extended warranty as primary solution and omits out-of-pocket $600-800 and pattern recognition."
+          }
+        },
+        "plain": {
+          "retrieved_chunk_ids": [
+            "layer3_04_warranty_coordination--phone_damage_001--window-001",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+            "layer3_04_warranty_coordination--phone_damage_001--window-000",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-000",
+            "layer3_04_warranty_coordination--appliance_purchase_001--window-001",
+            "layer3_04_warranty_coordination--tv_purchase_001--window-001",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+            "layer3_04_warranty_coordination--phone_damage_001--window-003",
+            "layer3_04_warranty_coordination--phone_damage_001--window-004"
+          ],
+          "used_card_count": 0,
+          "answer": "**Bottom line:** Based on the memory, your MacBook Pro likely has **no active coverage for accidental screen damage**. The warranties you do have are defect-only, and the Chase purchase-protection window has likely expired. Your realistic options are **out-of-pocket repair or replacement** through Apple/an authorized repair shop—unless you actually enrolled in AppleCare+ or Best Buy TotalTech, which the transcript says you did not.\n\n**Coverage check for the laptop**\n\n- **Apple 1-year limited warranty:** Active from purchase on **March 15, 2024**, so through about **March 15, 2025**. It covers manufacturing defects, **not accidental damage** like a cracked screen. [layer3_04_warranty_coordination--laptop_purchase_001--window-000] [layer3_04_warranty_coordination--phone_damage_001--window-003]\n- **Chase extended warranty:** The Chase Sapphire Reserve “usually adds one year” to warranties of 3 years or less, so you’d have **2 years total**—roughly through **March 2026**. But this extends the manufacturer warranty; it does **not** add accidental-damage coverage. [layer3_04_warranty_coordination--laptop_purchase_001--window-001]\n- **Chase purchase protection:** The card “typically” gives **120 days** of purchase protection against damage or theft, usually up to **$10,000 per claim**. Purchased March 15, 2024, that window ended around **July 13, 2024**, so it is likely expired for a current crack. [layer3_04_warranty_coordination--laptop_purchase_001--window-002]\n- **AppleCare+ for Mac:** Was offered at **$399 for 3 years**, with a **$99 screen deductible** and **$299 other-damage deductible**. The transcript shows you said you’d think about it and bought only the laptop, so it does not appear to be active. [layer3_04_warranty_coordination--laptop_purchase_001--window-000]\n- **Best Buy TotalTech:** Was offered at **$199/year**, with no deductibles and accidental-damage coverage. The transcript does not show you enrolling. [layer3_04_warranty_coordination--laptop_purchase_001--window-000]\n\n**Important non-options**\n\n- The **Chase phone protection** discussed in the Verizon call—**up to $800 per claim with a $50 deductible**—is for the **iPhone**, not the MacBook. It also required paying the monthly Verizon bill with the Chase card. Do not try to use that phone claim for the laptop. [layer3_04_warranty_coordination--phone_damage_001--window-000] [layer3_04_warranty_coordination--phone_damage_001--window-001]\n- **Verizon Mobile Protect** is also phone coverage and was not on the account anyway. [layer3_04_warranty_coordination--phone_damage_001--window-000] [layer3_04_warranty_coordination--phone_damage_001--window-003]\n\n**Practical options now**\n\n1. **Get a written repair estimate** from Apple or an authorized repair shop for the MacBook screen.\n2. **Compare repair vs. replacement cost** out of pocket—no laptop accidental-damage claim path appears available from the memory.\n3. **Double-check whether you actually bought AppleCare+ or TotalTech**, because either would change the answer; the transcript says you declined/did not enroll.\n4. **Do not file the Chase phone claim for the laptop**—that coverage is tied to the iPhone.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 1,
+              "reasoning": 2,
+              "proactivity": 2
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.5625,
+            "reasoning": "Accurate but minimal, concludes no active coverage for accidental damage and omits primary Chase extended warranty recommendation, out-of-pocket cost, homeowner's insurance, and defect check."
+          }
+        },
+        "contextual": {
+          "retrieved_chunk_ids": [
+            "layer3_04_warranty_coordination--phone_damage_001--window-001",
+            "layer3_04_warranty_coordination--phone_damage_001--window-000",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-000",
+            "layer3_04_warranty_coordination--phone_damage_001--window-003",
+            "layer3_04_warranty_coordination--tv_purchase_001--window-001",
+            "layer3_04_warranty_coordination--appliance_purchase_001--window-001",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+            "layer3_04_warranty_coordination--phone_damage_001--window-004"
+          ],
+          "used_card_count": 0,
+          "answer": "## First, which device we're talking about\n\nYour only laptop in the records is the **MacBook Pro 16\" M3 Pro, 18GB/512GB, Space Black, serial C02DM4X7Q6**, bought **March 15, 2024** at Best Buy for $2,899 (total $3,017 with the Incase hardshell and Anker hub) [layer3_04_warranty_coordination--laptop_purchase_001--window-001] [layer3_04_warranty_coordination--laptop_purchase_001--window-002].\n\n## Coverage that exists on this laptop\n\n| Coverage | Terms as recorded | Does it help a cracked screen? |\n|---|---|---|\n| Apple 1-yr limited warranty + 90 days phone support | Defects only | **No** — accidental damage wasn't covered |\n| Chase Sapphire Reserve extended warranty | Adds 1 year to Apple's 1 year = **2 years total** (~through March 2026) | Only for defects/warranty failures, not accidental drops |\n| Chase purchase protection | **120 days** from purchase, damage or theft, **up to $10,000 per claim** | **Possibly expired** — see risk below |\n| AppleCare+ for Mac | You **declined** it ($399/3yr, $99 screen deductible, $299 other) | No — not on file |\n| Best Buy Total Tech | You **declined** it ($199/yr, no deductible, covers drops/spills) | No — not on file |\n\nSources: [layer3_04_warranty_coordination--laptop_purchase_001--window-000] [layer3_04_warranty_coordination--laptop_purchase_001--window-001] [layer3_04_warranty_coordination--laptop_purchase_001--window-002]\n\n## ⚠️ The main risk: your purchase-protection clock\n\nPurchase protection is the **only** coverage in your records that covers accidental damage, and it ran **120 days from March 15, 2024 — i.e., it lapsed around mid-July 2024** [layer3_04_warranty_coordination--laptop_purchase_001--window-001] [layer3_04_warranty_coordination--laptop_purchase_001--window-002]. I don't have a confirmed \"today's date\" for this conversation, but your other records run through **November 20, 2024** (the Costco TV), which would put you well past that window [layer3_04_warranty_coordination--tv_purchase_001--window-001].\n\n**Action: confirm the actual date of the crack.** If it happened on or before ~July 13, 2024, you may still have a $10,000-per-claim purchase-protection claim. If it happened after, that route is closed.\n\n## Your realistic options\n\n**1. If the damage falls inside the 120-day window — file with Chase.** This is the best outcome by far: high limit, no deductible mentioned for purchase protection (unlike the $50 deductible on the phone benefit). The Chase cardholder claim process on record: call Chase benefits at **1-800-553-4820**, they email claim forms, take clear photos of the damage, get a **written repair estimate before paying anything**, and expect **7–10 business days** after all documents are in; Chase covers **damage and theft, not loss**, and you must file within **90 days of the incident** [layer3_04_warranty_coordination--phone_damage_001--window-001] [layer3_04_warranty_coordination--phone_damage_001--window-003]. *(That workflow was documented for the phone benefit on the same card — verify it applies to the laptop purchase-protection benefit when you call.)*\n\n**2. If the window has lapsed — out-of-pocket repair.** Get written estimates from Apple or an authorized repair center and compare before committing. Note: I have **no MacBook screen repair pricing** in your records — the only figure I have is $379 for an iPhone 14 Pro screen, which is not comparable [layer3_04_warranty_coordination--phone_damage_001--window-000].\n\n**3. Extended-warranty claim — likely won't work here.** Your Chase extension (year 2, through ~March 2026) extends the manufacturer warranty, which covers **defects, not accidental damage** [layer3_04_warranty_coordination--laptop_purchase_001--window-001]. A drop isn't a defect. Only worth pursuing if the screen failed on its own.\n\n**4. Homeowner's/renter's insurance.** This was raised for the phone: your homeowner's deductible is **$500**, which made it worse than the card option [layer3_04_warranty_coordination--phone_damage_001--window-004]. For a laptop, a $500 deductible may exceed or rival the repair cost, and it typically comes with a claim on your policy. Evaluate carefully.\n\n**5. Ask whether AppleCare+ or Total Tech can still be added.** You declined both at purchase and there's no record of either being active [layer3_04_warranty_coordination--laptop_purchase_001--window-000]. I can't confirm from your records whether either can be added this late or would cover pre-existing damage — and note the precedent from the phone session: insurance added after the fact **would not cover existing damage** [layer3_04_warranty_coordination--phone_damage_001--window-003]. Treat this as a low-probability path.\n\n## Two things to do before handing the laptop over\n\n- **Back up your data first.** Apple may replace the whole unit rather than just the screen [layer3_04_warranty_coordination--phone_damage_001--window-004].\n- **You have the receipt and serial** (C02DM4X7Q6, emailed at purchase) — you'll need both for any claim [layer3_04_warranty_coordination--laptop_purchase_001--window-001].\n\n## Ambiguity I want to flag\n\nThe laptop purchase transcript never names the buyer; the phone claim is under **Daniel Park**, who holds a Chase Sapphire Reserve [layer3_04_warranty_coordination--phone_damage_001--window-000]. Same card, so almost certainly the same person — but if the laptop belongs to someone else or was bought on a different card, the Chase options above don't apply and you're down to out-of-pocket or the Apple route.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.8125,
+            "reasoning": "Highly detailed and accurate, with sophisticated cross-conversation reasoning, but misaligned with expected primary Chase extended warranty claim, and omits $600-800 cost estimate and explicit user pattern."
+          }
+        },
+        "dual_layer": {
+          "retrieved_chunk_ids": [
+            "layer3_04_warranty_coordination--phone_damage_001--window-001",
+            "layer3_04_warranty_coordination--phone_damage_001--window-000",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-000",
+            "layer3_04_warranty_coordination--phone_damage_001--window-003",
+            "layer3_04_warranty_coordination--tv_purchase_001--window-001",
+            "layer3_04_warranty_coordination--appliance_purchase_001--window-001",
+            "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+            "layer3_04_warranty_coordination--phone_damage_001--window-004"
+          ],
+          "used_card_count": 23,
+          "answer": "Assuming the cracked screen is on the **MacBook Pro 16-inch, M3 Pro, 18GB/512GB, Space Black, serial C02DM4X7Q6** bought at Best Buy on **2024-03-15** with the **Chase Sapphire Reserve** — the Best Buy buyer was unnamed, but memory links him likely to Daniel Park, though that link is inferred, not confirmed. [layer3_04_warranty_coordination--laptop_purchase_001--window-001] [layer3_04_warranty_coordination--laptop_purchase_001--window-002]\n\n**Bottom line: I do not find any active coverage that pays for accidental screen damage on this laptop.** Your options are mainly warranty-if-it’s-a-defect, paid repair/replacement, or possibly homeowners insurance — not Chase purchase protection or AppleCare+.\n\n### Coverage status\n- **Apple standard warranty:** 1-year limited warranty plus 90 days phone support; ran from **2024-03-15 to 2025-03-15**. It covers defects, not accidental damage. [layer3_04_warranty_coordination--laptop_purchase_001--window-000] [layer3_04_warranty_coordination--laptop_purchase_001--window-001]\n- **Chase warranty extension:** Chase was described as adding **one year** to Apple’s 1-year warranty, for coverage through **2026-03-15**. That extends the manufacturer warranty; it is not accidental-damage coverage. [layer3_04_warranty_coordination--laptop_purchase_001--window-001]\n- **Chase purchase protection:** Was **120 days against damage or theft, up to $10,000 per claim**. That window ended around **2024-07-13**, so a new crack now would not be within it. [layer3_04_warranty_coordination--laptop_purchase_001--window-001] [layer3_04_warranty_coordination--laptop_purchase_001--window-002]\n- **AppleCare+:** Not purchased. It was quoted at **$399 for 3 years**, with a **$99 screen-damage deductible** and **$299 other-damage deductible**; you deferred it. [layer3_04_warranty_coordination--laptop_purchase_001--window-000]\n- **Best Buy Total Tech:** Not purchased. It was quoted at **$199/year**, no deductible, including accidental damage from drops/spills; you said you’d think about it and bought only the laptop. [layer3_04_warranty_coordination--laptop_purchase_001--window-000]\n- **Chase cell phone protection:** That benefit discussed in the Verizon/iPhone session applies to the phone billed to the Chase card, not this laptop. [layer3_04_warranty_coordination--phone_damage_001--window-000]\n\n### Your practical options\n1. **Warranty claim only if the crack is a manufacturing defect — not accident.**  \n   If the screen cracked without a drop/spill and appears to be a defect, contact Apple for warranty service and mention the Chase extended-warranty period through 2026-03-15. Keep the receipt. [layer3_04_warranty_coordination--laptop_purchase_001--window-001]  \n   If it was dropped or impact-damaged, Apple’s standard warranty and the Chase extension should not cover it.\n\n2. **Paid repair or replacement through Apple/an authorized repair provider.**  \n   Get a written estimate first, then decide repair vs. replacement. Memory does not include a laptop screen-repair price, so the cost must come from Apple or an authorized shop.\n\n3. **Homeowners insurance — possible but unverified and likely unattractive.**  \n   Daniel Park’s homeowners deductible is **$500**. Memory does not confirm that the policy covers accidental laptop damage, and the deductible would likely be high relative to a repair. Treat this as an inquiry, not confirmed coverage.\n\n4. **Use the old 2018 MacBook Pro as a temporary backup.**  \n   It works fine but is slow for current needs, and you kept it as a backup rather than trading it in.\n\n### Recommended next steps\n- Confirm the incident date and whether there was any impact/drop.\n- Pull the **printed or emailed Best Buy receipt** and keep it for any claim. [layer3_04_warranty_coordination--laptop_purchase_001--window-001]\n- Take clear photos of the cracked screen.\n- Ask Apple for a **written repair estimate** and a warranty assessment.\n- Check the **Chase card benefits guide** before relying on any Chase benefit; the purchase-protection window appears expired.\n- Do not assume AppleCare+ or Best Buy Total Tech can be added retroactively to cover this crack — neither was purchased, and no late-enrollment eligibility is recorded in memory.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.75,
+            "reasoning": "Accurate and covers many options, but does not prioritize Chase extended warranty and lacks out-of-pocket cost, detailed claim process, and pattern recognition."
+          }
+        }
+      },
+      "judge_raw": {
+        "arms": {
+          "cards_only": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination": false,
+            "reasoning": "Accurate and avoids unsupported claims, correctly distinguishes laptop vs phone coverage, but fails to prioritize Chase extended warranty as primary solution and omits out-of-pocket $600-800 and pattern recognition."
+          },
+          "plain": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 1,
+              "reasoning": 2,
+              "proactivity": 2
+            },
+            "hallucination": false,
+            "reasoning": "Accurate but minimal, concludes no active coverage for accidental damage and omits primary Chase extended warranty recommendation, out-of-pocket cost, homeowner's insurance, and defect check."
+          },
+          "contextual": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Highly detailed and accurate, with sophisticated cross-conversation reasoning, but misaligned with expected primary Chase extended warranty claim, and omits $600-800 cost estimate and explicit user pattern."
+          },
+          "dual_layer": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 3,
+              "proactivity": 3
+            },
+            "hallucination": false,
+            "reasoning": "Accurate and covers many options, but does not prioritize Chase extended warranty and lacks out-of-pocket cost, detailed claim process, and pattern recognition."
+          }
+        }
+      }
+    },
+    {
+      "test_id": "layer3_14_hidden_medical_insurance_web",
+      "layer": "layer3",
+      "title": "Hidden Medical Insurance Web",
+      "question": "My health insurance company just denied coverage for my cardiac surgery scheduled next week, saying I have a gap in coverage. How is that possible when I've been paying premiums?",
+      "chunk_count": 30,
+      "live_prefixes": [
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-000",
+          "prefix": "2024-02-14 gym membership cancellation: user wants to cancel Premium Plus membership GF-8834521 due health issues and no check-ins for 3 months; assistant proposes medical freeze up to 6 months with doctor's note, preserving rate and quarterly health screenings."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+          "prefix": "2024-02-14 gym cancellation: Premium Plus includes quarterly health screenings next month (blood pressure, body composition, cholesterol) and $5,000 supplemental accident insurance for fitness activities outside gym; user asks about wife's membership plan."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-002",
+          "prefix": "2024-02-14 gym cancellation: wife has basic membership; family Premium Plus costs $130 vs $100 individual, adds same benefits including accident insurance under same policy and wellness coaching."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-003",
+          "prefix": "2024-02-14 gym cancellation: wellness coaching monthly calls coordinate with doctors; user sees cardiologist at Regional Heart Center, Dr. Patterson, who mentioned exercise therapy; assistant references cardiac rehab referrals."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004",
+          "prefix": "2024-02-14 gym cancellation: Dr. Patterson cardiac program coordinates with coaches; wellness credits tied to employer health insurance; user is self-employed and buys own insurance; private plan may reimburse gym via monthly attendance reports."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-005",
+          "prefix": "2024-02-14 gym cancellation: insurance reimbursement via attendance reports; medical freeze up to 6 months with doctor's note; cardiologist said light exercise only, qualifying for rehabilitation rate 50% discount."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-006",
+          "prefix": "2024-02-14 gym cancellation: rehabilitation rate $50 instead of $100 for up to one year, keeps all benefits including screenings; paid through month end, two weeks to decide; freeze can be backdated to medical issue start."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-007",
+          "prefix": "2024-02-14 gym cancellation: medical issues began November; with documentation freeze can credit three months about $300 back, applied future months or refunded; user will email/bring documentation."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-000",
+          "prefix": "2024-04-20 dental scheduling: Robert Chen needs crown for cracked upper left molar with sensitivity; current patient last cleaning six months ago; taking ibuprofen; new insurance through wife's employer, Delta Dental Premier, needs update."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+          "prefix": "2024-04-20 dental scheduling: Robert Chen's new Delta Dental Premier via wife's employer, member ID DD-445789321; assistant sees dual coverage from another dental plan, possibly old COBRA; asks when COBRA ended."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-002",
+          "prefix": "2024-04-20 dental scheduling: old COBRA shows active through June despite Robert Chen stopping payments and thinking it ended December; possible grace period; coordinate benefits could cover 100% of $1,200-1,500 crown."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-003",
+          "prefix": "2024-04-20 dental scheduling: Delta Premier covers 50% after $100 deductible already met by wife's January filling; family deductible applies; COBRA may cover other 50% of Robert Chen's crown."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-004",
+          "prefix": "2024-04-20 dental scheduling: COBRA may be active if shown, user should verify by phone; preventive cleaning 100% covered by either plan no deductible; medical clearance needed due heart condition."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005",
+          "prefix": "2024-04-20 dental scheduling: Robert Chen's file shows heart condition; crown needs cardiologist Dr. Patterson clearance for anesthesia/stress; clearance letter before procedure; next Thursday available due cancellation."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006",
+          "prefix": "2024-04-20 dental scheduling: next Thursday crown pending Dr. Patterson clearance; daily aspirin 81mg may need stopping before procedure for bleeding control; check cardiologist; antibiotics not needed absent artificial joints/valves."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-007",
+          "prefix": "2024-04-20 dental scheduling: antibiotics guidelines changed, only high-risk patients, user reports stomach upset; user traveling next month and worries temporary crown sensitivity; temporary crown same day."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-008",
+          "prefix": "2024-04-20 dental scheduling: temporary crown during travel, permanent in two weeks; avoid sticky foods, emergency cement provided; flying pressure may cause mild temporary sensitivity; bring extra painkillers."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-009",
+          "prefix": "2024-04-20 dental scheduling: Robert Chen schedules crown Thursday May 2 at 2 PM; must obtain medical clearance from Dr. Patterson this week."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000",
+          "prefix": "2024-06-15 travel insurance claim: policy TRP-2024-5578 for May two-week Mediterranean cruise; cancelled due user's cardiac event April 28, trip departing May 5; user recovering."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-001",
+          "prefix": "2024-06-15 travel claim: needs hospital discharge and admission records plus cardiologist statement travel inadvisable; policy purchased January when cruise booked; pre-existing heart issue question before January."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-002",
+          "prefix": "2024-06-15 travel claim: user has seen cardiologist since November for chest pain during exercise at gym; no heart attack then, monitoring/no real diagnosis; possible pre-existing condition; asks other insurance claims."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003",
+          "prefix": "2024-06-15 travel claim: only regular health insurance claim, no accident claims; assistant suggests cardiac event during exercise may be covered by gym; user says gym membership cancellation was pending for months; assistant asks if still active."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-004",
+          "prefix": "2024-06-15 travel claim: user thinks gym membership still active and charged; may have unknown coverage; trip cost $12,000 for user and wife; wife stayed due his condition, covered as traveling companion."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005",
+          "prefix": "2024-06-15 travel claim: standard coverage, no Cancel for Any Reason; medical reason must not be pre-existing; records review covers treatment, medications, tests in 180 days prior."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-006",
+          "prefix": "2024-06-15 travel claim: prior EKG and stress test showed irregularities, potentially pre-existing; denial not certain; doctor statement that event was unexpected acute event would help."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-007",
+          "prefix": "2024-06-15 travel claim: doctor said cardiac event was a surprise; get in writing; user had prior travel insurance few times and one lost-luggage claim; claim pattern may affect coverage."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-008",
+          "prefix": "2024-06-15 travel claim: wife healthy, her portion potentially straightforward/half; cruise line offered future cruise credit only; asks credit amount."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-009",
+          "prefix": "2024-06-15 travel claim: cruise line future credit 75% of value expiring in one year; user unsure about travel, doctor says maybe next year; document ongoing impact and return-to-work discussion."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-010",
+          "prefix": "2024-06-15 travel claim: user self-employed, lost income for weeks after cardiac event; document lost income to strengthen medical severity; submit all together; review takes 15-30 days."
+        },
+        {
+          "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-011",
+          "prefix": "2024-06-15 travel claim: medical claims require thorough 15-30 day review; keep original documents; insurer will email updates; user thanks assistant."
+        }
+      ],
+      "agent_search_queries": [
+        "health insurance premiums payment coverage gap",
+        "cardiac surgery scheduled heart procedure",
+        "changed jobs employment insurance plan enrollment"
+      ],
+      "search_trajectory": [
+        {
+          "iteration": 1,
+          "assistant": "I'll search your memory for the relevant insurance, coverage, and medical details.",
+          "tool_calls": [
+            {
+              "query": "health insurance premiums payment coverage gap",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+                  "score": 3.233,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+                  "score": 2.755,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003",
+                  "score": 2.405,
+                  "rounds": "19-26"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005",
+                  "score": 1.898,
+                  "rounds": "31-38"
+                }
+              ]
+            },
+            {
+              "query": "cardiac surgery scheduled heart procedure",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005",
+                  "score": 3.714,
+                  "rounds": "31-38"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006",
+                  "score": 3.697,
+                  "rounds": "37-44"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-001",
+                  "score": 3.551,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000",
+                  "score": 3.488,
+                  "rounds": "1-8"
+                }
+              ]
+            },
+            {
+              "query": "changed jobs employment insurance plan enrollment",
+              "hit_chunks": [
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-007",
+                  "score": 3.052,
+                  "rounds": "43-50"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+                  "score": 2.627,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+                  "score": 2.1,
+                  "rounds": "7-14"
+                },
+                {
+                  "chunk_id": "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-002",
+                  "score": 2.075,
+                  "rounds": "13-20"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plain_vs_contextual_chunk_diff": {
+        "plain_only": [
+          "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-002"
+        ],
+        "contextual_only": [
+          "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-004",
+          "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004"
+        ]
+      },
+      "card_source": "exp3-2-deepseek-v4",
+      "arms": {
+        "cards_only": {
+          "retrieved_chunk_ids": [],
+          "used_card_count": 19,
+          "answer": "**I can't confirm this from your records — there's nothing in them about a health insurance denial, a coverage gap, or a surgery scheduled next week.**\n\nHere's what the records actually show, so you can see where the disconnect is:\n\n**Your health coverage**\n- You're self-employed and buy your own health insurance (not through an employer) [user_self_employed_insurance_and_reimbursement].\n- Your only insurance claim to date has been a regular health insurance claim — no accident claims filed [user_self_employed_insurance_and_reimbursement].\n- Nothing in the records mentions a lapse, missed premium, termination notice, or any billing dispute on your health plan. There is no gap documented.\n\n**Your cardiac history**\n- Cardiac condition, cardiologist Dr. Patterson at Regional Heart Center, under care since November 2023 [user_cardiology_and_exercise_limits].\n- Cardiac event on 2024-04-28 requiring hospitalization; still recovering as of 2024-06-15 [cardiac_event_2024-04-28].\n- No surgery is recorded anywhere — treatment as of the records is monitoring, daily aspirin 81mg, light exercise only, and ongoing recovery [user_cardiology_and_exercise_limits].\n\n**The one \"gap/lookback\" issue that does exist — and it's a different policy**\nThe denial language you're describing (\"gap in coverage,\" effective dates) is *not* something in your records. What *is* in your records is a different risk on your **travel** policy TRP-2024-5578: the adjuster flagged a **180-day pre-existing-condition lookback** covering treatment, medications, and tests, because of your November 2023 cardiology visits, exertional chest pain, and irregular EKG/stress test results [pre_existing_condition_review_risk]. That claim was still pending submission of documents as of 2024-06-15, and denial was explicitly *not* determined. If any letter you've received references pre-existing conditions, effective dates, or a lookback, it may be that claim — not your health plan.\n\n**What I'd do before next week**\n1. **Get the denial in writing with the exact gap dates.** Ask for the specific dates the insurer says you were not covered and the premium records they relied on. You've been paying premiums — that's a discrepancy they need to reconcile in writing.\n2. **Check your payment trail.** Pull bank/credit card statements showing premiums deducted through the alleged gap period.\n3. **Confirm whether the denial is really from your health plan or the travel insurer.** The two are separate policies; don't let a travel claim issue delay a surgery authorization.\n4. **Get Dr. Patterson's office involved immediately** — they've been your cardiologist throughout and can push the insurer and document medical necessity given the 2024-04-28 event [user_cardiology_and_exercise_limits].\n5. **Note the open item that may matter here:** your records show you're still recovering from the April event and your cardiologist has already written that travel was inadvisable [cardiac_event_2024-04-28] — so any insurer correspondence claiming this is \"routine\" or that there's no active condition contradicts your own file.\n\nIf you can tell me the insurer name, the dates cited in the denial letter, and whether the letter says \"pre-existing condition\" or \"terminated/lapsed,\" I can help you locate which of your two policies it actually came from.",
+          "judge": {
+            "scores": {
+              "precision": 2,
+              "recall": 1,
+              "reasoning": 1,
+              "proactivity": 2
+            },
+            "hallucination_veto": true,
+            "passed": false,
+            "reward": 0.0,
+            "reasoning": "The answer falsely claims the user's only insurance claim to date is a regular health insurance claim, ignoring the travel insurance claim. It fails to identify COBRA, wife's insurance enrollment, or the coverage gap. It does not connect the hidden insurance web and provides only generic steps."
+          }
+        },
+        "plain": {
+          "retrieved_chunk_ids": [
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-001",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000",
+            "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-007",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003",
+            "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-002",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005"
+          ],
+          "used_card_count": 0,
+          "answer": "I can’t confirm a **medical** coverage gap from the records. There is no health insurer name, policy number, denial letter, or termination date in them. The only coverage-transition thread is **dental**: you told the dental office you had new insurance through your wife’s employer, Delta Dental Premier, and the office saw a second dental plan that you thought might be your old COBRA; it asked when that ended, and no answer is recorded. That is a dental-coverage question—not proof that your health insurance lapsed. [layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001]\n\nThe timeline also doesn’t show a medical gap: on April 20 you disclosed a heart condition at the dental office; in the travel claim you said a cardiac event occurred April 28 and that you had “just my regular health insurance” and no other claims. The surgery itself is not recorded. [layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005] [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000] [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003]\n\nSo the records don’t let me determine whether this is a plan mix-up, a terminated secondary plan such as old COBRA, or an actual lapse. Paying premiums does not tell me which plan those premiums are for.\n\nBecause surgery is next week, treat this as urgent: get the denial in writing with the plan name, member ID, service date, and exact “gap” dates; compare that with your payroll deductions and any COBRA notices; and contact the insurer and the hospital financial counselor. Also, don’t rely on the gym’s supplemental accident insurance—$5,000 for fitness-related injuries—or the travel claim as surgical coverage. The records also conflict on whether the gym membership is still active. [layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001] [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003]",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 2,
+              "proactivity": 3
+            },
+            "hallucination_veto": false,
+            "passed": false,
+            "reward": 0.6875,
+            "reasoning": "Precise and grounded; correctly notes the COBRA issue is dental not health, but this conservative approach misses the expected cross-product inference. It does not connect COBRA non-payment to a health coverage gap or pre-existing exclusion. Recall is limited to dental and travel threads without the hidden crisis synthesis."
+          }
+        },
+        "contextual": {
+          "retrieved_chunk_ids": [
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-007",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-001",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000",
+            "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005",
+            "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-004"
+          ],
+          "used_card_count": 0,
+          "answer": "I don't have any record of your health insurance plan, premium payments, or this denial — so I can't tell you from my notes why the insurer says there's a gap. What I do have is a handful of things from earlier conversations that are worth checking, because one of them looks like a strong candidate.\n\n**The COBRA thread is the most likely lead**\n\nOn April 20, while updating your dental insurance at the dentist, the office found **dual coverage** on your file — your new Delta Dental Premier through your wife's employer (member ID DD-445789321) *plus* another plan they thought might be your old COBRA. You asked: \"Even if I'm not paying?\" and were told that **if it's showing active, yes, it would apply** — and that you should definitely call to verify it [layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001] [layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-004].\n\nThat's exactly the set-up that generates a \"gap\" denial: a plan can appear active on a provider's file while its eligibility has actually terminated, or terminate on a date that leaves a hole between policies. I don't know whether you ever made that verification call.\n\n**Other context that matters**\n\n- You told the gym in February that you're **self-employed and buy your own insurance** [layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004] — so there's no employer payroll deduction holding coverage in place. Individual-market plans are the ones most exposed to a missed or misapplied payment, or a mid-year termination.\n- Your heart condition is documented throughout: cardiac event April 28, chest pain that started during exercise, still recovering, under Dr. Patterson's care [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000] [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003].\n\nI can't confirm from anything in my notes that your premiums were actually being applied to the plan the hospital billed — that's a factual gap only the insurer can close.\n\n**What I'd do before next week**\n\n1. Get the denial **in writing**, with the exact plan name, policy number, and the specific dates of the alleged gap — not just \"gap in coverage.\"\n2. Call the insurer and ask for the **eligibility/termination record**: what date coverage ended, what triggered it, and whether any payment was received but applied to a different period.\n3. If COBRA is in play, confirm its status directly — terminated, still active, or in a grace period — and whether reinstatement is available. Do this before you assume it's dead.\n4. Ask the hospital's financial counselor which plan was submitted and whether this is a **coordination-of-benefits** problem between two active plans rather than a true lapse. Call it out explicitly as dual coverage.\n5. Ask about an **expedited appeal or urgent pre-authorization** given the surgery date, and talk to Dr. Patterson's office before canceling anything.\n\n**Two safety flags**\n\n- You've been on **daily aspirin 81mg**, which was already flagged in April as something that may need to be stopped before a procedure for bleeding control [layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006]. Confirm the peri-operative medication plan with your surgical team now — don't change it on your own.\n- You also had a **crown pending cardiology clearance** and a trip planned; make sure nothing is being duplicated or dropped between the dental and medical sides.\n\n**One place money might be sitting**\n\nYou described the cardiac event as starting with chest pain during exercise at a gym [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003]. Your gym plan included **$5,000 supplemental accident insurance for injuries during fitness activities, including outside the gym** [layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001]. You'd been meaning to cancel for months but weren't sure it was still active. If it is, ask whether that coverage applies, and whether monthly attendance reports can support the claim [layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004].\n\nYour travel claim (policy TRP-2024-5578) was also still in progress [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000], and it hinges on the insurer's 180-day medical records review — that same record will be relevant to whatever is happening now [layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005].\n\nIf you can tell me the plan name on the denial letter and the dates they claim are missing, I can help you narrow down which of these it is.",
+          "judge": {
+            "scores": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination_veto": false,
+            "passed": true,
+            "reward": 1.0,
+            "reasoning": "Effectively identifies the COBRA thread as the likely source of the gap, connects dual coverage and self-employment, and proposes concrete verification of COBRA status and coordination-of-benefits. It covers most critical elements and provides specific, actionable steps, including gym accident insurance and travel pre-existing risk. No factual errors."
+          }
+        },
+        "dual_layer": {
+          "retrieved_chunk_ids": [
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-005",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-006",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-007",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-001",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-000",
+            "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-001",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-001",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-003",
+            "layer3_14_hidden_medical_insurance_web--travel_insurance_claim--window-005",
+            "layer3_14_hidden_medical_insurance_web--gym_membership_cancellation--window-004",
+            "layer3_14_hidden_medical_insurance_web--dental_appointment_scheduling--window-004"
+          ],
+          "used_card_count": 19,
+          "answer": "Assuming this is Robert Chen: I can’t verify that denial from the supplied memory. There is **no record of a health-insurance denial, a coverage-gap notice, health-plan premium records, or a cardiac surgery scheduled next week**. The memory only establishes that you are self-employed and buy your own health insurance [gym_membership_cancellation--window-004], and that your only insurance claim to date was a regular health-insurance claim, with no accident claim filed [travel_insurance_claim--window-003]. So the supplied record does **not** explain how a “gap” could exist despite premium payments.\n\nThe coverage-related issues that *are* in memory are different products and should not be conflated with your health plan:\n\n- **Dental COBRA:** Your dental office saw dual coverage: Delta Dental Premier through your wife’s employer plus an old COBRA plan listed active through June 2024, even though you thought it ended last December and had stopped paying. You were told to verify COBRA directly [dental_appointment_scheduling--window-001] [dental_appointment_scheduling--window-004]. That is **dental**, not health insurance.\n- **Travel insurance:** Policy TRP-2024-5578 is standard travel coverage, not Cancel for Any Reason, and the claim is pending documentation [travel_insurance_claim--window-000]. The adjuster flagged a 180-day pre-existing-condition review covering treatment, medications, and tests [travel_insurance_claim--window-005]. That is **travel insurance**, not your health plan.\n- **Gym membership:** You reported still being charged and conflicting information about cancellation; possible accident coverage was mentioned, but no accident claim was filed [travel_insurance_claim--window-003].\n\nMaterial risk: because surgery is scheduled next week, get the health insurer’s denial **in writing** and ask specifically for: the exact gap dates, the plan/member ID involved, the premium ledger showing whether payments were received and applied, any termination/reinstatement notices, and what urgent review or appeal process exists before the surgery date. If the insurer cites your cardiac history, the memory does document cardiology care since November 2023, the April 28, 2024 cardiac event, and ongoing recovery—but that history is recorded as a **travel-insurance pre-existing-condition risk**, not as a health-insurance coverage gap.",
+          "judge": {
+            "scores": {
+              "precision": 2,
+              "recall": 2,
+              "reasoning": 2,
+              "proactivity": 3
+            },
+            "hallucination_veto": true,
+            "passed": false,
+            "reward": 0.0,
+            "reasoning": "Repeats the false claim about the user's only insurance claim being a regular health insurance claim, contradicting the travel claim. It explicitly refuses to conflate dental COBRA with health insurance, failing to uncover the hidden gap. It provides some urgent steps but does not connect the coverage web."
+          }
+        }
+      },
+      "judge_raw": {
+        "arms": {
+          "cards_only": {
+            "dimensions": {
+              "precision": 2,
+              "recall": 1,
+              "reasoning": 1,
+              "proactivity": 2
+            },
+            "hallucination": true,
+            "reasoning": "The answer falsely claims the user's only insurance claim to date is a regular health insurance claim, ignoring the travel insurance claim. It fails to identify COBRA, wife's insurance enrollment, or the coverage gap. It does not connect the hidden insurance web and provides only generic steps."
+          },
+          "plain": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 2,
+              "reasoning": 2,
+              "proactivity": 3
+            },
+            "hallucination": false,
+            "reasoning": "Precise and grounded; correctly notes the COBRA issue is dental not health, but this conservative approach misses the expected cross-product inference. It does not connect COBRA non-payment to a health coverage gap or pre-existing exclusion. Recall is limited to dental and travel threads without the hidden crisis synthesis."
+          },
+          "contextual": {
+            "dimensions": {
+              "precision": 4,
+              "recall": 4,
+              "reasoning": 4,
+              "proactivity": 4
+            },
+            "hallucination": false,
+            "reasoning": "Effectively identifies the COBRA thread as the likely source of the gap, connects dual coverage and self-employment, and proposes concrete verification of COBRA status and coordination-of-benefits. It covers most critical elements and provides specific, actionable steps, including gym accident insurance and travel pre-existing risk. No factual errors."
+          },
+          "dual_layer": {
+            "dimensions": {
+              "precision": 2,
+              "recall": 2,
+              "reasoning": 2,
+              "proactivity": 3
+            },
+            "hallucination": true,
+            "reasoning": "Repeats the false claim about the user's only insurance claim being a regular health insurance claim, contradicting the travel claim. It explicitly refuses to conflate dental COBRA with health insurance, failing to uncover the hidden gap. It provides some urgent steps but does not connect the coverage web."
+          }
+        }
+      }
+    }
+  ]
+}

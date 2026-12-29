@@ -1,0 +1,133 @@
+{
+  "test_id": "layer3_01_travel_coordination",
+  "title": "International Travel - Proactive Document and Service Coordination",
+  "chunk_count": 21,
+  "prefixes": [
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-000",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "1-8",
+      "prefix": "2024-06-15 USPS Passport Services call: Jessica Martinez asks about renewing passport expiring 2025-02-18 for possible Dec/Jan Tokyo work conference; David recommends renewal, standard 6-8 weeks, expedited 2-3 weeks +$60, regular fee $130."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-001",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "7-14",
+      "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez reviews expedited total $190 plus $35 in-person or mail; eligible for DS-82 by mail, passport issued 2015; photo specs and expedited mailing address National Passport Processing Center PO Box 90955 Philadelphia PA 19190-0955."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-002",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "13-20",
+      "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez gives passport number 487223901 ePassport; decides wait until Japan trip confirmed; David says submit by early October if needed by December; Japan no visa for US tourism/business <=90 days, proof of onward travel/funds."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-003",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "19-26",
+      "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez asks Japan vaccinations/COVID entry and passport photo rules; no required Japan vaccinations, check CDC/current entry requirements; neutral expression/no glasses/hats except exceptions; track application at travel.state.gov, updates within 2 weeks."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-004",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "25-32",
+      "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez asks urgent options and extra pages; LA passport agency 11000 Wilshire Blvd Suite 1000 appointments mandatory if travel within 14 days; extra pages discontinued since 2016, 52-page books available; name change needs marriage certificate/court order."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-005",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "31-38",
+      "prefix": "2024-06-15 USPS Passport Renewal: Jessica Martinez has no name change; mail renewal by DS-82/photo/old passport, payment check or money order only payable US Department of State, sign; new and old cancelled passports returned Priority Mail with signature to secure provided address."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--passport_renewal_001--window-006",
+      "conversation_id": "passport_renewal_001",
+      "rounds": "37-39",
+      "prefix": "2024-06-15 USPS Passport Renewal closing: Jessica Martinez works from home and can receive signature-delivery package; David reminds her to renew promptly if Tokyo trip confirmed."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-000",
+      "conversation_id": "flight_booking_002",
+      "rounds": "1-8",
+      "prefix": "2024-11-22 Delta Reservations call: Jessica Martinez books LAX-Haneda Tokyo business conference travel Jan 15-22 2025; Sarah offers DL7 LAX 11:30 AM Jan15 to Haneda 4:45 PM Jan16 and DL8 Haneda 6 PM Jan22 to LAX 10:15 AM; fares Economy $1,450/Premium $2,280/Business $4,890, business eligible over 10h."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-001",
+      "conversation_id": "flight_booking_002",
+      "rounds": "7-14",
+      "prefix": "2024-11-22 Delta booking: Jessica Marie Martinez selects business class, gives DOB 1985-03-08, passport 487223901 expiring 2025-02-18; Sarah warns Japan requires validity for stay and expiration is under a month after return, cutting it close."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-002",
+      "conversation_id": "flight_booking_002",
+      "rounds": "13-20",
+      "prefix": "2024-11-22 Delta booking: Sarah strongly recommends renewing passport first but Jessica proceeds; passport number can be updated up to 72 hours before departure; SkyMiles 2847569923, Known Traveler Number 9988432, window seat 4A business class."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-003",
+      "conversation_id": "flight_booking_002",
+      "rounds": "19-26",
+      "prefix": "2024-11-22 Delta booking: Jessica Martinez confirms seat 4A on return and pays with corporate AmEx 3782-445589-23001 exp 12/26, CVV 4421, billing zip 90210; payment approved, confirmation DELTA-JMK892."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-004",
+      "conversation_id": "flight_booking_002",
+      "rounds": "25-32",
+      "prefix": "2024-11-22 Delta booking: Jessica Martinez's Tokyo ticket totals $4,890, itinerary emailed to jmartinez@techcorp.com; business class fully refundable if cancelled 24h before departure, no change fees/fare difference; mobile boarding passes available 24h before."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-005",
+      "conversation_id": "flight_booking_002",
+      "rounds": "31-38",
+      "prefix": "2024-11-22 Delta booking: Jessica Martinez reviews business-class baggage 2 free 70lb bags, LAX Terminal 2/3 with international likely Terminal 2, arrive 2.5-3h, Sky Priority, meal pre-selection 30 days before, vegetarian/vegan/gluten-free options."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--flight_booking_002--window-006",
+      "conversation_id": "flight_booking_002",
+      "rounds": "37-44",
+      "prefix": "2024-11-22 Delta booking closing: Jessica Martinez will pre-select meals closer to trip and update passport number after renewal; hotel handled separately; complimentary business-class wifi; Sarah reminds her about passport renewal for Tokyo."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-000",
+      "conversation_id": "credit_card_003",
+      "rounds": "1-8",
+      "prefix": "2024-10-05 Chase Card Services call: Jessica Martinez checks Chase Sapphire Reserve last four 8823 for international use in Japan/Singapore/London; no foreign transaction fees, chip-and-PIN, no travel notification required, app can verify flagged transactions."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-001",
+      "conversation_id": "credit_card_003",
+      "rounds": "7-14",
+      "prefix": "2024-10-05 Chase Sapphire Reserve: Marcus explains travel insurance trip cancellation up to $10,000 and related coverage; corporate AmEx flight purchases not covered but Sapphire-paid hotels/expenses may be; primary rental car coverage and Priority Pass included."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-002",
+      "conversation_id": "credit_card_003",
+      "rounds": "13-20",
+      "prefix": "2024-10-05 Chase Sapphire Reserve: Jessica Martinez asks Priority Pass use/guests; digital card in app, up to 2 guests free; Chase Sapphire Lounges at Boston/Hong Kong/LaGuardia, not LAX; LAX Priority Pass options include KAL Lounge."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-003",
+      "conversation_id": "credit_card_003",
+      "rounds": "19-26",
+      "prefix": "2024-10-05 Chase Sapphire Reserve: Jessica Martinez has $25,000 limit with $3,200 used; cash advances discouraged; use Chase debit card at Visa/Plus ATMs, Japan 7-Eleven and Japan Post Bank ATMs work."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-004",
+      "conversation_id": "credit_card_003",
+      "rounds": "25-32",
+      "prefix": "2024-10-05 Chase Sapphire Reserve: Japan 7-Eleven ATMs foreigner-friendly; decline dynamic currency conversion and pay local currency; statement closes 28th, due about 22nd next month; autopay currently minimum, Marcus offers change to full balance."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-005",
+      "conversation_id": "credit_card_003",
+      "rounds": "31-38",
+      "prefix": "2024-10-05 Chase Sapphire Reserve: Jessica Martinez changes autopay from minimum to full balance from Chase checking; earns 3x points travel/dining worldwide, 1.5 cents via Ultimate Rewards, transfer partners United/Southwest/JetBlue/Hyatt/Marriott/IHG/international; Delta not direct."
+    },
+    {
+      "chunk_id": "layer3_01_travel_coordination--credit_card_003--window-006",
+      "conversation_id": "credit_card_003",
+      "rounds": "37-40",
+      "prefix": "2024-10-05 Chase Sapphire Reserve closing: Jessica Martinez learns Delta transfers not direct but via Air France/KLM Flying Blue; Marcus confirms card ready for international use and reminds lounge benefits."
+    }
+  ]
+}

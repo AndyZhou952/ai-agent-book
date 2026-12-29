@@ -1,0 +1,145 @@
+{
+  "test_id": "layer3_04_warranty_coordination",
+  "title": "Product Warranty & Credit Card Protection Synthesis",
+  "chunk_count": 23,
+  "prefixes": [
+    {
+      "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-000",
+      "conversation_id": "laptop_purchase_001",
+      "rounds": "1-8",
+      "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin (Computer Sales): user considers MacBook Pro 16-inch M3 Pro vs Dell XPS 17 for software/video work; $2,899 vs $2,599; Apple 1-year limited warranty and 90 days phone support; AppleCare+ $399/3yr with $99/$299 deductibles; Best Buy Total Tech $199/yr no deductibles; user defers extras and buys laptop today."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-001",
+      "conversation_id": "laptop_purchase_001",
+      "rounds": "7-14",
+      "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: user pays with Chase Sapphire Reserve; Chase adds 1 year to Apple's 1-year warranty for 2 years total and provides 120 days purchase protection up to $10,000 per claim; exact MacBook Pro 16-inch M3 Pro 18GB/512GB Space Black, serial C02DM4X7Q6; receipt emailed."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-002",
+      "conversation_id": "laptop_purchase_001",
+      "rounds": "13-20",
+      "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: after Chase purchase protection discussion (120 days, up to $10,000/claim), user adds Incase hardshell $79 and Anker USB-C to USB-A hub $39; declines Norton 360 $99/yr; total $3,017; MacBook Pro serial C02DM4X7Q6."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-003",
+      "conversation_id": "laptop_purchase_001",
+      "rounds": "19-26",
+      "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: post-accessory total $3,017; user skips Norton antivirus, has company Microsoft Office and Magic Mouse; Apple iWork/GarageBand/iMovie included; considers Final Cut Pro $299 later; declines Apple ID setup."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-004",
+      "conversation_id": "laptop_purchase_001",
+      "rounds": "25-32",
+      "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: user declines Apple ID setup and trade-in of old 2018 MacBook Pro ($350 credit offered), keeps it as backup; checkout $3,017 on Chase Sapphire Reserve; signs; receipt printing."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--laptop_purchase_001--window-005",
+      "conversation_id": "laptop_purchase_001",
+      "rounds": "31-36",
+      "prefix": "Best Buy laptop purchase, 2024-03-15, Kevin: warranty starts Mar 15 2024; Apple until Mar 15 2025, Chase extension to Mar 15 2026; keep receipt and register with Apple; checkout complete $3,017 on Chase Sapphire Reserve."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-000",
+      "conversation_id": "appliance_purchase_001",
+      "rounds": "1-8",
+      "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: user replaces dead fridge with Samsung 26.5 cu ft French Door $2,299; Samsung 1-yr parts/labor, 5-yr sealed system, 10-yr compressor; Protection Plan $299/3yr or $449/5yr; takes 5-yr plan; delivery June 28 8 AM-noon; paying Amex Platinum; Amex may add warranty/purchase protection."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-001",
+      "conversation_id": "appliance_purchase_001",
+      "rounds": "7-14",
+      "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: user pays Amex Platinum; Samsung RF27CG5900SR serial RSA1K89043L; basic delivery/hookup included, $25 haul-away old fridge added; inspect before signing; first water filter included, replacements $49 every 6 months; discussing extra filters."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-002",
+      "conversation_id": "appliance_purchase_001",
+      "rounds": "13-20",
+      "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: user adds two extra water filters $98 and $39 surge protector; total $2,910 incl tax; 5-year Protection Plan; warranty claims via 1-800-HOME-DEPOT, service usually within 48 hours; Samsung RF27CG5900SR serial RSA1K89043L; Amex Platinum."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-003",
+      "conversation_id": "appliance_purchase_001",
+      "rounds": "19-26",
+      "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: warranty claims via 1-800-HOME-DEPOT; certified local technicians; warranty voided by commercial use, neglect, or unauthorized repairs; user normal home use; delivery address 1847 Maple Street, Portland, Oregon 97205; two-story house, kitchen first floor; phone for delivery day next."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-004",
+      "conversation_id": "appliance_purchase_001",
+      "rounds": "25-32",
+      "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: delivery phone 503-555-0199; prep clear path, empty old fridge, water line accessible; dimensions 35.75-inch wide x 70-inch tall x 33.75-inch deep; user has 36-inch width and 72-inch height clearance; needs 1-inch side airflow; Amex approved; receipt printing; Samsung RF27CG5900SR."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--appliance_purchase_001--window-005",
+      "conversation_id": "appliance_purchase_001",
+      "rounds": "31-35",
+      "prefix": "Home Depot appliance purchase, 2024-06-22, Maria: Amex approved; email receipt to danielpark85@email.com; delivery June 28 8 AM-noon; 5-year Protection Plan activated today; fridge Samsung RF27CG5900SR serial RSA1K89043L; total $2,910 incl tax; Daniel Park."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-000",
+      "conversation_id": "phone_damage_001",
+      "rounds": "1-8",
+      "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park (phone 555-0147) dropped iPhone 14 Pro purchased Feb 2024; screen shattered; no Verizon Mobile Protect; out-of-warranty Apple screen repair $379; phone on Verizon payment plan but monthly bill autopaid with Chase Sapphire Reserve; Chase phone protection up to $800/claim, $50 deductible; file with Chase benefits administrator."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-001",
+      "conversation_id": "phone_damage_001",
+      "rounds": "7-14",
+      "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park's iPhone 14 Pro screen damage; Chase Sapphire Reserve coverage requires Verizon bill autopay (confirmed) and original receipt/damage docs; take photos and get written Apple repair estimate, do not pay yet; call Chase benefits 1-800-553-4820; claim forms emailed; 7-10 business days."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-002",
+      "conversation_id": "phone_damage_001",
+      "rounds": "13-20",
+      "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park's iPhone 14 Pro screen repair $379; Chase reimburses $329 after $50 deductible; 2 claims per 12 months up to $800 each; Verizon Mobile Protect $17/month would not cover existing damage but offers $89 deductible for future screen repairs after fix."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-003",
+      "conversation_id": "phone_damage_001",
+      "rounds": "19-26",
+      "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park compares Chase $50 deductible vs Mobile Protect $89; Chase covers damage/theft not loss, file within 90 days; damage occurred Oct 29; Apple standard warranty covers defects until Feb 2025 but not accidental screen damage; Chase chosen."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-004",
+      "conversation_id": "phone_damage_001",
+      "rounds": "25-32",
+      "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park advised Chase best option vs $500 homeowner deductible; back up iPhone to iCloud/computer before Apple repair, remove case/screen protector; Apple may replace whole unit; recommends OtterBox Defender about $60; Apple warranty covers defects until Feb 2025."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--phone_damage_001--window-005",
+      "conversation_id": "phone_damage_001",
+      "rounds": "31-34",
+      "prefix": "Verizon Insurance Claims, 2024-10-30, Jessica: Daniel Park to back up iPhone before repair and remove case/screen protector; discusses OtterBox Defender about $60 to prevent repeat damage; Chase claim should save money; no Verizon insurance on existing damage."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-000",
+      "conversation_id": "tv_purchase_001",
+      "rounds": "1-8",
+      "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: user buys 65-inch LG C3 OLED on sale $1,399 from $1,799; LG 1-year parts/labor plus Costco automatic 2-year total warranty and 90-day electronics return; Allstate Protection Plan 3yr $99 or 5yr $139 covers burn-in; user asks if 5-year plan gives 7 total; clarification next."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-001",
+      "conversation_id": "tv_purchase_001",
+      "rounds": "7-14",
+      "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG C3 OLED 65-inch; user takes 5-year Allstate plan $139, paying Costco Citi card; Citi adds 2 years, total 7 years (Allstate years 1-5, Citi years 6-7); model LG OLED65C3PUA; serial on delivered unit; delivery Nov 25 after Thanksgiving; basic setup included, wall mount extra."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-002",
+      "conversation_id": "tv_purchase_001",
+      "rounds": "13-20",
+      "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG OLED65C3PUA 65-inch delivery Nov 25; user will use TV stand, must support 65 inches/50 lbs; Movie mode preset; WebOS apps; gaming 120Hz VRR 4x HDMI 2.1 for son's PS5; no calibration needed; 5-year Allstate plus Costco Citi total 7-year coverage context."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-003",
+      "conversation_id": "tv_purchase_001",
+      "rounds": "19-26",
+      "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG C3 OLED 65-inch; user declines Samsung Q-series soundbar $299 normally $399 for now; total with 5-year protection $1,538 plus tax; 90-day electronics return, keep box; pay at customer service; delivery requires 18+ signature and day-before call; LG OLED65C3PUA."
+    },
+    {
+      "chunk_id": "layer3_04_warranty_coordination--tv_purchase_001--window-004",
+      "conversation_id": "tv_purchase_001",
+      "rounds": "25-31",
+      "prefix": "Costco Electronics TV purchase, 2024-11-20, Robert: LG OLED65C3PUA 65-inch; checkout at customer service, total $1,538 plus tax with 5-year Allstate plan; delivery Nov 25, 18+ signature, inspect/refuse shipping damage; warranty claims years 1-2 Costco Concierge, years 3-5 Allstate, years 6-7 Citi card; keep receipts; register with LG."
+    }
+  ]
+}

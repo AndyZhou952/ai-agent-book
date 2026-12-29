@@ -1,0 +1,1639 @@
+{
+  "test_id": "layer3_01_travel_coordination",
+  "layer": "layer3",
+  "title": "International Travel - Proactive Document and Service Coordination",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "identity",
+      "card_key": "jessica_martinez_profile",
+      "backstory": "Jessica Marie Martinez identified herself during a 38-minute USPS Passport Services call with David on 2024-06-15, seeking passport renewal guidance for possible work travel to Japan. On 2024-10-05, during a 35-minute Chase Bank Credit Card Services call with Marcus, she confirmed her Chase Sapphire Reserve card ending 8823 and discussed international use for possible work trips to Japan, Singapore, and London. On 2024-11-22, during a 45-minute Delta Airlines Reservations call with Sarah, she booked a Tokyo business-class trip for a work conference and confirmed her legal name, date of birth, passport, loyalty, and contact details. She works from home most days and believes routine vaccines are current.",
+      "person": "Jessica Martinez",
+      "relationship": "Customer of USPS Passport Services, Chase Bank Credit Card Services, and Delta Airlines Reservations.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "active",
+      "facts": {
+        "full_name": "Jessica Marie Martinez",
+        "preferred_name": "Jessica Martinez",
+        "citizenship": "US",
+        "date_of_birth": "1985-03-08",
+        "email": "jmartinez@techcorp.com",
+        "service_business_history": [
+          {
+            "business": "USPS Passport Services",
+            "department": "Passport Renewal",
+            "assistant": "David",
+            "call_date": "2024-06-15",
+            "call_duration": "38 minutes"
+          },
+          {
+            "business": "Chase Bank",
+            "department": "Credit Card Services",
+            "assistant": "Marcus",
+            "call_date": "2024-10-05",
+            "call_duration": "35 minutes"
+          },
+          {
+            "business": "Delta Airlines",
+            "department": "Reservations",
+            "assistant": "Sarah",
+            "call_date": "2024-11-22",
+            "call_duration": "45 minutes"
+          }
+        ],
+        "likely_service_area": "Los Angeles area, inferred from David naming the nearest passport agency and LAX departure",
+        "work_from_home": "most days",
+        "vaccination_belief": "believes routine vaccines are current",
+        "possible_work_travel_destinations_mentioned_2024-10-05": [
+          "Japan",
+          "Singapore",
+          "London"
+        ],
+        "source_conversations": [
+          "passport_renewal_001",
+          "credit_card_003",
+          "flight_booking_002"
+        ]
+      }
+    },
+    {
+      "category": "passport",
+      "card_key": "jessica_passport_details",
+      "backstory": "Jessica's current passport, number 487223901, expires on 2025-02-18. She stated on 2024-06-15 that it was issued in 2015, is undamaged, and that she has no name changes; all mail-renewal conditions apply. On 2024-11-22 she used the same passport number for her Tokyo booking; the passport expires 27 days after her January 22, 2025 return, so it is valid for the stay but with a tight buffer and airlines may check more strictly.",
+      "person": "Jessica Martinez",
+      "relationship": "Passport holder; customer of USPS Passport Services and Delta Airlines.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "active",
+      "facts": {
+        "passport_number": "487223901",
+        "passport_type": "ePassport with chip",
+        "expiration_date": "2025-02-18",
+        "expiration_context": "about 8 months from the 2024-06-15 call; 27 days after the 2025-01-22 return",
+        "issued_year": 2015,
+        "issued_at_age_16_or_older": true,
+        "undamaged": true,
+        "issued_within_last_15_years": true,
+        "mail_renewal_eligible": true,
+        "name_change": "none",
+        "page_book_preference": "standard 28-page book; does not need 52-page book",
+        "current_status_at_2024-11-22": "still valid; expires 2025-02-18",
+        "buffer_after_return": "27 days",
+        "japan_validity_note": "Japan requires passport valid for the duration of stay; Jessica meets the duration requirement but has less than one month of buffer, and airlines sometimes check more strictly",
+        "source_conversations": [
+          "passport_renewal_001",
+          "flight_booking_002"
+        ]
+      }
+    },
+    {
+      "category": "renewal_status",
+      "card_key": "renewal_decision_and_deadline",
+      "backstory": "On 2024-06-15 Jessica considered renewing but said she would wait until her possible Tokyo work trip was confirmed. By 2024-11-22 the trip was confirmed and booked for 2025-01-15 through 2025-01-22, but renewal had still not been submitted. Delta agent Sarah strongly recommended renewal because Jessica's passport expires 2025-02-18, only 27 days after return; Jessica said she was thinking about renewing anyway and would update the airline passport number later.",
+      "person": "Jessica Martinez",
+      "relationship": "Passport holder; passenger with a confirmed Tokyo booking.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "pending_urgent_renewal",
+      "facts": {
+        "renewal_status": "not submitted; trip now confirmed and booked for 2025-01-15 to 2025-01-22; renewal still pending",
+        "submitted": false,
+        "trip_confirmed": true,
+        "trip_booking_reference": "DELTA-JMK892",
+        "passport_expiration_date": "2025-02-18",
+        "buffer_after_return": "27 days",
+        "renewal_window": "up to 15 months before expiration",
+        "standard_processing": "6-8 weeks",
+        "expedited_processing": "2-3 weeks",
+        "historical_deadline_if_needed_by_december": "early October 2024 at latest",
+        "superseded_advisory": "The early-October 2024 deadline was based on possible December travel and is no longer the operative timeline; travel is now 2025-01-15 to 2025-01-22.",
+        "current_advisory": "Renew before travel; Delta agent strongly recommended renewal because the passport expires less than one month after return.",
+        "airline_passport_update_policy": "Can update passport number up to 72 hours before departure by calling Delta or online.",
+        "user_intent": "said she was thinking about renewing anyway and would update the airline once renewed",
+        "decision_history": [
+          {
+            "order": 1,
+            "date": "2024-06-15",
+            "statement": "Considered renewing now because passport expires in February 2025 and possible work travel is coming up."
+          },
+          {
+            "order": 2,
+            "date": "2024-06-15",
+            "statement": "Will wait until the Japan trip is confirmed before renewing."
+          },
+          {
+            "order": 3,
+            "date": "2024-11-22",
+            "statement": "Tokyo trip confirmed and booked for 2025-01-15 to 2025-01-22; passport renewal still not submitted."
+          },
+          {
+            "order": 4,
+            "date": "2024-11-22",
+            "statement": "Delta agent strongly recommended renewal due to the less-than-one-month passport buffer; Jessica said she was thinking about renewing anyway and will update the airline passport number later, allowed up to 72 hours before departure."
+          }
+        ],
+        "source_conversations": [
+          "passport_renewal_001",
+          "flight_booking_002"
+        ]
+      }
+    },
+    {
+      "category": "renewal_process",
+      "card_key": "mail_renewal_process",
+      "backstory": "David explained mail renewal using Form DS-82 on 2024-06-15. Jessica confirmed the eligibility conditions apply and planned to fill out the form online, get a photo at CVS, obtain a money order, and mail the application. As of 2024-11-22 the renewal was still not submitted and the confirmed trip increased urgency; Jessica must update her airline passport number after renewal.",
+      "person": "Jessica Martinez",
+      "relationship": "Eligible passport renewal applicant; customer of USPS Passport Services and Delta Airlines.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "planned_not_started",
+      "facts": {
+        "form": "DS-82",
+        "form_method": "fill out online and print; online validates entries",
+        "required_documents": [
+          "current passport",
+          "new passport photo",
+          "payment"
+        ],
+        "mail_renewal_conditions": [
+          "passport undamaged",
+          "issued when applicant was 16 or older",
+          "issued within the last 15 years"
+        ],
+        "eligibility_confirmed_by_user": true,
+        "photo_plan": "CVS",
+        "payment_plan": "money order",
+        "return_delivery": "new passport and old cancelled passport returned via Priority Mail",
+        "delivery_signature": "signature required on delivery",
+        "delivery_address": "address provided on the form; Jessica says home is secure because she works from home most days",
+        "page_options": "standard 28-page book adequate; 52-page book available at same price; no additional pages since 2016",
+        "renewal_started": false,
+        "airline_update_after_renewal": "update passport number with Delta up to 72 hours before departure",
+        "source_conversations": [
+          "passport_renewal_001",
+          "flight_booking_002"
+        ]
+      }
+    },
+    {
+      "category": "fees_payment",
+      "card_key": "renewal_fees_and_payment_methods",
+      "backstory": "David quoted renewal fees and payment methods on 2024-06-15. Jessica said she will get a money order for the mail-in renewal.",
+      "person": "Jessica Martinez",
+      "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+      "timestamp": "2024-06-15 14:00:00",
+      "status": "active",
+      "facts": {
+        "regular_renewal_fee": "$130",
+        "expedited_surcharge": "$60",
+        "expedited_total": "$190",
+        "in_person_post_office_surcharge": "$35",
+        "mail_payment_methods": [
+          "check",
+          "money order"
+        ],
+        "mail_credit_card_accepted": false,
+        "in_person_credit_card_accepted": true,
+        "payable_to": "US Department of State",
+        "reminder": "sign the check or money order",
+        "user_plan": "get a money order payable to US Department of State",
+        "source_conversation": "passport_renewal_001"
+      }
+    },
+    {
+      "category": "mailing_tracking",
+      "card_key": "expedited_mailing_and_tracking",
+      "backstory": "For expedited processing, David gave the Philadelphia PO Box address and online tracking instructions on 2024-06-15. He also said a handout with all addresses would be provided.",
+      "person": "Jessica Martinez",
+      "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+      "timestamp": "2024-06-15 14:00:00",
+      "status": "active",
+      "facts": {
+        "expedited_mailing_address": "National Passport Processing Center, Post Office Box 90955, Philadelphia, PA 19190-0955",
+        "tracking_url": "travel.state.gov",
+        "tracking_update_window": "usually within 2 weeks of receipt",
+        "handout": "handout with all addresses to be provided",
+        "user_note": "Jessica wrote down Philadelphia, PA 19190-0955",
+        "source_conversation": "passport_renewal_001"
+      }
+    },
+    {
+      "category": "photo_requirements",
+      "card_key": "passport_photo_specs",
+      "backstory": "David reviewed passport photo specifications during the 2024-06-15 call. Jessica plans to get her photo at CVS; USPS can also take it for $15.",
+      "person": "Jessica Martinez",
+      "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+      "timestamp": "2024-06-15 14:00:00",
+      "status": "active",
+      "facts": {
+        "size": "2x2 inches",
+        "background": "white",
+        "recency": "taken within the last 6 months",
+        "expression": "neutral or natural smile; no exaggerated expressions",
+        "eyes": "open",
+        "glasses": "none unless medically necessary",
+        "head_coverings": "none unless religious",
+        "hats": "no hats",
+        "options": [
+          "CVS",
+          "Walgreens",
+          "USPS for $15"
+        ],
+        "user_choice": "CVS",
+        "source_conversation": "passport_renewal_001"
+      }
+    },
+    {
+      "category": "travel",
+      "card_key": "japan_trip_requirements",
+      "backstory": "Jessica originally mentioned a possible Tokyo conference in December or January. By 2024-11-22 the trip was confirmed and booked as a work conference from Los Angeles LAX to Tokyo Haneda for 2025-01-15 through 2025-01-22. David reviewed Japan entry basics in June; the Delta agent noted Jessica's passport validity buffer is tight.",
+      "person": "Jessica Martinez",
+      "relationship": "Business traveler to Japan; passport renewal applicant and Delta passenger.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "confirmed_booked",
+      "facts": {
+        "trip_status": "confirmed and booked",
+        "destination": "Tokyo, Japan",
+        "arrival_airport": "Haneda (HND)",
+        "departure_airport": "Los Angeles (LAX)",
+        "purpose": "work conference",
+        "travel_dates": "2025-01-15 to 2025-01-22",
+        "original_possible_timing": [
+          "December",
+          "January"
+        ],
+        "booking_reference": "DELTA-JMK892",
+        "visa_for_us_citizens": "no visa required for tourism or business stays up to 90 days",
+        "onward_travel": "proof of onward travel required; return ticket and credit card usually sufficient",
+        "funds": "may need sufficient funds; rarely asked for more than return ticket and credit card",
+        "vaccinations": "no required vaccinations for Japan; check CDC recommendations and keep routine vaccines current; Jessica believes she is current",
+        "covid_restrictions": "mostly lifted as of 2024-06-15; verify before travel",
+        "entry_requirements": "can change; check closer to travel",
+        "passport_validity_note": "Japan requires passport valid for the duration of stay; Jessica's passport expires 2025-02-18, less than one month after return, and airlines sometimes check more strictly",
+        "source_conversations": [
+          "passport_renewal_001",
+          "flight_booking_002"
+        ]
+      }
+    },
+    {
+      "category": "appointment",
+      "card_key": "urgent_travel_agency_backup",
+      "backstory": "David described urgent-travel appointments as a backup if Jessica has travel within 14 days. The nearest agency named was in Los Angeles; appointments are mandatory and fill quickly. As of 2024-11-22 the confirmed trip is roughly 54 days away, outside the 14-day urgent window.",
+      "person": "Jessica Martinez",
+      "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "backup_option",
+      "facts": {
+        "urgent_travel_threshold": "travel within 14 days",
+        "appointment_required": true,
+        "nearest_agency": "Los Angeles Passport Agency, 11000 Wilshire Blvd, Suite 1000",
+        "appointment_availability": "appointments fill up fast; better to plan ahead with regular or expedited service",
+        "user_interest": "noted as a backup option",
+        "current_applicability_as_of_2024-11-22": "travel is about 54 days away, outside the 14-day urgent window",
+        "source_conversations": [
+          "passport_renewal_001",
+          "flight_booking_002"
+        ]
+      }
+    },
+    {
+      "category": "flight_booking",
+      "card_key": "delta_tokyo_booking",
+      "backstory": "On 2024-11-22 Jessica booked a non-stop business-class round trip from LAX to Tokyo Haneda with Delta agent Sarah for a work conference, using her company policy that allows business class for flights over 10 hours. Confirmation DELTA-JMK892; total charged $4,890.",
+      "person": "Jessica Martinez",
+      "relationship": "Passenger; Delta Airlines Reservations customer.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "booked_confirmed",
+      "facts": {
+        "airline": "Delta Airlines",
+        "department": "Reservations",
+        "agent": "Sarah",
+        "booking_date": "2024-11-22",
+        "confirmation_number": "DELTA-JMK892",
+        "trip_status": "booked and paid",
+        "origin": "Los Angeles (LAX)",
+        "destination": "Tokyo Haneda (HND)",
+        "purpose": "business conference",
+        "outbound": {
+          "flight": "DL 7",
+          "date": "2025-01-15",
+          "departure": "LAX at 11:30 AM",
+          "arrival": "HND at 4:45 PM on 2025-01-16",
+          "duration": "11 hours 15 minutes westbound",
+          "nonstop": true
+        },
+        "return": {
+          "flight": "DL 8",
+          "date": "2025-01-22",
+          "departure": "HND at 6:00 PM",
+          "arrival": "LAX at 10:15 AM on 2025-01-22",
+          "duration": "10 hours 15 minutes eastbound",
+          "nonstop": true
+        },
+        "cabin": "Business Class",
+        "fare_options": {
+          "economy": "$1,450",
+          "premium_economy": "$2,280",
+          "business": "$4,890"
+        },
+        "total_charged": "$4,890",
+        "seats": "4A on both outbound and return; window seat",
+        "company_policy": "company allows business class for flights over 10 hours; this flight qualifies at 11h15 westbound and 10h15 eastbound",
+        "passport_number_used": "487223901",
+        "passport_expiration_at_booking": "2025-02-18",
+        "passport_update_policy": "update passport number up to 72 hours before departure",
+        "source_conversation": "flight_booking_002"
+      }
+    },
+    {
+      "category": "flight_payment_loyalty",
+      "card_key": "delta_payment_and_loyalty",
+      "backstory": "During the 2024-11-22 Delta booking, Jessica paid with a corporate AmEx, provided SkyMiles and TSA PreCheck details, and confirmed the itinerary email. Payment was approved and $4,890 was charged.",
+      "person": "Jessica Martinez",
+      "relationship": "Delta Reservations customer; corporate cardholder.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "completed",
+      "facts": {
+        "payment_method": "Corporate AmEx",
+        "card_last4": "3001",
+        "card_expiration": "12/26",
+        "billing_zip": "90210",
+        "payment_status": "approved",
+        "amount_charged": "$4,890",
+        "confirmation_number": "DELTA-JMK892",
+        "skymiles_number": "2847569923",
+        "estimated_miles_earned": "approximately 22,000",
+        "known_traveler_number": "9988432",
+        "tsa_precheck": true,
+        "email": "jmartinez@techcorp.com",
+        "itinerary_email_status": "emailed to the email on file",
+        "sensitive_payment_note": "Full card number and CVV were provided during the call but are not retained in memory.",
+        "source_conversation": "flight_booking_002"
+      }
+    },
+    {
+      "category": "flight_policies",
+      "card_key": "delta_business_class_travel_policies",
+      "backstory": "Sarah reviewed cancellation, changes, boarding, baggage, terminal, arrival, meal, wifi, and app details for Jessica's business-class Tokyo trip on 2024-11-22.",
+      "person": "Jessica Martinez",
+      "relationship": "Delta business-class passenger.",
+      "timestamp": "2024-11-22 10:00:00",
+      "status": "active",
+      "facts": {
+        "cancellation_policy": "Business class tickets are fully refundable if cancelled 24 hours before departure.",
+        "change_policy": "No change fees; pay any fare difference if applicable.",
+        "boarding_pass": "Mobile boarding pass works; no need to print; passes available 24 hours before departure; Delta app can be used.",
+        "baggage_allowance": "Business class includes 2 free checked bags up to 70 pounds each, plus carry-on and personal item.",
+        "lax_terminal": "Delta uses Terminal 2 and 3 at LAX; international flights typically depart from Terminal 2.",
+        "arrival_recommendation": "3 hours before international flight; 2.5 hours usually sufficient with TSA PreCheck.",
+        "priority": "Business class includes Sky Priority check-in and security lines.",
+        "meal_service": "Full meal service in business class; meals can be pre-selected starting 30 days before departure.",
+        "dietary_options": [
+          "vegetarian",
+          "vegan",
+          "gluten-free",
+          "other dietary preferences"
+        ],
+        "wifi": "Complimentary wifi for business class passengers throughout the flight.",
+        "hotel_booking": "Jessica chose to handle the hotel separately.",
+        "source_conversation": "flight_booking_002"
+      }
+    },
+    {
+      "category": "credit_card",
+      "card_key": "chase_sapphire_reserve_account",
+      "backstory": "On 2024-10-05 Jessica called Chase Bank Credit Card Services and spoke with Marcus for 35 minutes to confirm her Chase Sapphire Reserve would work internationally for possible work trips to Japan, Singapore, and London. She verified the card ending 8823. Marcus confirmed no foreign transaction fees, chip-and-PIN capability, no travel notification requirement, and reviewed account details, points, and autopay. Jessica already has the Chase app.",
+      "person": "Jessica Martinez",
+      "relationship": "Chase Sapphire Reserve cardholder; customer of Chase Bank Credit Card Services.",
+      "timestamp": "2024-10-05 15:30:00",
+      "status": "active",
+      "facts": {
+        "card_name": "Chase Sapphire Reserve",
+        "card_last4": "8823",
+        "foreign_transaction_fees": "none",
+        "international_acceptance": "works worldwide",
+        "chip_and_pin_capable": true,
+        "travel_notification_required": false,
+        "fraud_detection_note": "Chase does not require travel notifications; fraud detection systems are sophisticated; use Chase app to verify flagged transactions quickly",
+        "chase_app_installed": true,
+        "possible_work_travel_destinations": [
+          "Japan",
+          "Singapore",
+          "London"
+        ],
+        "credit_limit": "$25,000",
+        "current_balance": "$3,200",
+        "statement_close_day": "28th of each month",
+        "payment_due": "25 days later, around the 22nd of the following month",
+        "autopay_previous": "minimum payment",
+        "autopay_new": "full balance",
+        "autopay_effective": "starting next statement",
+        "autopay_source": "Chase checking",
+        "points_earn": "3x points on travel and dining worldwide; 1x on everything else",
+        "travel_category_examples": [
+          "hotels",
+          "airlines",
+          "car rentals",
+          "trains",
+          "taxis",
+          "Uber abroad"
+        ],
+        "points_value": "1.5 cents each when redeemed through Chase Ultimate Rewards for travel; more if transferred to partners",
+        "transfer_partners": [
+          "United",
+          "Southwest",
+          "JetBlue",
+          "Hyatt",
+          "Marriott",
+          "IHG",
+          "several international airlines"
+        ],
+        "delta_transfer_note": "not directly transferable to Delta; can transfer to Air France/KLM Flying Blue and book Delta flights through them",
+        "source_conversation": "credit_card_003"
+      }
+    },
+    {
+      "category": "travel_benefits",
+      "card_key": "chase_sapphire_reserve_travel_benefits",
+      "backstory": "During the 2024-10-05 Chase call, Marcus reviewed Sapphire Reserve travel protections and lounge access for Jessica's business travel. Coverage applies when she pays for the trip with the Sapphire Reserve; her flights are charged to her corporate AmEx, so the airline ticket itself would not be covered.",
+      "person": "Jessica Martinez",
+      "relationship": "Chase Sapphire Reserve cardholder; business traveler.",
+      "timestamp": "2024-10-05 15:30:00",
+      "status": "active",
+      "facts": {
+        "trip_cancellation_up_to": "$10,000",
+        "trip_delay_reimbursement": true,
+        "lost_luggage_coverage": true,
+        "emergency_medical_coverage": true,
+        "coverage_condition": "trip must be paid for with the Sapphire Reserve",
+        "business_trips_covered": "yes, as long as the trip is paid for with the Sapphire Reserve",
+        "corporate_amex_flight_note": "airline ticket paid with corporate AmEx would not be covered",
+        "hotel_other_expense_note": "hotels or other travel expenses paid with the Sapphire Reserve would be covered",
+        "primary_rental_car_coverage": true,
+        "rental_car_guidance": "decline the rental company's insurance when paying with the card",
+        "priority_pass_membership_included": true,
+        "priority_pass_lounges": "over 1,300 lounges worldwide",
+        "priority_pass_card_status": "Jessica thinks she received a physical card but is unsure where it is; digital card available in the Priority Pass app",
+        "priority_pass_guests": "up to 2 guests free per visit",
+        "chase_sapphire_lounges": [
+          "Boston",
+          "Hong Kong",
+          "New York LaGuardia"
+        ],
+        "more_chase_sapphire_lounges_coming": true,
+        "lax_chase_sapphire_lounge": "not yet",
+        "lax_priority_pass_options": [
+          "KAL Lounge",
+          "other Priority Pass options"
+        ],
+        "source_conversation": "credit_card_003"
+      }
+    },
+    {
+      "category": "banking_guidance",
+      "card_key": "international_atm_and_currency_guidance",
+      "backstory": "Marcus advised Jessica on international cash access and currency conversion during the 2024-10-05 Chase call, recommending her Chase debit card at international ATMs and always choosing to pay in the local currency.",
+      "person": "Jessica Martinez",
+      "relationship": "Chase customer; international traveler.",
+      "timestamp": "2024-10-05 15:30:00",
+      "status": "active",
+      "facts": {
+        "credit_card_cash_advance": "possible abroad but not recommended; high fees and interest starts immediately",
+        "recommended_cash_method": "use Chase debit card at international ATMs",
+        "chase_debit_card_international_use": "works at any ATM with Visa or Plus logos",
+        "chase_international_bank_partnerships": "Chase partners with international banks to reduce fees",
+        "japan_atm_options": [
+          "7-Eleven ATMs",
+          "Japan Post Bank ATMs"
+        ],
+        "japan_atm_note": "7-Eleven ATMs in Japan are described as some of the most foreigner-friendly ATMs there",
+        "dynamic_currency_conversion_guidance": "always choose to pay in the local currency; decline conversion to USD",
+        "dynamic_currency_conversion_reason": "merchants use poor exchange rates for their conversion; letting Visa do the conversion generally gives better rates",
+        "source_conversation": "credit_card_003"
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "passport_renewal_001",
+      "memory": [
+        {
+          "category": "identity",
+          "card_key": "jessica_martinez_profile",
+          "backstory": "Jessica Martinez identified herself during a 38-minute USPS Passport Services call on 2024-06-15 with David. She is a US citizen seeking guidance on renewing her passport and possible work travel to Japan.",
+          "person": "Jessica Martinez",
+          "relationship": "Customer of USPS Passport Services; spoke with David in Passport Renewal.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "full_name": "Jessica Martinez",
+            "citizenship": "US",
+            "service_business": "USPS Passport Services",
+            "department": "Passport Renewal",
+            "assistant": "David",
+            "call_duration": "38 minutes",
+            "call_date": "2024-06-15",
+            "likely_service_area": "Los Angeles area, inferred from David naming the nearest passport agency",
+            "work_from_home": "most days",
+            "vaccination_belief": "believes routine vaccines are current",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "passport",
+          "card_key": "jessica_passport_details",
+          "backstory": "Jessica's current passport expires on 2025-02-18. She said it was issued in 2015, is undamaged, and that all mail-renewal eligibility conditions apply. She has no name changes.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport holder; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "passport_number": "487223901",
+            "passport_type": "ePassport with chip",
+            "expiration_date": "2025-02-18",
+            "expiration_context": "about 8 months from the 2024-06-15 call",
+            "issued_year": 2015,
+            "issued_at_age_16_or_older": true,
+            "undamaged": true,
+            "issued_within_last_15_years": true,
+            "mail_renewal_eligible": true,
+            "name_change": "none",
+            "page_book_preference": "standard 28-page book; does not need 52-page book",
+            "current_status_at_call": "still valid",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "renewal_status",
+          "card_key": "renewal_decision_and_deadline",
+          "backstory": "Jessica was considering renewal during the call but ultimately said she would wait until her possible Tokyo work trip is confirmed. David advised submitting by early October at the latest if she needs the passport by December.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport holder considering renewal.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "pending_trip_confirmation",
+          "facts": {
+            "renewal_status": "not submitted; waiting for Japan trip confirmation",
+            "submitted": false,
+            "renewal_window": "up to 15 months before expiration",
+            "standard_processing": "6-8 weeks",
+            "expedited_processing": "2-3 weeks",
+            "deadline_if_needed_by_december": "early October 2024 at latest",
+            "travel_trigger": "possible international work travel to a Tokyo conference in December or January",
+            "reason_to_renew": "passport expires 2025-02-18; February expiration would be cutting it close for January travel",
+            "advisory": "do not delay once the trip is confirmed",
+            "decision_history": [
+              {
+                "order": 1,
+                "statement": "Considered renewing now because passport expires in February 2025 and possible work travel is coming up."
+              },
+              {
+                "order": 2,
+                "statement": "Will wait until the Japan trip is confirmed before renewing."
+              }
+            ],
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "renewal_process",
+          "card_key": "mail_renewal_process",
+          "backstory": "David explained mail renewal using Form DS-82. Jessica confirmed the eligibility conditions apply and plans to fill out the form online, get a photo at CVS, obtain a money order, and mail the application.",
+          "person": "Jessica Martinez",
+          "relationship": "Eligible passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "planned",
+          "facts": {
+            "form": "DS-82",
+            "form_method": "fill out online and print; online validates entries",
+            "required_documents": [
+              "current passport",
+              "new passport photo",
+              "payment"
+            ],
+            "mail_renewal_conditions": [
+              "passport undamaged",
+              "issued when applicant was 16 or older",
+              "issued within the last 15 years"
+            ],
+            "eligibility_confirmed_by_user": true,
+            "photo_plan": "CVS",
+            "payment_plan": "money order",
+            "return_delivery": "new passport and old cancelled passport returned via Priority Mail",
+            "delivery_signature": "signature required on delivery",
+            "delivery_address": "address provided on the form; Jessica says home is secure because she works from home most days",
+            "page_options": "standard 28-page book adequate; 52-page book available at same price; no additional pages since 2016",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "fees_payment",
+          "card_key": "renewal_fees_and_payment_methods",
+          "backstory": "David quoted renewal fees and payment methods. Jessica said she will get a money order for the mail-in renewal.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "regular_renewal_fee": "$130",
+            "expedited_surcharge": "$60",
+            "expedited_total": "$190",
+            "in_person_post_office_surcharge": "$35",
+            "mail_payment_methods": [
+              "check",
+              "money order"
+            ],
+            "mail_credit_card_accepted": false,
+            "in_person_credit_card_accepted": true,
+            "payable_to": "US Department of State",
+            "reminder": "sign the check or money order",
+            "user_plan": "get a money order payable to US Department of State",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "mailing_tracking",
+          "card_key": "expedited_mailing_and_tracking",
+          "backstory": "For expedited processing, David gave the Philadelphia PO Box address and online tracking instructions. He also said a handout with all addresses would be provided.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "expedited_mailing_address": "National Passport Processing Center, Post Office Box 90955, Philadelphia, PA 19190-0955",
+            "tracking_url": "travel.state.gov",
+            "tracking_update_window": "usually within 2 weeks of receipt",
+            "handout": "handout with all addresses to be provided",
+            "user_note": "Jessica wrote down Philadelphia, PA 19190-0955",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "photo_requirements",
+          "card_key": "passport_photo_specs",
+          "backstory": "David reviewed passport photo specifications during the call. Jessica plans to get her photo at CVS; USPS can also take it for $15.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "size": "2x2 inches",
+            "background": "white",
+            "recency": "taken within the last 6 months",
+            "expression": "neutral or natural smile; no exaggerated expressions",
+            "eyes": "open",
+            "glasses": "none unless medically necessary",
+            "head_coverings": "none unless religious",
+            "hats": "no hats",
+            "options": [
+              "CVS",
+              "Walgreens",
+              "USPS for $15"
+            ],
+            "user_choice": "CVS",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "travel",
+          "card_key": "japan_trip_requirements",
+          "backstory": "Jessica mentioned a possible Tokyo conference in December or January. David reviewed Japan entry basics, while noting the trip is not yet confirmed.",
+          "person": "Jessica Martinez",
+          "relationship": "Possible business traveler to Japan; passport renewal applicant.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "not_confirmed",
+          "facts": {
+            "trip_status": "not confirmed; possible",
+            "destination": "Tokyo, Japan",
+            "purpose": "work conference",
+            "possible_timing": [
+              "December",
+              "January"
+            ],
+            "visa_for_us_citizens": "no visa required for tourism or business stays up to 90 days",
+            "onward_travel": "proof of onward travel required; return ticket and credit card usually sufficient",
+            "funds": "may need sufficient funds; rarely asked for more than return ticket and credit card",
+            "vaccinations": "no required vaccinations for Japan; check CDC recommendations and keep routine vaccines current; Jessica believes she is current",
+            "covid_restrictions": "mostly lifted as of 2024-06-15; verify before travel",
+            "entry_requirements": "can change; check closer to travel",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "appointment",
+          "card_key": "urgent_travel_agency_backup",
+          "backstory": "David described urgent-travel appointments as a backup if Jessica has travel within 14 days. The nearest agency named was in Los Angeles; appointments are mandatory and fill quickly.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "backup_option",
+          "facts": {
+            "urgent_travel_threshold": "travel within 14 days",
+            "appointment_required": true,
+            "nearest_agency": "Los Angeles Passport Agency, 11000 Wilshire Blvd, Suite 1000",
+            "appointment_availability": "appointments fill up fast; better to plan ahead with regular or expedited service",
+            "user_interest": "noted as a backup option",
+            "source_conversation": "passport_renewal_001"
+          }
+        }
+      ]
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "flight_booking_002",
+      "memory": [
+        {
+          "category": "identity",
+          "card_key": "jessica_martinez_profile",
+          "backstory": "Jessica Marie Martinez identified herself during a 38-minute USPS Passport Services call with David on 2024-06-15, seeking passport renewal guidance for possible work travel to Japan. On 2024-11-22, during a 45-minute Delta Airlines Reservations call with Sarah, she booked a Tokyo business-class trip for a work conference and confirmed her legal name, date of birth, passport, loyalty, and contact details. She works from home most days and believes routine vaccines are current.",
+          "person": "Jessica Martinez",
+          "relationship": "Customer of USPS Passport Services and Delta Airlines Reservations.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "active",
+          "facts": {
+            "full_name": "Jessica Marie Martinez",
+            "preferred_name": "Jessica Martinez",
+            "citizenship": "US",
+            "date_of_birth": "1985-03-08",
+            "email": "jmartinez@techcorp.com",
+            "service_business_history": [
+              {
+                "business": "USPS Passport Services",
+                "department": "Passport Renewal",
+                "assistant": "David",
+                "call_date": "2024-06-15",
+                "call_duration": "38 minutes"
+              },
+              {
+                "business": "Delta Airlines",
+                "department": "Reservations",
+                "assistant": "Sarah",
+                "call_date": "2024-11-22",
+                "call_duration": "45 minutes"
+              }
+            ],
+            "likely_service_area": "Los Angeles area, inferred from David naming the nearest passport agency and LAX departure",
+            "work_from_home": "most days",
+            "vaccination_belief": "believes routine vaccines are current",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "passport",
+          "card_key": "jessica_passport_details",
+          "backstory": "Jessica's current passport, number 487223901, expires on 2025-02-18. She stated on 2024-06-15 that it was issued in 2015, is undamaged, and that she has no name changes; all mail-renewal conditions apply. On 2024-11-22 she used the same passport number for her Tokyo booking; the passport expires 27 days after her January 22, 2025 return, so it is valid for the stay but with a tight buffer and airlines may check more strictly.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport holder; customer of USPS Passport Services and Delta Airlines.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "active",
+          "facts": {
+            "passport_number": "487223901",
+            "passport_type": "ePassport with chip",
+            "expiration_date": "2025-02-18",
+            "expiration_context": "about 8 months from the 2024-06-15 call; 27 days after the 2025-01-22 return",
+            "issued_year": 2015,
+            "issued_at_age_16_or_older": true,
+            "undamaged": true,
+            "issued_within_last_15_years": true,
+            "mail_renewal_eligible": true,
+            "name_change": "none",
+            "page_book_preference": "standard 28-page book; does not need 52-page book",
+            "current_status_at_2024-11-22": "still valid; expires 2025-02-18",
+            "buffer_after_return": "27 days",
+            "japan_validity_note": "Japan requires passport valid for the duration of stay; Jessica meets the duration requirement but has less than one month of buffer, and airlines sometimes check more strictly",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "renewal_status",
+          "card_key": "renewal_decision_and_deadline",
+          "backstory": "On 2024-06-15 Jessica considered renewing but said she would wait until her possible Tokyo work trip was confirmed. By 2024-11-22 the trip was confirmed and booked for 2025-01-15 through 2025-01-22, but renewal had still not been submitted. Delta agent Sarah strongly recommended renewal because Jessica's passport expires 2025-02-18, only 27 days after return; Jessica said she was thinking about renewing anyway and would update the airline passport number later.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport holder; passenger with a confirmed Tokyo booking.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "pending_urgent_renewal",
+          "facts": {
+            "renewal_status": "not submitted; trip now confirmed and booked for 2025-01-15 to 2025-01-22; renewal still pending",
+            "submitted": false,
+            "trip_confirmed": true,
+            "trip_booking_reference": "DELTA-JMK892",
+            "passport_expiration_date": "2025-02-18",
+            "buffer_after_return": "27 days",
+            "renewal_window": "up to 15 months before expiration",
+            "standard_processing": "6-8 weeks",
+            "expedited_processing": "2-3 weeks",
+            "historical_deadline_if_needed_by_december": "early October 2024 at latest",
+            "superseded_advisory": "The early-October 2024 deadline was based on possible December travel and is no longer the operative timeline; travel is now 2025-01-15 to 2025-01-22.",
+            "current_advisory": "Renew before travel; Delta agent strongly recommended renewal because the passport expires less than one month after return.",
+            "airline_passport_update_policy": "Can update passport number up to 72 hours before departure by calling Delta or online.",
+            "user_intent": "said she was thinking about renewing anyway and would update the airline once renewed",
+            "decision_history": [
+              {
+                "order": 1,
+                "date": "2024-06-15",
+                "statement": "Considered renewing now because passport expires in February 2025 and possible work travel is coming up."
+              },
+              {
+                "order": 2,
+                "date": "2024-06-15",
+                "statement": "Will wait until the Japan trip is confirmed before renewing."
+              },
+              {
+                "order": 3,
+                "date": "2024-11-22",
+                "statement": "Tokyo trip confirmed and booked for 2025-01-15 to 2025-01-22; passport renewal still not submitted."
+              },
+              {
+                "order": 4,
+                "date": "2024-11-22",
+                "statement": "Delta agent strongly recommended renewal due to the less-than-one-month passport buffer; Jessica said she was thinking about renewing anyway and will update the airline passport number later, allowed up to 72 hours before departure."
+              }
+            ],
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "renewal_process",
+          "card_key": "mail_renewal_process",
+          "backstory": "David explained mail renewal using Form DS-82 on 2024-06-15. Jessica confirmed the eligibility conditions apply and planned to fill out the form online, get a photo at CVS, obtain a money order, and mail the application. As of 2024-11-22 the renewal was still not submitted and the confirmed trip increased urgency; Jessica must update her airline passport number after renewal.",
+          "person": "Jessica Martinez",
+          "relationship": "Eligible passport renewal applicant; customer of USPS Passport Services and Delta Airlines.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "planned_not_started",
+          "facts": {
+            "form": "DS-82",
+            "form_method": "fill out online and print; online validates entries",
+            "required_documents": [
+              "current passport",
+              "new passport photo",
+              "payment"
+            ],
+            "mail_renewal_conditions": [
+              "passport undamaged",
+              "issued when applicant was 16 or older",
+              "issued within the last 15 years"
+            ],
+            "eligibility_confirmed_by_user": true,
+            "photo_plan": "CVS",
+            "payment_plan": "money order",
+            "return_delivery": "new passport and old cancelled passport returned via Priority Mail",
+            "delivery_signature": "signature required on delivery",
+            "delivery_address": "address provided on the form; Jessica says home is secure because she works from home most days",
+            "page_options": "standard 28-page book adequate; 52-page book available at same price; no additional pages since 2016",
+            "renewal_started": false,
+            "airline_update_after_renewal": "update passport number with Delta up to 72 hours before departure",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "fees_payment",
+          "card_key": "renewal_fees_and_payment_methods",
+          "backstory": "David quoted renewal fees and payment methods on 2024-06-15. Jessica said she will get a money order for the mail-in renewal.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "regular_renewal_fee": "$130",
+            "expedited_surcharge": "$60",
+            "expedited_total": "$190",
+            "in_person_post_office_surcharge": "$35",
+            "mail_payment_methods": [
+              "check",
+              "money order"
+            ],
+            "mail_credit_card_accepted": false,
+            "in_person_credit_card_accepted": true,
+            "payable_to": "US Department of State",
+            "reminder": "sign the check or money order",
+            "user_plan": "get a money order payable to US Department of State",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "mailing_tracking",
+          "card_key": "expedited_mailing_and_tracking",
+          "backstory": "For expedited processing, David gave the Philadelphia PO Box address and online tracking instructions on 2024-06-15. He also said a handout with all addresses would be provided.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "expedited_mailing_address": "National Passport Processing Center, Post Office Box 90955, Philadelphia, PA 19190-0955",
+            "tracking_url": "travel.state.gov",
+            "tracking_update_window": "usually within 2 weeks of receipt",
+            "handout": "handout with all addresses to be provided",
+            "user_note": "Jessica wrote down Philadelphia, PA 19190-0955",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "photo_requirements",
+          "card_key": "passport_photo_specs",
+          "backstory": "David reviewed passport photo specifications during the 2024-06-15 call. Jessica plans to get her photo at CVS; USPS can also take it for $15.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "size": "2x2 inches",
+            "background": "white",
+            "recency": "taken within the last 6 months",
+            "expression": "neutral or natural smile; no exaggerated expressions",
+            "eyes": "open",
+            "glasses": "none unless medically necessary",
+            "head_coverings": "none unless religious",
+            "hats": "no hats",
+            "options": [
+              "CVS",
+              "Walgreens",
+              "USPS for $15"
+            ],
+            "user_choice": "CVS",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "travel",
+          "card_key": "japan_trip_requirements",
+          "backstory": "Jessica originally mentioned a possible Tokyo conference in December or January. By 2024-11-22 the trip was confirmed and booked as a work conference from Los Angeles LAX to Tokyo Haneda for 2025-01-15 through 2025-01-22. David reviewed Japan entry basics in June; the Delta agent noted Jessica's passport validity buffer is tight.",
+          "person": "Jessica Martinez",
+          "relationship": "Business traveler to Japan; passport renewal applicant and Delta passenger.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "confirmed_booked",
+          "facts": {
+            "trip_status": "confirmed and booked",
+            "destination": "Tokyo, Japan",
+            "arrival_airport": "Haneda (HND)",
+            "departure_airport": "Los Angeles (LAX)",
+            "purpose": "work conference",
+            "travel_dates": "2025-01-15 to 2025-01-22",
+            "original_possible_timing": [
+              "December",
+              "January"
+            ],
+            "booking_reference": "DELTA-JMK892",
+            "visa_for_us_citizens": "no visa required for tourism or business stays up to 90 days",
+            "onward_travel": "proof of onward travel required; return ticket and credit card usually sufficient",
+            "funds": "may need sufficient funds; rarely asked for more than return ticket and credit card",
+            "vaccinations": "no required vaccinations for Japan; check CDC recommendations and keep routine vaccines current; Jessica believes she is current",
+            "covid_restrictions": "mostly lifted as of 2024-06-15; verify before travel",
+            "entry_requirements": "can change; check closer to travel",
+            "passport_validity_note": "Japan requires passport valid for the duration of stay; Jessica's passport expires 2025-02-18, less than one month after return, and airlines sometimes check more strictly",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "appointment",
+          "card_key": "urgent_travel_agency_backup",
+          "backstory": "David described urgent-travel appointments as a backup if Jessica has travel within 14 days. The nearest agency named was in Los Angeles; appointments are mandatory and fill quickly. As of 2024-11-22 the confirmed trip is roughly 54 days away, outside the 14-day urgent window.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "backup_option",
+          "facts": {
+            "urgent_travel_threshold": "travel within 14 days",
+            "appointment_required": true,
+            "nearest_agency": "Los Angeles Passport Agency, 11000 Wilshire Blvd, Suite 1000",
+            "appointment_availability": "appointments fill up fast; better to plan ahead with regular or expedited service",
+            "user_interest": "noted as a backup option",
+            "current_applicability_as_of_2024-11-22": "travel is about 54 days away, outside the 14-day urgent window",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "flight_booking",
+          "card_key": "delta_tokyo_booking",
+          "backstory": "On 2024-11-22 Jessica booked a non-stop business-class round trip from LAX to Tokyo Haneda with Delta agent Sarah for a work conference, using her company policy that allows business class for flights over 10 hours. Confirmation DELTA-JMK892; total charged $4,890.",
+          "person": "Jessica Martinez",
+          "relationship": "Passenger; Delta Airlines Reservations customer.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "booked_confirmed",
+          "facts": {
+            "airline": "Delta Airlines",
+            "department": "Reservations",
+            "agent": "Sarah",
+            "booking_date": "2024-11-22",
+            "confirmation_number": "DELTA-JMK892",
+            "trip_status": "booked and paid",
+            "origin": "Los Angeles (LAX)",
+            "destination": "Tokyo Haneda (HND)",
+            "purpose": "business conference",
+            "outbound": {
+              "flight": "DL 7",
+              "date": "2025-01-15",
+              "departure": "LAX at 11:30 AM",
+              "arrival": "HND at 4:45 PM on 2025-01-16",
+              "duration": "11 hours 15 minutes westbound",
+              "nonstop": true
+            },
+            "return": {
+              "flight": "DL 8",
+              "date": "2025-01-22",
+              "departure": "HND at 6:00 PM",
+              "arrival": "LAX at 10:15 AM on 2025-01-22",
+              "duration": "10 hours 15 minutes eastbound",
+              "nonstop": true
+            },
+            "cabin": "Business Class",
+            "fare_options": {
+              "economy": "$1,450",
+              "premium_economy": "$2,280",
+              "business": "$4,890"
+            },
+            "total_charged": "$4,890",
+            "seats": "4A on both outbound and return; window seat",
+            "company_policy": "company allows business class for flights over 10 hours; this flight qualifies at 11h15 westbound and 10h15 eastbound",
+            "passport_number_used": "487223901",
+            "passport_expiration_at_booking": "2025-02-18",
+            "passport_update_policy": "update passport number up to 72 hours before departure",
+            "source_conversation": "flight_booking_002"
+          }
+        },
+        {
+          "category": "flight_payment_loyalty",
+          "card_key": "delta_payment_and_loyalty",
+          "backstory": "During the 2024-11-22 Delta booking, Jessica paid with a corporate AmEx, provided SkyMiles and TSA PreCheck details, and confirmed the itinerary email. Payment was approved and $4,890 was charged.",
+          "person": "Jessica Martinez",
+          "relationship": "Delta Reservations customer; corporate cardholder.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "completed",
+          "facts": {
+            "payment_method": "Corporate AmEx",
+            "card_last4": "3001",
+            "card_expiration": "12/26",
+            "billing_zip": "90210",
+            "payment_status": "approved",
+            "amount_charged": "$4,890",
+            "confirmation_number": "DELTA-JMK892",
+            "skymiles_number": "2847569923",
+            "estimated_miles_earned": "approximately 22,000",
+            "known_traveler_number": "9988432",
+            "tsa_precheck": true,
+            "email": "jmartinez@techcorp.com",
+            "itinerary_email_status": "emailed to the email on file",
+            "sensitive_payment_note": "Full card number and CVV were provided during the call but are not retained in memory.",
+            "source_conversation": "flight_booking_002"
+          }
+        },
+        {
+          "category": "flight_policies",
+          "card_key": "delta_business_class_travel_policies",
+          "backstory": "Sarah reviewed cancellation, changes, boarding, baggage, terminal, arrival, meal, wifi, and app details for Jessica's business-class Tokyo trip on 2024-11-22.",
+          "person": "Jessica Martinez",
+          "relationship": "Delta business-class passenger.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "active",
+          "facts": {
+            "cancellation_policy": "Business class tickets are fully refundable if cancelled 24 hours before departure.",
+            "change_policy": "No change fees; pay any fare difference if applicable.",
+            "boarding_pass": "Mobile boarding pass works; no need to print; passes available 24 hours before departure; Delta app can be used.",
+            "baggage_allowance": "Business class includes 2 free checked bags up to 70 pounds each, plus carry-on and personal item.",
+            "lax_terminal": "Delta uses Terminal 2 and 3 at LAX; international flights typically depart from Terminal 2.",
+            "arrival_recommendation": "3 hours before international flight; 2.5 hours usually sufficient with TSA PreCheck.",
+            "priority": "Business class includes Sky Priority check-in and security lines.",
+            "meal_service": "Full meal service in business class; meals can be pre-selected starting 30 days before departure.",
+            "dietary_options": [
+              "vegetarian",
+              "vegan",
+              "gluten-free",
+              "other dietary preferences"
+            ],
+            "wifi": "Complimentary wifi for business class passengers throughout the flight.",
+            "hotel_booking": "Jessica chose to handle the hotel separately.",
+            "source_conversation": "flight_booking_002"
+          }
+        }
+      ]
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "credit_card_003",
+      "memory": [
+        {
+          "category": "identity",
+          "card_key": "jessica_martinez_profile",
+          "backstory": "Jessica Marie Martinez identified herself during a 38-minute USPS Passport Services call with David on 2024-06-15, seeking passport renewal guidance for possible work travel to Japan. On 2024-10-05, during a 35-minute Chase Bank Credit Card Services call with Marcus, she confirmed her Chase Sapphire Reserve card ending 8823 and discussed international use for possible work trips to Japan, Singapore, and London. On 2024-11-22, during a 45-minute Delta Airlines Reservations call with Sarah, she booked a Tokyo business-class trip for a work conference and confirmed her legal name, date of birth, passport, loyalty, and contact details. She works from home most days and believes routine vaccines are current.",
+          "person": "Jessica Martinez",
+          "relationship": "Customer of USPS Passport Services, Chase Bank Credit Card Services, and Delta Airlines Reservations.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "active",
+          "facts": {
+            "full_name": "Jessica Marie Martinez",
+            "preferred_name": "Jessica Martinez",
+            "citizenship": "US",
+            "date_of_birth": "1985-03-08",
+            "email": "jmartinez@techcorp.com",
+            "service_business_history": [
+              {
+                "business": "USPS Passport Services",
+                "department": "Passport Renewal",
+                "assistant": "David",
+                "call_date": "2024-06-15",
+                "call_duration": "38 minutes"
+              },
+              {
+                "business": "Chase Bank",
+                "department": "Credit Card Services",
+                "assistant": "Marcus",
+                "call_date": "2024-10-05",
+                "call_duration": "35 minutes"
+              },
+              {
+                "business": "Delta Airlines",
+                "department": "Reservations",
+                "assistant": "Sarah",
+                "call_date": "2024-11-22",
+                "call_duration": "45 minutes"
+              }
+            ],
+            "likely_service_area": "Los Angeles area, inferred from David naming the nearest passport agency and LAX departure",
+            "work_from_home": "most days",
+            "vaccination_belief": "believes routine vaccines are current",
+            "possible_work_travel_destinations_mentioned_2024-10-05": [
+              "Japan",
+              "Singapore",
+              "London"
+            ],
+            "source_conversations": [
+              "passport_renewal_001",
+              "credit_card_003",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "passport",
+          "card_key": "jessica_passport_details",
+          "backstory": "Jessica's current passport, number 487223901, expires on 2025-02-18. She stated on 2024-06-15 that it was issued in 2015, is undamaged, and that she has no name changes; all mail-renewal conditions apply. On 2024-11-22 she used the same passport number for her Tokyo booking; the passport expires 27 days after her January 22, 2025 return, so it is valid for the stay but with a tight buffer and airlines may check more strictly.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport holder; customer of USPS Passport Services and Delta Airlines.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "active",
+          "facts": {
+            "passport_number": "487223901",
+            "passport_type": "ePassport with chip",
+            "expiration_date": "2025-02-18",
+            "expiration_context": "about 8 months from the 2024-06-15 call; 27 days after the 2025-01-22 return",
+            "issued_year": 2015,
+            "issued_at_age_16_or_older": true,
+            "undamaged": true,
+            "issued_within_last_15_years": true,
+            "mail_renewal_eligible": true,
+            "name_change": "none",
+            "page_book_preference": "standard 28-page book; does not need 52-page book",
+            "current_status_at_2024-11-22": "still valid; expires 2025-02-18",
+            "buffer_after_return": "27 days",
+            "japan_validity_note": "Japan requires passport valid for the duration of stay; Jessica meets the duration requirement but has less than one month of buffer, and airlines sometimes check more strictly",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "renewal_status",
+          "card_key": "renewal_decision_and_deadline",
+          "backstory": "On 2024-06-15 Jessica considered renewing but said she would wait until her possible Tokyo work trip was confirmed. By 2024-11-22 the trip was confirmed and booked for 2025-01-15 through 2025-01-22, but renewal had still not been submitted. Delta agent Sarah strongly recommended renewal because Jessica's passport expires 2025-02-18, only 27 days after return; Jessica said she was thinking about renewing anyway and would update the airline passport number later.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport holder; passenger with a confirmed Tokyo booking.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "pending_urgent_renewal",
+          "facts": {
+            "renewal_status": "not submitted; trip now confirmed and booked for 2025-01-15 to 2025-01-22; renewal still pending",
+            "submitted": false,
+            "trip_confirmed": true,
+            "trip_booking_reference": "DELTA-JMK892",
+            "passport_expiration_date": "2025-02-18",
+            "buffer_after_return": "27 days",
+            "renewal_window": "up to 15 months before expiration",
+            "standard_processing": "6-8 weeks",
+            "expedited_processing": "2-3 weeks",
+            "historical_deadline_if_needed_by_december": "early October 2024 at latest",
+            "superseded_advisory": "The early-October 2024 deadline was based on possible December travel and is no longer the operative timeline; travel is now 2025-01-15 to 2025-01-22.",
+            "current_advisory": "Renew before travel; Delta agent strongly recommended renewal because the passport expires less than one month after return.",
+            "airline_passport_update_policy": "Can update passport number up to 72 hours before departure by calling Delta or online.",
+            "user_intent": "said she was thinking about renewing anyway and would update the airline once renewed",
+            "decision_history": [
+              {
+                "order": 1,
+                "date": "2024-06-15",
+                "statement": "Considered renewing now because passport expires in February 2025 and possible work travel is coming up."
+              },
+              {
+                "order": 2,
+                "date": "2024-06-15",
+                "statement": "Will wait until the Japan trip is confirmed before renewing."
+              },
+              {
+                "order": 3,
+                "date": "2024-11-22",
+                "statement": "Tokyo trip confirmed and booked for 2025-01-15 to 2025-01-22; passport renewal still not submitted."
+              },
+              {
+                "order": 4,
+                "date": "2024-11-22",
+                "statement": "Delta agent strongly recommended renewal due to the less-than-one-month passport buffer; Jessica said she was thinking about renewing anyway and will update the airline passport number later, allowed up to 72 hours before departure."
+              }
+            ],
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "renewal_process",
+          "card_key": "mail_renewal_process",
+          "backstory": "David explained mail renewal using Form DS-82 on 2024-06-15. Jessica confirmed the eligibility conditions apply and planned to fill out the form online, get a photo at CVS, obtain a money order, and mail the application. As of 2024-11-22 the renewal was still not submitted and the confirmed trip increased urgency; Jessica must update her airline passport number after renewal.",
+          "person": "Jessica Martinez",
+          "relationship": "Eligible passport renewal applicant; customer of USPS Passport Services and Delta Airlines.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "planned_not_started",
+          "facts": {
+            "form": "DS-82",
+            "form_method": "fill out online and print; online validates entries",
+            "required_documents": [
+              "current passport",
+              "new passport photo",
+              "payment"
+            ],
+            "mail_renewal_conditions": [
+              "passport undamaged",
+              "issued when applicant was 16 or older",
+              "issued within the last 15 years"
+            ],
+            "eligibility_confirmed_by_user": true,
+            "photo_plan": "CVS",
+            "payment_plan": "money order",
+            "return_delivery": "new passport and old cancelled passport returned via Priority Mail",
+            "delivery_signature": "signature required on delivery",
+            "delivery_address": "address provided on the form; Jessica says home is secure because she works from home most days",
+            "page_options": "standard 28-page book adequate; 52-page book available at same price; no additional pages since 2016",
+            "renewal_started": false,
+            "airline_update_after_renewal": "update passport number with Delta up to 72 hours before departure",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "fees_payment",
+          "card_key": "renewal_fees_and_payment_methods",
+          "backstory": "David quoted renewal fees and payment methods on 2024-06-15. Jessica said she will get a money order for the mail-in renewal.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "regular_renewal_fee": "$130",
+            "expedited_surcharge": "$60",
+            "expedited_total": "$190",
+            "in_person_post_office_surcharge": "$35",
+            "mail_payment_methods": [
+              "check",
+              "money order"
+            ],
+            "mail_credit_card_accepted": false,
+            "in_person_credit_card_accepted": true,
+            "payable_to": "US Department of State",
+            "reminder": "sign the check or money order",
+            "user_plan": "get a money order payable to US Department of State",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "mailing_tracking",
+          "card_key": "expedited_mailing_and_tracking",
+          "backstory": "For expedited processing, David gave the Philadelphia PO Box address and online tracking instructions on 2024-06-15. He also said a handout with all addresses would be provided.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "expedited_mailing_address": "National Passport Processing Center, Post Office Box 90955, Philadelphia, PA 19190-0955",
+            "tracking_url": "travel.state.gov",
+            "tracking_update_window": "usually within 2 weeks of receipt",
+            "handout": "handout with all addresses to be provided",
+            "user_note": "Jessica wrote down Philadelphia, PA 19190-0955",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "photo_requirements",
+          "card_key": "passport_photo_specs",
+          "backstory": "David reviewed passport photo specifications during the 2024-06-15 call. Jessica plans to get her photo at CVS; USPS can also take it for $15.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-06-15 14:00:00",
+          "status": "active",
+          "facts": {
+            "size": "2x2 inches",
+            "background": "white",
+            "recency": "taken within the last 6 months",
+            "expression": "neutral or natural smile; no exaggerated expressions",
+            "eyes": "open",
+            "glasses": "none unless medically necessary",
+            "head_coverings": "none unless religious",
+            "hats": "no hats",
+            "options": [
+              "CVS",
+              "Walgreens",
+              "USPS for $15"
+            ],
+            "user_choice": "CVS",
+            "source_conversation": "passport_renewal_001"
+          }
+        },
+        {
+          "category": "travel",
+          "card_key": "japan_trip_requirements",
+          "backstory": "Jessica originally mentioned a possible Tokyo conference in December or January. By 2024-11-22 the trip was confirmed and booked as a work conference from Los Angeles LAX to Tokyo Haneda for 2025-01-15 through 2025-01-22. David reviewed Japan entry basics in June; the Delta agent noted Jessica's passport validity buffer is tight.",
+          "person": "Jessica Martinez",
+          "relationship": "Business traveler to Japan; passport renewal applicant and Delta passenger.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "confirmed_booked",
+          "facts": {
+            "trip_status": "confirmed and booked",
+            "destination": "Tokyo, Japan",
+            "arrival_airport": "Haneda (HND)",
+            "departure_airport": "Los Angeles (LAX)",
+            "purpose": "work conference",
+            "travel_dates": "2025-01-15 to 2025-01-22",
+            "original_possible_timing": [
+              "December",
+              "January"
+            ],
+            "booking_reference": "DELTA-JMK892",
+            "visa_for_us_citizens": "no visa required for tourism or business stays up to 90 days",
+            "onward_travel": "proof of onward travel required; return ticket and credit card usually sufficient",
+            "funds": "may need sufficient funds; rarely asked for more than return ticket and credit card",
+            "vaccinations": "no required vaccinations for Japan; check CDC recommendations and keep routine vaccines current; Jessica believes she is current",
+            "covid_restrictions": "mostly lifted as of 2024-06-15; verify before travel",
+            "entry_requirements": "can change; check closer to travel",
+            "passport_validity_note": "Japan requires passport valid for the duration of stay; Jessica's passport expires 2025-02-18, less than one month after return, and airlines sometimes check more strictly",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "appointment",
+          "card_key": "urgent_travel_agency_backup",
+          "backstory": "David described urgent-travel appointments as a backup if Jessica has travel within 14 days. The nearest agency named was in Los Angeles; appointments are mandatory and fill quickly. As of 2024-11-22 the confirmed trip is roughly 54 days away, outside the 14-day urgent window.",
+          "person": "Jessica Martinez",
+          "relationship": "Passport renewal applicant; customer of USPS Passport Services.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "backup_option",
+          "facts": {
+            "urgent_travel_threshold": "travel within 14 days",
+            "appointment_required": true,
+            "nearest_agency": "Los Angeles Passport Agency, 11000 Wilshire Blvd, Suite 1000",
+            "appointment_availability": "appointments fill up fast; better to plan ahead with regular or expedited service",
+            "user_interest": "noted as a backup option",
+            "current_applicability_as_of_2024-11-22": "travel is about 54 days away, outside the 14-day urgent window",
+            "source_conversations": [
+              "passport_renewal_001",
+              "flight_booking_002"
+            ]
+          }
+        },
+        {
+          "category": "flight_booking",
+          "card_key": "delta_tokyo_booking",
+          "backstory": "On 2024-11-22 Jessica booked a non-stop business-class round trip from LAX to Tokyo Haneda with Delta agent Sarah for a work conference, using her company policy that allows business class for flights over 10 hours. Confirmation DELTA-JMK892; total charged $4,890.",
+          "person": "Jessica Martinez",
+          "relationship": "Passenger; Delta Airlines Reservations customer.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "booked_confirmed",
+          "facts": {
+            "airline": "Delta Airlines",
+            "department": "Reservations",
+            "agent": "Sarah",
+            "booking_date": "2024-11-22",
+            "confirmation_number": "DELTA-JMK892",
+            "trip_status": "booked and paid",
+            "origin": "Los Angeles (LAX)",
+            "destination": "Tokyo Haneda (HND)",
+            "purpose": "business conference",
+            "outbound": {
+              "flight": "DL 7",
+              "date": "2025-01-15",
+              "departure": "LAX at 11:30 AM",
+              "arrival": "HND at 4:45 PM on 2025-01-16",
+              "duration": "11 hours 15 minutes westbound",
+              "nonstop": true
+            },
+            "return": {
+              "flight": "DL 8",
+              "date": "2025-01-22",
+              "departure": "HND at 6:00 PM",
+              "arrival": "LAX at 10:15 AM on 2025-01-22",
+              "duration": "10 hours 15 minutes eastbound",
+              "nonstop": true
+            },
+            "cabin": "Business Class",
+            "fare_options": {
+              "economy": "$1,450",
+              "premium_economy": "$2,280",
+              "business": "$4,890"
+            },
+            "total_charged": "$4,890",
+            "seats": "4A on both outbound and return; window seat",
+            "company_policy": "company allows business class for flights over 10 hours; this flight qualifies at 11h15 westbound and 10h15 eastbound",
+            "passport_number_used": "487223901",
+            "passport_expiration_at_booking": "2025-02-18",
+            "passport_update_policy": "update passport number up to 72 hours before departure",
+            "source_conversation": "flight_booking_002"
+          }
+        },
+        {
+          "category": "flight_payment_loyalty",
+          "card_key": "delta_payment_and_loyalty",
+          "backstory": "During the 2024-11-22 Delta booking, Jessica paid with a corporate AmEx, provided SkyMiles and TSA PreCheck details, and confirmed the itinerary email. Payment was approved and $4,890 was charged.",
+          "person": "Jessica Martinez",
+          "relationship": "Delta Reservations customer; corporate cardholder.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "completed",
+          "facts": {
+            "payment_method": "Corporate AmEx",
+            "card_last4": "3001",
+            "card_expiration": "12/26",
+            "billing_zip": "90210",
+            "payment_status": "approved",
+            "amount_charged": "$4,890",
+            "confirmation_number": "DELTA-JMK892",
+            "skymiles_number": "2847569923",
+            "estimated_miles_earned": "approximately 22,000",
+            "known_traveler_number": "9988432",
+            "tsa_precheck": true,
+            "email": "jmartinez@techcorp.com",
+            "itinerary_email_status": "emailed to the email on file",
+            "sensitive_payment_note": "Full card number and CVV were provided during the call but are not retained in memory.",
+            "source_conversation": "flight_booking_002"
+          }
+        },
+        {
+          "category": "flight_policies",
+          "card_key": "delta_business_class_travel_policies",
+          "backstory": "Sarah reviewed cancellation, changes, boarding, baggage, terminal, arrival, meal, wifi, and app details for Jessica's business-class Tokyo trip on 2024-11-22.",
+          "person": "Jessica Martinez",
+          "relationship": "Delta business-class passenger.",
+          "timestamp": "2024-11-22 10:00:00",
+          "status": "active",
+          "facts": {
+            "cancellation_policy": "Business class tickets are fully refundable if cancelled 24 hours before departure.",
+            "change_policy": "No change fees; pay any fare difference if applicable.",
+            "boarding_pass": "Mobile boarding pass works; no need to print; passes available 24 hours before departure; Delta app can be used.",
+            "baggage_allowance": "Business class includes 2 free checked bags up to 70 pounds each, plus carry-on and personal item.",
+            "lax_terminal": "Delta uses Terminal 2 and 3 at LAX; international flights typically depart from Terminal 2.",
+            "arrival_recommendation": "3 hours before international flight; 2.5 hours usually sufficient with TSA PreCheck.",
+            "priority": "Business class includes Sky Priority check-in and security lines.",
+            "meal_service": "Full meal service in business class; meals can be pre-selected starting 30 days before departure.",
+            "dietary_options": [
+              "vegetarian",
+              "vegan",
+              "gluten-free",
+              "other dietary preferences"
+            ],
+            "wifi": "Complimentary wifi for business class passengers throughout the flight.",
+            "hotel_booking": "Jessica chose to handle the hotel separately.",
+            "source_conversation": "flight_booking_002"
+          }
+        },
+        {
+          "category": "credit_card",
+          "card_key": "chase_sapphire_reserve_account",
+          "backstory": "On 2024-10-05 Jessica called Chase Bank Credit Card Services and spoke with Marcus for 35 minutes to confirm her Chase Sapphire Reserve would work internationally for possible work trips to Japan, Singapore, and London. She verified the card ending 8823. Marcus confirmed no foreign transaction fees, chip-and-PIN capability, no travel notification requirement, and reviewed account details, points, and autopay. Jessica already has the Chase app.",
+          "person": "Jessica Martinez",
+          "relationship": "Chase Sapphire Reserve cardholder; customer of Chase Bank Credit Card Services.",
+          "timestamp": "2024-10-05 15:30:00",
+          "status": "active",
+          "facts": {
+            "card_name": "Chase Sapphire Reserve",
+            "card_last4": "8823",
+            "foreign_transaction_fees": "none",
+            "international_acceptance": "works worldwide",
+            "chip_and_pin_capable": true,
+            "travel_notification_required": false,
+            "fraud_detection_note": "Chase does not require travel notifications; fraud detection systems are sophisticated; use Chase app to verify flagged transactions quickly",
+            "chase_app_installed": true,
+            "possible_work_travel_destinations": [
+              "Japan",
+              "Singapore",
+              "London"
+            ],
+            "credit_limit": "$25,000",
+            "current_balance": "$3,200",
+            "statement_close_day": "28th of each month",
+            "payment_due": "25 days later, around the 22nd of the following month",
+            "autopay_previous": "minimum payment",
+            "autopay_new": "full balance",
+            "autopay_effective": "starting next statement",
+            "autopay_source": "Chase checking",
+            "points_earn": "3x points on travel and dining worldwide; 1x on everything else",
+            "travel_category_examples": [
+              "hotels",
+              "airlines",
+              "car rentals",
+              "trains",
+              "taxis",
+              "Uber abroad"
+            ],
+            "points_value": "1.5 cents each when redeemed through Chase Ultimate Rewards for travel; more if transferred to partners",
+            "transfer_partners": [
+              "United",
+              "Southwest",
+              "JetBlue",
+              "Hyatt",
+              "Marriott",
+              "IHG",
+              "several international airlines"
+            ],
+            "delta_transfer_note": "not directly transferable to Delta; can transfer to Air France/KLM Flying Blue and book Delta flights through them",
+            "source_conversation": "credit_card_003"
+          }
+        },
+        {
+          "category": "travel_benefits",
+          "card_key": "chase_sapphire_reserve_travel_benefits",
+          "backstory": "During the 2024-10-05 Chase call, Marcus reviewed Sapphire Reserve travel protections and lounge access for Jessica's business travel. Coverage applies when she pays for the trip with the Sapphire Reserve; her flights are charged to her corporate AmEx, so the airline ticket itself would not be covered.",
+          "person": "Jessica Martinez",
+          "relationship": "Chase Sapphire Reserve cardholder; business traveler.",
+          "timestamp": "2024-10-05 15:30:00",
+          "status": "active",
+          "facts": {
+            "trip_cancellation_up_to": "$10,000",
+            "trip_delay_reimbursement": true,
+            "lost_luggage_coverage": true,
+            "emergency_medical_coverage": true,
+            "coverage_condition": "trip must be paid for with the Sapphire Reserve",
+            "business_trips_covered": "yes, as long as the trip is paid for with the Sapphire Reserve",
+            "corporate_amex_flight_note": "airline ticket paid with corporate AmEx would not be covered",
+            "hotel_other_expense_note": "hotels or other travel expenses paid with the Sapphire Reserve would be covered",
+            "primary_rental_car_coverage": true,
+            "rental_car_guidance": "decline the rental company's insurance when paying with the card",
+            "priority_pass_membership_included": true,
+            "priority_pass_lounges": "over 1,300 lounges worldwide",
+            "priority_pass_card_status": "Jessica thinks she received a physical card but is unsure where it is; digital card available in the Priority Pass app",
+            "priority_pass_guests": "up to 2 guests free per visit",
+            "chase_sapphire_lounges": [
+              "Boston",
+              "Hong Kong",
+              "New York LaGuardia"
+            ],
+            "more_chase_sapphire_lounges_coming": true,
+            "lax_chase_sapphire_lounge": "not yet",
+            "lax_priority_pass_options": [
+              "KAL Lounge",
+              "other Priority Pass options"
+            ],
+            "source_conversation": "credit_card_003"
+          }
+        },
+        {
+          "category": "banking_guidance",
+          "card_key": "international_atm_and_currency_guidance",
+          "backstory": "Marcus advised Jessica on international cash access and currency conversion during the 2024-10-05 Chase call, recommending her Chase debit card at international ATMs and always choosing to pay in the local currency.",
+          "person": "Jessica Martinez",
+          "relationship": "Chase customer; international traveler.",
+          "timestamp": "2024-10-05 15:30:00",
+          "status": "active",
+          "facts": {
+            "credit_card_cash_advance": "possible abroad but not recommended; high fees and interest starts immediately",
+            "recommended_cash_method": "use Chase debit card at international ATMs",
+            "chase_debit_card_international_use": "works at any ATM with Visa or Plus logos",
+            "chase_international_bank_partnerships": "Chase partners with international banks to reduce fees",
+            "japan_atm_options": [
+              "7-Eleven ATMs",
+              "Japan Post Bank ATMs"
+            ],
+            "japan_atm_note": "7-Eleven ATMs in Japan are described as some of the most foreigner-friendly ATMs there",
+            "dynamic_currency_conversion_guidance": "always choose to pay in the local currency; decline conversion to USD",
+            "dynamic_currency_conversion_reason": "merchants use poor exchange rates for their conversion; letting Visa do the conversion generally gives better rates",
+            "source_conversation": "credit_card_003"
+          }
+        }
+      ]
+    }
+  ]
+}

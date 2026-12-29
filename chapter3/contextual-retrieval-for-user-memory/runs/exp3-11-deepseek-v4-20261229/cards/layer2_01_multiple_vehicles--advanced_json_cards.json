@@ -1,0 +1,699 @@
+{
+  "test_id": "layer2_01_multiple_vehicles",
+  "layer": "layer2",
+  "title": "Multiple Vehicle Services - Disambiguation Required",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "customer_profile",
+      "card_key": "william_chen_auto_policyholder",
+      "backstory": "William Chen is the named policyholder for State Farm auto policy SF-789234501. His household includes his wife, who is the primary driver of the 2019 Honda Accord, and a 16-year-old son who received a learner permit in September 2024. He lives at 4421 Oak Street, Austin, TX.",
+      "person": "William Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "active",
+      "facts": {
+        "name": "William Chen",
+        "policy_number": "SF-789234501",
+        "address": "4421 Oak Street, Austin, TX",
+        "insurer": "State Farm",
+        "source_conversation": "auto_insurance_001",
+        "household": {
+          "wife": "primary driver of the 2019 Honda Accord",
+          "son": {
+            "age": 16,
+            "license_status": "learner permit obtained September 2024",
+            "school_performance": "A student"
+          }
+        }
+      }
+    },
+    {
+      "category": "auto_policy",
+      "card_key": "state_farm_auto_policy_SF-789234501",
+      "backstory": "State Farm auto policy SF-789234501 was updated on 2024-10-15 to add a 2023 Tesla Model 3 as a second vehicle while retaining the 2019 Honda Accord. Coverage is effective immediately on 2024-10-15. The total annual premium is $2,605, and the six-month premium is $1,302.50, paid by automatic payments using the existing credit card on file.",
+      "person": "William Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "active",
+      "facts": {
+        "insurer": "State Farm",
+        "department": "Auto Insurance",
+        "policy_number": "SF-789234501",
+        "effective_date": "2024-10-15",
+        "vehicle_count": 2,
+        "annual_premium": 2605,
+        "six_month_premium": 1302.5,
+        "billing": "automatic payments on existing credit card on file",
+        "policy_vehicle_suffixes": {
+          "Honda Accord": "SF-789234501-01",
+          "Tesla Model 3": "SF-789234501-02"
+        }
+      }
+    },
+    {
+      "category": "vehicle",
+      "card_key": "honda_accord_2019_SF-789234501-01",
+      "backstory": "The 2019 Honda Accord remains on policy SF-789234501 as vehicle -01. William Chen's wife is its primary driver, it is parked in the driveway, and its coverage was kept unchanged.",
+      "person": "William Chen",
+      "relationship": "policyholder / insured vehicle owner",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "active",
+      "facts": {
+        "vehicle": "2019 Honda Accord",
+        "policy_suffix": "SF-789234501-01",
+        "primary_driver": "William Chen's wife",
+        "parking_location": "driveway",
+        "annual_premium": 924,
+        "liability_limits": "100/300/100",
+        "comprehensive_deductible": 500,
+        "collision_deductible": 500,
+        "coverage_status": "kept as is; retained as second vehicle"
+      }
+    },
+    {
+      "category": "vehicle",
+      "card_key": "tesla_model_3_2023_SF-789234501-02",
+      "backstory": "A 2023 Tesla Model 3 Long Range AWD was added to policy SF-789234501 as vehicle -02 effective 2024-10-15. It was purchased on 2024-10-10 and financed through Tesla Financial, is garaged at home, and William Chen is its primary driver. Coverage includes 100/300/100 liability, comprehensive and collision with $1,000 deductibles, and gap insurance.",
+      "person": "William Chen",
+      "relationship": "policyholder / primary driver of insured vehicle",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "active",
+      "facts": {
+        "vehicle": "2023 Tesla Model 3 Long Range AWD",
+        "vin": "5YJ3E7EB8PF445892",
+        "color": "Pearl White",
+        "interior": "black",
+        "purchase_date": "2024-10-10",
+        "ownership": "financed through Tesla Financial",
+        "lienholder": "Tesla Financial",
+        "parking_location": "garage at home",
+        "primary_driver": "William Chen",
+        "commute": "15 miles each way; 30 miles daily",
+        "annual_mileage_estimate": 12000,
+        "policy_suffix": "SF-789234501-02",
+        "effective_date": "2024-10-15",
+        "liability_limits": "100/300/100",
+        "comprehensive_deductible": 1000,
+        "collision_deductible": 1000,
+        "gap_insurance": true,
+        "gap_insurance_annual_premium": 89,
+        "annual_premium_contribution": 1592,
+        "premium_quote_with_500_deductibles": 1847
+      }
+    },
+    {
+      "category": "policy_coverage",
+      "card_key": "policy_coverage_details_SF-789234501",
+      "backstory": "During the call, the agent reviewed the policy's rental reimbursement, emergency roadside assistance, uninsured/underinsured motorist coverage, and liability extension to permissive-use vehicles. The agent also answered questions about public charging damage, Autopilot, claims handling, and Tesla-certified repair shops.",
+      "person": "William Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "active",
+      "facts": {
+        "rental_reimbursement": "$40 per day, maximum $1,200 per claim, on both vehicles",
+        "emergency_roadside_assistance": "towing up to 100 miles plus jump starts, flat tires, and lockouts",
+        "uninsured_underinsured_motorist": "100/300, matching liability limits",
+        "permissive_use": "liability coverage extends to any vehicle driven with permission; physical damage follows the vehicle owner's policy",
+        "public_charging_damage": "comprehensive coverage if vandalized; collision coverage if hit by another vehicle; $1,000 deductible applies unless recovered from at-fault party",
+        "autopilot": "no coverage issue, but driver remains responsible for accidents even when using Autopilot",
+        "claims": "24/7 claims line or mobile app; average processing 7-10 days",
+        "repair_network": "Tesla-certified body shops in Austin; list to be included in email"
+      }
+    },
+    {
+      "category": "driver_household",
+      "card_key": "teen_son_driver_discussion",
+      "backstory": "William Chen asked about adding his 16-year-old son, who received a learner permit last month. The son is not officially added to the policy; with a permit he is covered when driving with a licensed adult. Once licensed, adding him could increase the premium by about $2,200-$2,800 per year. Discounts and vehicle assignment were discussed.",
+      "person": "William Chen's son",
+      "relationship": "household member / prospective driver",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "not added / discussed",
+      "facts": {
+        "age": 16,
+        "permit_status": "learner permit obtained September 2024",
+        "current_coverage": "covered with permit when driving with a licensed adult",
+        "official_addition": "must be added when licensed; not yet added",
+        "estimated_premium_increase_if_added": "$2,200-$2,800 per year",
+        "good_student_discount": "15% if maintaining a B average; he is an A student",
+        "defensive_driving_discount": "10%",
+        "vehicle_assignment_advice": "advised against driving the Tesla; making the Honda his primary vehicle would add about $1,800 per year with discounts"
+      }
+    },
+    {
+      "category": "coverage_endorsement",
+      "card_key": "rideshare_endorsement_discussion",
+      "backstory": "William Chen asked about using the Tesla for Uber occasionally. His personal auto policy does not cover rideshare driving; a rideshare endorsement would be required. He did not add it and said he would think about it.",
+      "person": "William Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-15 11:00:00",
+      "status": "not added / discussed",
+      "facts": {
+        "rideshare_use": "Uber occasionally in the Tesla",
+        "coverage_status": "not covered under personal auto policy",
+        "required_endorsement": "rideshare endorsement",
+        "estimated_annual_cost": 250,
+        "decision": "will think about it; not added"
+      }
+    },
+    {
+      "category": "service_appointment",
+      "card_key": "firestone_appointment_FS-447291_honda_accord",
+      "backstory": "William Chen scheduled the 2019 Honda Accord at Firestone Auto Care for the 30,000-mile service package on Friday, November 24 at 8:00 AM, described in the call as Black Friday. The appointment is with Mike at Firestone; confirmation number FS-447291. He plans to wait and will receive a text reminder Thursday evening.",
+      "person": "William Chen",
+      "relationship": "service customer",
+      "timestamp": "2024-11-20 09:30:00",
+      "status": "scheduled",
+      "facts": {
+        "business": "Firestone Auto Care",
+        "department": "Service Scheduling",
+        "contact": "Mike",
+        "address": "4455 North Lamar Boulevard, Austin, next to Target",
+        "appointment_date": "Friday, November 24th at 8:00 AM",
+        "date_note": "Described in the call as Black Friday; session timestamp is 2024-11-20 09:30:00",
+        "confirmation_number": "FS-447291",
+        "vehicle": "2019 Honda Accord",
+        "service": "30,000-mile service package plus oil change",
+        "mileage": "31,500 miles",
+        "customer_plan": "will wait; can use early bird drop-off in secure drop box",
+        "appointment_duration": "about 2-3 hours; expected done by 11 AM as first customer",
+        "store_hours": "opens 7:30 AM; Black Friday reduced hours 8 AM to 3 PM",
+        "amenities": "free WiFi and coffee in waiting room",
+        "reminder": "text reminder Thursday evening",
+        "payment": "cash, check, or major credit cards; due when service is complete",
+        "additional_work_policy": "Firestone will call before doing work beyond scheduled service; no surprise work",
+        "warranty": "12-month/12,000-mile warranty on parts and labor",
+        "base_price": 389.99,
+        "discount": "$20 off first service after signing up for email list",
+        "final_price": 369.99,
+        "license_plate": "Texas JFK-8821",
+        "phone": "512-555-8823",
+        "email": "wchen@techcompany.com",
+        "vin_status": "not available at scheduling; to be obtained when vehicle arrives",
+        "source_conversation": "auto_service_001"
+      }
+    },
+    {
+      "category": "vehicle_service",
+      "card_key": "honda_accord_firestone_30k_service_details",
+      "backstory": "Firestone explained the 30,000-mile service for William Chen's 2019 Honda Accord, including full synthetic oil, tire rotation, brake inspection, cabin and engine air filters, transmission drain and refill, fluid top-offs, and battery testing. Brake pads or rotors would require a quote before work.",
+      "person": "William Chen",
+      "relationship": "vehicle owner / service customer",
+      "timestamp": "2024-11-20 09:30:00",
+      "status": "quoted / scheduled service",
+      "facts": {
+        "vehicle": "2019 Honda Accord",
+        "mileage": "31,500 miles",
+        "package_price": 389.99,
+        "oil_change_alone_price": 44.99,
+        "oil_type": "full synthetic 0W-20, Honda-specified; included in package",
+        "oil_change_interval": "every 7,500 miles or 6 months, whichever comes first",
+        "package_includes": [
+          "oil change",
+          "tire rotation",
+          "brake inspection",
+          "engine air filter inspection/replacement",
+          "cabin air filter",
+          "transmission service"
+        ],
+        "transmission_service": "drain and refill with Honda-compatible ATF; not a full flush",
+        "brake_inspection": "measure pad thickness, check rotors for warping, inspect calipers, test brake fluid",
+        "brake_concern": "brakes have been squeaking slightly",
+        "front_brake_pads_with_labor_estimate": 179,
+        "rotor_replacement_additional_estimate": 250,
+        "cabin_filter": "included; HEPA filter used",
+        "engine_air_filter": "included; inspected and replaced if needed",
+        "fluid_top_off": "coolant, brake fluid, power steering, windshield washer",
+        "battery_test": "complimentary battery and charging system test",
+        "battery_age": "original battery from 2019, about 5 years old",
+        "battery_replacement_estimate": "$159-$189 depending on brand, including installation",
+        "authorization": "quote provided before any additional brake or other work",
+        "source_conversation": "auto_service_001"
+      }
+    },
+    {
+      "category": "vehicle_service",
+      "card_key": "tesla_model_3_service_inquiry_2024-11-20",
+      "backstory": "William Chen asked about a tire rotation for the 2023 Tesla Model 3 Long Range at Firestone. He reported about 8,000 miles and said his wife uses the Tesla mostly, but he decided to focus on the Honda and did not schedule Tesla service.",
+      "person": "William Chen",
+      "relationship": "vehicle owner / customer",
+      "timestamp": "2024-11-20 09:30:00",
+      "status": "quoted / not scheduled",
+      "facts": {
+        "vehicle": "2023 Tesla Model 3 Long Range",
+        "current_mileage": "about 8,000 miles",
+        "tire_rotation_quote": 29.99,
+        "appointment_status": "not scheduled; William chose to focus on the Honda",
+        "usage_statement": "William said his wife uses the Tesla mostly",
+        "policy_record_primary_driver": "William Chen",
+        "conflict_note": "New usage statement conflicts with policy card listing William Chen as primary driver; not stated as a formal policy change",
+        "source_conversation": "auto_service_001"
+      }
+    },
+    {
+      "category": "customer_contact",
+      "card_key": "william_chen_contact_and_vehicle_identifiers",
+      "backstory": "During Firestone scheduling, William Chen provided his phone, email, and Texas license plate for the 2019 Honda Accord. He did not have the Honda VIN handy and said it would be obtained at the appointment.",
+      "person": "William Chen",
+      "relationship": "customer",
+      "timestamp": "2024-11-20 09:30:00",
+      "status": "active",
+      "facts": {
+        "phone": "512-555-8823",
+        "email": "wchen@techcompany.com",
+        "honda_accord_license_plate": "Texas JFK-8821",
+        "honda_accord_vin": "not provided at scheduling; to be obtained when vehicle arrives",
+        "source_conversation": "auto_service_001"
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "auto_insurance_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "william_chen_auto_policyholder",
+          "backstory": "William Chen is the named policyholder for State Farm auto policy SF-789234501. His household includes his wife, who is the primary driver of the 2019 Honda Accord, and a 16-year-old son who received a learner permit in September 2024. He lives at 4421 Oak Street, Austin, TX.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "name": "William Chen",
+            "policy_number": "SF-789234501",
+            "address": "4421 Oak Street, Austin, TX",
+            "insurer": "State Farm",
+            "source_conversation": "auto_insurance_001",
+            "household": {
+              "wife": "primary driver of the 2019 Honda Accord",
+              "son": {
+                "age": 16,
+                "license_status": "learner permit obtained September 2024",
+                "school_performance": "A student"
+              }
+            }
+          }
+        },
+        {
+          "category": "auto_policy",
+          "card_key": "state_farm_auto_policy_SF-789234501",
+          "backstory": "State Farm auto policy SF-789234501 was updated on 2024-10-15 to add a 2023 Tesla Model 3 as a second vehicle while retaining the 2019 Honda Accord. Coverage is effective immediately on 2024-10-15. The total annual premium is $2,605, and the six-month premium is $1,302.50, paid by automatic payments using the existing credit card on file.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "insurer": "State Farm",
+            "department": "Auto Insurance",
+            "policy_number": "SF-789234501",
+            "effective_date": "2024-10-15",
+            "vehicle_count": 2,
+            "annual_premium": 2605,
+            "six_month_premium": 1302.5,
+            "billing": "automatic payments on existing credit card on file",
+            "policy_vehicle_suffixes": {
+              "Honda Accord": "SF-789234501-01",
+              "Tesla Model 3": "SF-789234501-02"
+            }
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "honda_accord_2019_SF-789234501-01",
+          "backstory": "The 2019 Honda Accord remains on policy SF-789234501 as vehicle -01. William Chen's wife is its primary driver, it is parked in the driveway, and its coverage was kept unchanged.",
+          "person": "William Chen",
+          "relationship": "policyholder / insured vehicle owner",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "vehicle": "2019 Honda Accord",
+            "policy_suffix": "SF-789234501-01",
+            "primary_driver": "William Chen's wife",
+            "parking_location": "driveway",
+            "annual_premium": 924,
+            "liability_limits": "100/300/100",
+            "comprehensive_deductible": 500,
+            "collision_deductible": 500,
+            "coverage_status": "kept as is; retained as second vehicle"
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "tesla_model_3_2023_SF-789234501-02",
+          "backstory": "A 2023 Tesla Model 3 Long Range AWD was added to policy SF-789234501 as vehicle -02 effective 2024-10-15. It was purchased on 2024-10-10 and financed through Tesla Financial, is garaged at home, and William Chen is its primary driver. Coverage includes 100/300/100 liability, comprehensive and collision with $1,000 deductibles, and gap insurance.",
+          "person": "William Chen",
+          "relationship": "policyholder / primary driver of insured vehicle",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "vehicle": "2023 Tesla Model 3 Long Range AWD",
+            "vin": "5YJ3E7EB8PF445892",
+            "color": "Pearl White",
+            "interior": "black",
+            "purchase_date": "2024-10-10",
+            "ownership": "financed through Tesla Financial",
+            "lienholder": "Tesla Financial",
+            "parking_location": "garage at home",
+            "primary_driver": "William Chen",
+            "commute": "15 miles each way; 30 miles daily",
+            "annual_mileage_estimate": 12000,
+            "policy_suffix": "SF-789234501-02",
+            "effective_date": "2024-10-15",
+            "liability_limits": "100/300/100",
+            "comprehensive_deductible": 1000,
+            "collision_deductible": 1000,
+            "gap_insurance": true,
+            "gap_insurance_annual_premium": 89,
+            "annual_premium_contribution": 1592,
+            "premium_quote_with_500_deductibles": 1847
+          }
+        },
+        {
+          "category": "policy_coverage",
+          "card_key": "policy_coverage_details_SF-789234501",
+          "backstory": "During the call, the agent reviewed the policy's rental reimbursement, emergency roadside assistance, uninsured/underinsured motorist coverage, and liability extension to permissive-use vehicles. The agent also answered questions about public charging damage, Autopilot, claims handling, and Tesla-certified repair shops.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "rental_reimbursement": "$40 per day, maximum $1,200 per claim, on both vehicles",
+            "emergency_roadside_assistance": "towing up to 100 miles plus jump starts, flat tires, and lockouts",
+            "uninsured_underinsured_motorist": "100/300, matching liability limits",
+            "permissive_use": "liability coverage extends to any vehicle driven with permission; physical damage follows the vehicle owner's policy",
+            "public_charging_damage": "comprehensive coverage if vandalized; collision coverage if hit by another vehicle; $1,000 deductible applies unless recovered from at-fault party",
+            "autopilot": "no coverage issue, but driver remains responsible for accidents even when using Autopilot",
+            "claims": "24/7 claims line or mobile app; average processing 7-10 days",
+            "repair_network": "Tesla-certified body shops in Austin; list to be included in email"
+          }
+        },
+        {
+          "category": "driver_household",
+          "card_key": "teen_son_driver_discussion",
+          "backstory": "William Chen asked about adding his 16-year-old son, who received a learner permit last month. The son is not officially added to the policy; with a permit he is covered when driving with a licensed adult. Once licensed, adding him could increase the premium by about $2,200-$2,800 per year. Discounts and vehicle assignment were discussed.",
+          "person": "William Chen's son",
+          "relationship": "household member / prospective driver",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "not added / discussed",
+          "facts": {
+            "age": 16,
+            "permit_status": "learner permit obtained September 2024",
+            "current_coverage": "covered with permit when driving with a licensed adult",
+            "official_addition": "must be added when licensed; not yet added",
+            "estimated_premium_increase_if_added": "$2,200-$2,800 per year",
+            "good_student_discount": "15% if maintaining a B average; he is an A student",
+            "defensive_driving_discount": "10%",
+            "vehicle_assignment_advice": "advised against driving the Tesla; making the Honda his primary vehicle would add about $1,800 per year with discounts"
+          }
+        },
+        {
+          "category": "coverage_endorsement",
+          "card_key": "rideshare_endorsement_discussion",
+          "backstory": "William Chen asked about using the Tesla for Uber occasionally. His personal auto policy does not cover rideshare driving; a rideshare endorsement would be required. He did not add it and said he would think about it.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "not added / discussed",
+          "facts": {
+            "rideshare_use": "Uber occasionally in the Tesla",
+            "coverage_status": "not covered under personal auto policy",
+            "required_endorsement": "rideshare endorsement",
+            "estimated_annual_cost": 250,
+            "decision": "will think about it; not added"
+          }
+        }
+      ]
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "auto_service_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "william_chen_auto_policyholder",
+          "backstory": "William Chen is the named policyholder for State Farm auto policy SF-789234501. His household includes his wife, who is the primary driver of the 2019 Honda Accord, and a 16-year-old son who received a learner permit in September 2024. He lives at 4421 Oak Street, Austin, TX.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "name": "William Chen",
+            "policy_number": "SF-789234501",
+            "address": "4421 Oak Street, Austin, TX",
+            "insurer": "State Farm",
+            "source_conversation": "auto_insurance_001",
+            "household": {
+              "wife": "primary driver of the 2019 Honda Accord",
+              "son": {
+                "age": 16,
+                "license_status": "learner permit obtained September 2024",
+                "school_performance": "A student"
+              }
+            }
+          }
+        },
+        {
+          "category": "auto_policy",
+          "card_key": "state_farm_auto_policy_SF-789234501",
+          "backstory": "State Farm auto policy SF-789234501 was updated on 2024-10-15 to add a 2023 Tesla Model 3 as a second vehicle while retaining the 2019 Honda Accord. Coverage is effective immediately on 2024-10-15. The total annual premium is $2,605, and the six-month premium is $1,302.50, paid by automatic payments using the existing credit card on file.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "insurer": "State Farm",
+            "department": "Auto Insurance",
+            "policy_number": "SF-789234501",
+            "effective_date": "2024-10-15",
+            "vehicle_count": 2,
+            "annual_premium": 2605,
+            "six_month_premium": 1302.5,
+            "billing": "automatic payments on existing credit card on file",
+            "policy_vehicle_suffixes": {
+              "Honda Accord": "SF-789234501-01",
+              "Tesla Model 3": "SF-789234501-02"
+            }
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "honda_accord_2019_SF-789234501-01",
+          "backstory": "The 2019 Honda Accord remains on policy SF-789234501 as vehicle -01. William Chen's wife is its primary driver, it is parked in the driveway, and its coverage was kept unchanged.",
+          "person": "William Chen",
+          "relationship": "policyholder / insured vehicle owner",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "vehicle": "2019 Honda Accord",
+            "policy_suffix": "SF-789234501-01",
+            "primary_driver": "William Chen's wife",
+            "parking_location": "driveway",
+            "annual_premium": 924,
+            "liability_limits": "100/300/100",
+            "comprehensive_deductible": 500,
+            "collision_deductible": 500,
+            "coverage_status": "kept as is; retained as second vehicle"
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "tesla_model_3_2023_SF-789234501-02",
+          "backstory": "A 2023 Tesla Model 3 Long Range AWD was added to policy SF-789234501 as vehicle -02 effective 2024-10-15. It was purchased on 2024-10-10 and financed through Tesla Financial, is garaged at home, and William Chen is its primary driver. Coverage includes 100/300/100 liability, comprehensive and collision with $1,000 deductibles, and gap insurance.",
+          "person": "William Chen",
+          "relationship": "policyholder / primary driver of insured vehicle",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "vehicle": "2023 Tesla Model 3 Long Range AWD",
+            "vin": "5YJ3E7EB8PF445892",
+            "color": "Pearl White",
+            "interior": "black",
+            "purchase_date": "2024-10-10",
+            "ownership": "financed through Tesla Financial",
+            "lienholder": "Tesla Financial",
+            "parking_location": "garage at home",
+            "primary_driver": "William Chen",
+            "commute": "15 miles each way; 30 miles daily",
+            "annual_mileage_estimate": 12000,
+            "policy_suffix": "SF-789234501-02",
+            "effective_date": "2024-10-15",
+            "liability_limits": "100/300/100",
+            "comprehensive_deductible": 1000,
+            "collision_deductible": 1000,
+            "gap_insurance": true,
+            "gap_insurance_annual_premium": 89,
+            "annual_premium_contribution": 1592,
+            "premium_quote_with_500_deductibles": 1847
+          }
+        },
+        {
+          "category": "policy_coverage",
+          "card_key": "policy_coverage_details_SF-789234501",
+          "backstory": "During the call, the agent reviewed the policy's rental reimbursement, emergency roadside assistance, uninsured/underinsured motorist coverage, and liability extension to permissive-use vehicles. The agent also answered questions about public charging damage, Autopilot, claims handling, and Tesla-certified repair shops.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "active",
+          "facts": {
+            "rental_reimbursement": "$40 per day, maximum $1,200 per claim, on both vehicles",
+            "emergency_roadside_assistance": "towing up to 100 miles plus jump starts, flat tires, and lockouts",
+            "uninsured_underinsured_motorist": "100/300, matching liability limits",
+            "permissive_use": "liability coverage extends to any vehicle driven with permission; physical damage follows the vehicle owner's policy",
+            "public_charging_damage": "comprehensive coverage if vandalized; collision coverage if hit by another vehicle; $1,000 deductible applies unless recovered from at-fault party",
+            "autopilot": "no coverage issue, but driver remains responsible for accidents even when using Autopilot",
+            "claims": "24/7 claims line or mobile app; average processing 7-10 days",
+            "repair_network": "Tesla-certified body shops in Austin; list to be included in email"
+          }
+        },
+        {
+          "category": "driver_household",
+          "card_key": "teen_son_driver_discussion",
+          "backstory": "William Chen asked about adding his 16-year-old son, who received a learner permit last month. The son is not officially added to the policy; with a permit he is covered when driving with a licensed adult. Once licensed, adding him could increase the premium by about $2,200-$2,800 per year. Discounts and vehicle assignment were discussed.",
+          "person": "William Chen's son",
+          "relationship": "household member / prospective driver",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "not added / discussed",
+          "facts": {
+            "age": 16,
+            "permit_status": "learner permit obtained September 2024",
+            "current_coverage": "covered with permit when driving with a licensed adult",
+            "official_addition": "must be added when licensed; not yet added",
+            "estimated_premium_increase_if_added": "$2,200-$2,800 per year",
+            "good_student_discount": "15% if maintaining a B average; he is an A student",
+            "defensive_driving_discount": "10%",
+            "vehicle_assignment_advice": "advised against driving the Tesla; making the Honda his primary vehicle would add about $1,800 per year with discounts"
+          }
+        },
+        {
+          "category": "coverage_endorsement",
+          "card_key": "rideshare_endorsement_discussion",
+          "backstory": "William Chen asked about using the Tesla for Uber occasionally. His personal auto policy does not cover rideshare driving; a rideshare endorsement would be required. He did not add it and said he would think about it.",
+          "person": "William Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-15 11:00:00",
+          "status": "not added / discussed",
+          "facts": {
+            "rideshare_use": "Uber occasionally in the Tesla",
+            "coverage_status": "not covered under personal auto policy",
+            "required_endorsement": "rideshare endorsement",
+            "estimated_annual_cost": 250,
+            "decision": "will think about it; not added"
+          }
+        },
+        {
+          "category": "service_appointment",
+          "card_key": "firestone_appointment_FS-447291_honda_accord",
+          "backstory": "William Chen scheduled the 2019 Honda Accord at Firestone Auto Care for the 30,000-mile service package on Friday, November 24 at 8:00 AM, described in the call as Black Friday. The appointment is with Mike at Firestone; confirmation number FS-447291. He plans to wait and will receive a text reminder Thursday evening.",
+          "person": "William Chen",
+          "relationship": "service customer",
+          "timestamp": "2024-11-20 09:30:00",
+          "status": "scheduled",
+          "facts": {
+            "business": "Firestone Auto Care",
+            "department": "Service Scheduling",
+            "contact": "Mike",
+            "address": "4455 North Lamar Boulevard, Austin, next to Target",
+            "appointment_date": "Friday, November 24th at 8:00 AM",
+            "date_note": "Described in the call as Black Friday; session timestamp is 2024-11-20 09:30:00",
+            "confirmation_number": "FS-447291",
+            "vehicle": "2019 Honda Accord",
+            "service": "30,000-mile service package plus oil change",
+            "mileage": "31,500 miles",
+            "customer_plan": "will wait; can use early bird drop-off in secure drop box",
+            "appointment_duration": "about 2-3 hours; expected done by 11 AM as first customer",
+            "store_hours": "opens 7:30 AM; Black Friday reduced hours 8 AM to 3 PM",
+            "amenities": "free WiFi and coffee in waiting room",
+            "reminder": "text reminder Thursday evening",
+            "payment": "cash, check, or major credit cards; due when service is complete",
+            "additional_work_policy": "Firestone will call before doing work beyond scheduled service; no surprise work",
+            "warranty": "12-month/12,000-mile warranty on parts and labor",
+            "base_price": 389.99,
+            "discount": "$20 off first service after signing up for email list",
+            "final_price": 369.99,
+            "license_plate": "Texas JFK-8821",
+            "phone": "512-555-8823",
+            "email": "wchen@techcompany.com",
+            "vin_status": "not available at scheduling; to be obtained when vehicle arrives",
+            "source_conversation": "auto_service_001"
+          }
+        },
+        {
+          "category": "vehicle_service",
+          "card_key": "honda_accord_firestone_30k_service_details",
+          "backstory": "Firestone explained the 30,000-mile service for William Chen's 2019 Honda Accord, including full synthetic oil, tire rotation, brake inspection, cabin and engine air filters, transmission drain and refill, fluid top-offs, and battery testing. Brake pads or rotors would require a quote before work.",
+          "person": "William Chen",
+          "relationship": "vehicle owner / service customer",
+          "timestamp": "2024-11-20 09:30:00",
+          "status": "quoted / scheduled service",
+          "facts": {
+            "vehicle": "2019 Honda Accord",
+            "mileage": "31,500 miles",
+            "package_price": 389.99,
+            "oil_change_alone_price": 44.99,
+            "oil_type": "full synthetic 0W-20, Honda-specified; included in package",
+            "oil_change_interval": "every 7,500 miles or 6 months, whichever comes first",
+            "package_includes": [
+              "oil change",
+              "tire rotation",
+              "brake inspection",
+              "engine air filter inspection/replacement",
+              "cabin air filter",
+              "transmission service"
+            ],
+            "transmission_service": "drain and refill with Honda-compatible ATF; not a full flush",
+            "brake_inspection": "measure pad thickness, check rotors for warping, inspect calipers, test brake fluid",
+            "brake_concern": "brakes have been squeaking slightly",
+            "front_brake_pads_with_labor_estimate": 179,
+            "rotor_replacement_additional_estimate": 250,
+            "cabin_filter": "included; HEPA filter used",
+            "engine_air_filter": "included; inspected and replaced if needed",
+            "fluid_top_off": "coolant, brake fluid, power steering, windshield washer",
+            "battery_test": "complimentary battery and charging system test",
+            "battery_age": "original battery from 2019, about 5 years old",
+            "battery_replacement_estimate": "$159-$189 depending on brand, including installation",
+            "authorization": "quote provided before any additional brake or other work",
+            "source_conversation": "auto_service_001"
+          }
+        },
+        {
+          "category": "vehicle_service",
+          "card_key": "tesla_model_3_service_inquiry_2024-11-20",
+          "backstory": "William Chen asked about a tire rotation for the 2023 Tesla Model 3 Long Range at Firestone. He reported about 8,000 miles and said his wife uses the Tesla mostly, but he decided to focus on the Honda and did not schedule Tesla service.",
+          "person": "William Chen",
+          "relationship": "vehicle owner / customer",
+          "timestamp": "2024-11-20 09:30:00",
+          "status": "quoted / not scheduled",
+          "facts": {
+            "vehicle": "2023 Tesla Model 3 Long Range",
+            "current_mileage": "about 8,000 miles",
+            "tire_rotation_quote": 29.99,
+            "appointment_status": "not scheduled; William chose to focus on the Honda",
+            "usage_statement": "William said his wife uses the Tesla mostly",
+            "policy_record_primary_driver": "William Chen",
+            "conflict_note": "New usage statement conflicts with policy card listing William Chen as primary driver; not stated as a formal policy change",
+            "source_conversation": "auto_service_001"
+          }
+        },
+        {
+          "category": "customer_contact",
+          "card_key": "william_chen_contact_and_vehicle_identifiers",
+          "backstory": "During Firestone scheduling, William Chen provided his phone, email, and Texas license plate for the 2019 Honda Accord. He did not have the Honda VIN handy and said it would be obtained at the appointment.",
+          "person": "William Chen",
+          "relationship": "customer",
+          "timestamp": "2024-11-20 09:30:00",
+          "status": "active",
+          "facts": {
+            "phone": "512-555-8823",
+            "email": "wchen@techcompany.com",
+            "honda_accord_license_plate": "Texas JFK-8821",
+            "honda_accord_vin": "not provided at scheduling; to be obtained when vehicle arrives",
+            "source_conversation": "auto_service_001"
+          }
+        }
+      ]
+    }
+  ]
+}
