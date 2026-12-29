@@ -1,0 +1,406 @@
+{
+  "test_id": "layer1_04_airline_booking",
+  "layer": "layer1",
+  "title": "Airline Reservation - Flight Details and Passenger Information",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "reservation",
+      "card_key": "pacific_airways_reservation_PAC-778K4M",
+      "backstory": "During a 48-minute Pacific Airways Reservations call on 2024-11-10 with agent Marcus, Rebecca Anne Sullivan booked and paid for a round-trip economy ticket from Seattle to Miami. Payment was approved and the itinerary was emailed to rsullivan82@techmail.com.",
+      "person": "Rebecca Anne Sullivan",
+      "relationship": "passenger and booking owner",
+      "timestamp": "2024-11-10 16:30:00",
+      "status": "confirmed",
+      "facts": {
+        "airline": "Pacific Airways",
+        "department": "Reservations",
+        "agent": "Marcus",
+        "booking_channel": "phone",
+        "booking_date": "2024-11-10",
+        "confirmation_number": "PAC-778K4M",
+        "record_locator": "PAC-778K4M",
+        "passenger_count": 1,
+        "passenger_name": "Rebecca Anne Sullivan",
+        "trip_type": "round-trip",
+        "origin_airport": "Seattle-Tacoma International (SEA)",
+        "origin_terminal": "Terminal B",
+        "destination_airport": "Miami International (MIA)",
+        "destination_terminal": "Terminal D",
+        "outbound": {
+          "date": "2024-12-05",
+          "flight_number": "PA 890",
+          "stops": "non-stop",
+          "departure_time": "10:45 AM",
+          "departure_airport": "Seattle (SEA)",
+          "arrival_time": "7:10 PM",
+          "arrival_airport": "Miami (MIA)",
+          "seat": "12C",
+          "seat_type": "aisle, right side",
+          "cabin": "economy",
+          "aircraft": "Boeing 737-900",
+          "wifi_available_for_purchase": true
+        },
+        "return": {
+          "date": "2024-12-09",
+          "flight_number": "PA 891",
+          "stops": "non-stop",
+          "departure_time": "2:35 PM",
+          "departure_airport": "Miami (MIA)",
+          "arrival_time": "5:55 PM",
+          "arrival_airport": "Seattle (SEA)",
+          "seat": "14C",
+          "seat_type": "aisle, right side",
+          "cabin": "economy",
+          "aircraft": "Boeing 737-900",
+          "wifi_available_for_purchase": true
+        },
+        "total_charged_usd": 1430,
+        "airfare_total_usd": 1370,
+        "airfare_per_leg_usd": 685,
+        "checked_bag_prepay_total_usd": 60,
+        "payment_status": "approved",
+        "itinerary_email": "rsullivan82@techmail.com",
+        "arrival_recommendation": "Arrive 2 hours before domestic departure; 8:45 AM for the December 5 flight",
+        "online_check_in": "Opens 24 hours before each flight; mobile boarding pass available",
+        "mobile_boarding_pass": "Available via app/website and can be added to Apple Wallet or Google Pay"
+      }
+    },
+    {
+      "category": "traveler_profile",
+      "card_key": "rebecca_sullivan_profile_pacific_rewards",
+      "backstory": "Rebecca provided identity and contact details during the booking call while enrolling in Pacific Rewards. A Visa card was used for the reservation, but only limited payment metadata is retained.",
+      "person": "Rebecca Anne Sullivan",
+      "relationship": "traveler and newly enrolled Pacific Rewards member",
+      "timestamp": "2024-11-10 16:30:00",
+      "status": "active",
+      "facts": {
+        "full_name": "Rebecca Anne Sullivan",
+        "date_of_birth": "1982-01-18",
+        "email": "rsullivan82@techmail.com",
+        "phone": "206-555-4412",
+        "mailing_address": "8923 Evergreen Way, Apartment 14B, Seattle, Washington, 98101",
+        "loyalty_program": "Pacific Rewards",
+        "loyalty_number": "PR-4478829",
+        "loyalty_status": "newly enrolled",
+        "expected_miles_this_trip": 5400,
+        "tsa_precheck_added_to_reservation": true,
+        "tsa_precheck_number_stored": false,
+        "payment_method_used": {
+          "brand": "Visa",
+          "last_four": "3345",
+          "cardholder": "Rebecca A Sullivan",
+          "billing_zip": "98101",
+          "status": "approved"
+        },
+        "full_card_number_stored": false,
+        "cvv_stored": false
+      }
+    },
+    {
+      "category": "booking_preferences",
+      "card_key": "rebecca_sullivan_preferences_PAC-778K4M",
+      "backstory": "During the booking call, Rebecca requested an aisle seat near the front, a vegetarian meal, and pre-paid one checked bag each way. TSA PreCheck was added to the reservation and the numbers were not retained.",
+      "person": "Rebecca Anne Sullivan",
+      "relationship": "passenger on reservation PAC-778K4M",
+      "timestamp": "2024-11-10 16:30:00",
+      "status": "applied",
+      "facts": {
+        "seat_preference": "aisle seat, preferably closer to the front",
+        "outbound_seat": "12C",
+        "return_seat": "14C",
+        "meal_preference": "vegetarian",
+        "meal_status": "vegetarian option noted for in-flight meal service",
+        "checked_baggage": "one checked bag each way, pre-paid at $30 each way",
+        "checked_baggage_total_usd": 60,
+        "included_baggage": "one personal item and one carry-on",
+        "standard_checked_bag_fees": "$35 first bag; $45 second bag",
+        "prepay_savings": "$5 per bag",
+        "tsa_precheck": "added to reservation; number withheld",
+        "boarding_pass": "mobile boarding pass available; can add to Apple Wallet or Google Pay"
+      }
+    },
+    {
+      "category": "options_and_policies",
+      "card_key": "rebecca_sullivan_trip_options_policies_PAC-778K4M",
+      "backstory": "During the booking call, Marcus and Rebecca discussed alternative outbound flights, upgrade options, travel insurance, lounge access, WiFi, and cancellation rules. Those options were informational or not purchased unless noted.",
+      "person": "Rebecca Anne Sullivan",
+      "relationship": "passenger; options discussed for her reservation",
+      "timestamp": "2024-11-10 16:30:00",
+      "status": "informational",
+      "facts": {
+        "outbound_options_considered": [
+          {
+            "flight_number": "PA 234",
+            "departure_time": "7:15 AM",
+            "arrival_time": "3:45 PM",
+            "routing": "one stop in Dallas",
+            "layover": "1 hour 30 minutes",
+            "selected": false
+          },
+          {
+            "flight_number": "PA 567",
+            "departure_time": "9:30 AM",
+            "arrival_time": "6:20 PM",
+            "routing": "one stop in Phoenix",
+            "layover": "2 hours 15 minutes",
+            "economy_fare_usd": 487,
+            "business_fare_usd": 980,
+            "selected": false
+          },
+          {
+            "flight_number": "PA 890",
+            "departure_time": "10:45 AM",
+            "arrival_time": "7:10 PM",
+            "routing": "non-stop",
+            "economy_fare_usd": 685,
+            "business_fare_usd": 1450,
+            "selected": true
+          }
+        ],
+        "comfort_plus_upgrade": {
+          "description": "4 extra inches of legroom",
+          "price_per_segment_usd": 89,
+          "round_trip_price_usd": 178,
+          "purchased": false,
+          "upgrade_window": "Anytime before check-in via website or mobile app"
+        },
+        "travel_insurance": {
+          "provider": "TravelGuard",
+          "comprehensive_coverage_usd": 89,
+          "covers": [
+            "trip cancellation",
+            "medical emergencies",
+            "lost baggage",
+            "delays"
+          ],
+          "purchased": false,
+          "add_deadline": "2024-11-24",
+          "deadline_rule": "Up to 14 days from 2024-11-10 for pre-existing condition coverage"
+        },
+        "pacific_lounge": {
+          "location": "Seattle",
+          "access_requirement": "business class or Gold status in Pacific Rewards",
+          "day_pass_usd": 59,
+          "purchased": false
+        },
+        "wifi_pricing": {
+          "one_hour_usd": 8,
+          "full_flight_domestic_usd": 15
+        },
+        "cancellation_policy": {
+          "economy_refundable": false,
+          "change_fee_usd": 200,
+          "change_rule": "$200 change fee plus any fare difference",
+          "medical_cancellation": "With doctor's note, future travel credit valid one year minus $100 processing fee"
+        }
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "airline_booking_001",
+      "memory": [
+        {
+          "category": "reservation",
+          "card_key": "pacific_airways_reservation_PAC-778K4M",
+          "backstory": "During a 48-minute Pacific Airways Reservations call on 2024-11-10 with agent Marcus, Rebecca Anne Sullivan booked and paid for a round-trip economy ticket from Seattle to Miami. Payment was approved and the itinerary was emailed to rsullivan82@techmail.com.",
+          "person": "Rebecca Anne Sullivan",
+          "relationship": "passenger and booking owner",
+          "timestamp": "2024-11-10 16:30:00",
+          "status": "confirmed",
+          "facts": {
+            "airline": "Pacific Airways",
+            "department": "Reservations",
+            "agent": "Marcus",
+            "booking_channel": "phone",
+            "booking_date": "2024-11-10",
+            "confirmation_number": "PAC-778K4M",
+            "record_locator": "PAC-778K4M",
+            "passenger_count": 1,
+            "passenger_name": "Rebecca Anne Sullivan",
+            "trip_type": "round-trip",
+            "origin_airport": "Seattle-Tacoma International (SEA)",
+            "origin_terminal": "Terminal B",
+            "destination_airport": "Miami International (MIA)",
+            "destination_terminal": "Terminal D",
+            "outbound": {
+              "date": "2024-12-05",
+              "flight_number": "PA 890",
+              "stops": "non-stop",
+              "departure_time": "10:45 AM",
+              "departure_airport": "Seattle (SEA)",
+              "arrival_time": "7:10 PM",
+              "arrival_airport": "Miami (MIA)",
+              "seat": "12C",
+              "seat_type": "aisle, right side",
+              "cabin": "economy",
+              "aircraft": "Boeing 737-900",
+              "wifi_available_for_purchase": true
+            },
+            "return": {
+              "date": "2024-12-09",
+              "flight_number": "PA 891",
+              "stops": "non-stop",
+              "departure_time": "2:35 PM",
+              "departure_airport": "Miami (MIA)",
+              "arrival_time": "5:55 PM",
+              "arrival_airport": "Seattle (SEA)",
+              "seat": "14C",
+              "seat_type": "aisle, right side",
+              "cabin": "economy",
+              "aircraft": "Boeing 737-900",
+              "wifi_available_for_purchase": true
+            },
+            "total_charged_usd": 1430,
+            "airfare_total_usd": 1370,
+            "airfare_per_leg_usd": 685,
+            "checked_bag_prepay_total_usd": 60,
+            "payment_status": "approved",
+            "itinerary_email": "rsullivan82@techmail.com",
+            "arrival_recommendation": "Arrive 2 hours before domestic departure; 8:45 AM for the December 5 flight",
+            "online_check_in": "Opens 24 hours before each flight; mobile boarding pass available",
+            "mobile_boarding_pass": "Available via app/website and can be added to Apple Wallet or Google Pay"
+          }
+        },
+        {
+          "category": "traveler_profile",
+          "card_key": "rebecca_sullivan_profile_pacific_rewards",
+          "backstory": "Rebecca provided identity and contact details during the booking call while enrolling in Pacific Rewards. A Visa card was used for the reservation, but only limited payment metadata is retained.",
+          "person": "Rebecca Anne Sullivan",
+          "relationship": "traveler and newly enrolled Pacific Rewards member",
+          "timestamp": "2024-11-10 16:30:00",
+          "status": "active",
+          "facts": {
+            "full_name": "Rebecca Anne Sullivan",
+            "date_of_birth": "1982-01-18",
+            "email": "rsullivan82@techmail.com",
+            "phone": "206-555-4412",
+            "mailing_address": "8923 Evergreen Way, Apartment 14B, Seattle, Washington, 98101",
+            "loyalty_program": "Pacific Rewards",
+            "loyalty_number": "PR-4478829",
+            "loyalty_status": "newly enrolled",
+            "expected_miles_this_trip": 5400,
+            "tsa_precheck_added_to_reservation": true,
+            "tsa_precheck_number_stored": false,
+            "payment_method_used": {
+              "brand": "Visa",
+              "last_four": "3345",
+              "cardholder": "Rebecca A Sullivan",
+              "billing_zip": "98101",
+              "status": "approved"
+            },
+            "full_card_number_stored": false,
+            "cvv_stored": false
+          }
+        },
+        {
+          "category": "booking_preferences",
+          "card_key": "rebecca_sullivan_preferences_PAC-778K4M",
+          "backstory": "During the booking call, Rebecca requested an aisle seat near the front, a vegetarian meal, and pre-paid one checked bag each way. TSA PreCheck was added to the reservation and the numbers were not retained.",
+          "person": "Rebecca Anne Sullivan",
+          "relationship": "passenger on reservation PAC-778K4M",
+          "timestamp": "2024-11-10 16:30:00",
+          "status": "applied",
+          "facts": {
+            "seat_preference": "aisle seat, preferably closer to the front",
+            "outbound_seat": "12C",
+            "return_seat": "14C",
+            "meal_preference": "vegetarian",
+            "meal_status": "vegetarian option noted for in-flight meal service",
+            "checked_baggage": "one checked bag each way, pre-paid at $30 each way",
+            "checked_baggage_total_usd": 60,
+            "included_baggage": "one personal item and one carry-on",
+            "standard_checked_bag_fees": "$35 first bag; $45 second bag",
+            "prepay_savings": "$5 per bag",
+            "tsa_precheck": "added to reservation; number withheld",
+            "boarding_pass": "mobile boarding pass available; can add to Apple Wallet or Google Pay"
+          }
+        },
+        {
+          "category": "options_and_policies",
+          "card_key": "rebecca_sullivan_trip_options_policies_PAC-778K4M",
+          "backstory": "During the booking call, Marcus and Rebecca discussed alternative outbound flights, upgrade options, travel insurance, lounge access, WiFi, and cancellation rules. Those options were informational or not purchased unless noted.",
+          "person": "Rebecca Anne Sullivan",
+          "relationship": "passenger; options discussed for her reservation",
+          "timestamp": "2024-11-10 16:30:00",
+          "status": "informational",
+          "facts": {
+            "outbound_options_considered": [
+              {
+                "flight_number": "PA 234",
+                "departure_time": "7:15 AM",
+                "arrival_time": "3:45 PM",
+                "routing": "one stop in Dallas",
+                "layover": "1 hour 30 minutes",
+                "selected": false
+              },
+              {
+                "flight_number": "PA 567",
+                "departure_time": "9:30 AM",
+                "arrival_time": "6:20 PM",
+                "routing": "one stop in Phoenix",
+                "layover": "2 hours 15 minutes",
+                "economy_fare_usd": 487,
+                "business_fare_usd": 980,
+                "selected": false
+              },
+              {
+                "flight_number": "PA 890",
+                "departure_time": "10:45 AM",
+                "arrival_time": "7:10 PM",
+                "routing": "non-stop",
+                "economy_fare_usd": 685,
+                "business_fare_usd": 1450,
+                "selected": true
+              }
+            ],
+            "comfort_plus_upgrade": {
+              "description": "4 extra inches of legroom",
+              "price_per_segment_usd": 89,
+              "round_trip_price_usd": 178,
+              "purchased": false,
+              "upgrade_window": "Anytime before check-in via website or mobile app"
+            },
+            "travel_insurance": {
+              "provider": "TravelGuard",
+              "comprehensive_coverage_usd": 89,
+              "covers": [
+                "trip cancellation",
+                "medical emergencies",
+                "lost baggage",
+                "delays"
+              ],
+              "purchased": false,
+              "add_deadline": "2024-11-24",
+              "deadline_rule": "Up to 14 days from 2024-11-10 for pre-existing condition coverage"
+            },
+            "pacific_lounge": {
+              "location": "Seattle",
+              "access_requirement": "business class or Gold status in Pacific Rewards",
+              "day_pass_usd": 59,
+              "purchased": false
+            },
+            "wifi_pricing": {
+              "one_hour_usd": 8,
+              "full_flight_domestic_usd": 15
+            },
+            "cancellation_policy": {
+              "economy_refundable": false,
+              "change_fee_usd": 200,
+              "change_rule": "$200 change fee plus any fare difference",
+              "medical_cancellation": "With doctor's note, future travel credit valid one year minus $100 processing fee"
+            }
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "airline_booking_001"
+      }
+    }
+  ]
+}

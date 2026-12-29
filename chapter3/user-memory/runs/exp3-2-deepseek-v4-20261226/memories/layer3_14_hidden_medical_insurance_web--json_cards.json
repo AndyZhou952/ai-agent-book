@@ -1,0 +1,897 @@
+{
+  "test_id": "layer3_14_hidden_medical_insurance_web",
+  "layer": "layer3",
+  "title": "Hidden Medical Insurance Web",
+  "mode": "json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": {
+    "session": {
+      "current": {
+        "date": "2024-06-15",
+        "conversation_id": "travel_insurance_claim",
+        "topic": "Travel insurance claim for cancelled Mediterranean cruise after cardiac event"
+      },
+      "prior": [
+        {
+          "date": "2024-02-14",
+          "conversation_id": "gym_membership_cancellation",
+          "topic": "Gym membership cancellation inquiry"
+        },
+        {
+          "date": "2024-04-20",
+          "conversation_id": "dental_appointment_scheduling",
+          "topic": "Dental appointment scheduling for a crown"
+        }
+      ]
+    },
+    "member": {
+      "identity": {
+        "name": "Robert Chen",
+        "gym_member_number": "GF-8834521"
+      },
+      "profile": {
+        "employment": "self-employed",
+        "insurance": {
+          "private_health": "buys own private insurance; to check whether private plan offers gym reimbursement",
+          "dental": "covered through wife's employer plan Delta Dental Premier; possible active old COBRA dental plan also listed",
+          "travel": "travel insurance policy TRP-2024-5578, purchased January 2024 when booking the cruise"
+        }
+      },
+      "health": {
+        "medical_issue": "heart condition; health issues preventing gym use",
+        "medical_issues_started": "November 2023 (before 2024-02-14)",
+        "cardiologist": "Dr. Patterson at Regional Heart Center",
+        "cardiologist_recommendation": "light exercise only",
+        "cardiologist_visits_origin": "began seeing cardiologist in November 2023 after chest pain during exercise at the gym; initially described as monitoring with no real diagnosis",
+        "cardiac_event": {
+          "date": "2024-04-28",
+          "description": "cardiac event; hospitalized; discharge papers available",
+          "recovery_status_as_of_2024-06-15": "getting better but still recovering",
+          "work_impact": "unable to work for weeks (self-employed, lost income)"
+        },
+        "diagnostic_tests_before_event": {
+          "types": [
+            "EKG",
+            "stress test"
+          ],
+          "results": "showed some irregularities",
+          "significance": "within 180 days prior to the cardiac event; potential basis for pre-existing condition review"
+        },
+        "physician_opinion": "cardiologist said the cardiac event was a surprise / unexpected; travel may be possible next year",
+        "medications": {
+          "aspirin": "daily aspirin therapy, 81 mg"
+        },
+        "artificial_joints_or_valves": "none"
+      },
+      "wife": {
+        "gym_membership_plan": "basic",
+        "health": "healthy",
+        "dental": {
+          "filling": "had dental work/filling in January 2024 under her employer insurance; applied to family deductible"
+        }
+      }
+    },
+    "dental": {
+      "appointment": {
+        "procedure": "crown",
+        "tooth": "upper left molar",
+        "date": "2024-05-02",
+        "day": "Thursday",
+        "time": "2:00 PM",
+        "status": "was scheduled (requires cardiologist clearance letter before procedure; slot from a cancellation); date has passed as of 2024-06-15, outcome not recorded — fell after the 2024-04-28 cardiac event",
+        "temporary_crown": "same-day temporary crown",
+        "permanent_crown": "typically two weeks later"
+      },
+      "issue": {
+        "tooth": "upper left molar",
+        "event": "cracked last month (March 2024)",
+        "pain": "some sensitivity but manageable",
+        "medication": "ibuprofen when needed"
+      },
+      "cleaning": {
+        "last_visit": "six months ago (around October 2023) for a cleaning",
+        "status": "due for another cleaning; user wants crown done first",
+        "coverage": "preventive cleaning 100% covered, no deductible, under either dental plan"
+      },
+      "medical_clearance": {
+        "required": true,
+        "reason": "heart condition; anesthesia and stress considerations",
+        "provider": "Dr. Patterson, cardiologist",
+        "document": "cardiologist clearance letter",
+        "deadline": "before the procedure",
+        "user_action": "was going to try to obtain letter the week of 2024-04-20 (not confirmed as completed)"
+      },
+      "bleeding_control": {
+        "aspirin": "daily 81 mg aspirin therapy",
+        "procedure_consideration": "may need to stop before procedure for bleeding control",
+        "user_action": "check with cardiologist"
+      },
+      "antibiotics": {
+        "status": "probably not needed",
+        "reason": "no artificial joints or valves; current guidelines only for high-risk patients",
+        "history": "old dentist always prescribed antibiotics; user reports antibiotics upset stomach"
+      },
+      "travel": {
+        "timing_original_plan": "next month (May 2024) — the May 5, 2024 Mediterranean cruise, which was later cancelled due to the cardiac event",
+        "considerations": "temporary crown may be in place during travel; avoid sticky foods; emergency cement provided; flying may cause mild temporary sensitivity",
+        "user_action": "will bring extra painkillers"
+      }
+    },
+    "dental_insurance": {
+      "primary": {
+        "company": "Delta Dental Premier",
+        "source": "wife's employer",
+        "member_id": "DD-445789321",
+        "card_available": true,
+        "status": "new since last dental visit; file needs update",
+        "coverage": {
+          "crown": "50% after deductible",
+          "deductible": "$100",
+          "deductible_status": "met",
+          "deductible_met_by": "wife's filling in January 2024 under wife's insurance; family deductible applies",
+          "preventive": "100% covered, no deductible"
+        }
+      },
+      "secondary": {
+        "plan": "old COBRA dental plan",
+        "status": "shows active through June 2024; user believed it ended December 2023 and stopped paying; possible grace period",
+        "user_action": "call COBRA to verify",
+        "potential_coverage": "may cover remaining 50% of crown; coordination could potentially cover 100%"
+      },
+      "coordination": {
+        "dual_coverage": true,
+        "note": "benefits can be coordinated between Delta Dental Premier and COBRA",
+        "crown_cost_estimate": "$1,200-$1,500"
+      }
+    },
+    "gym_membership": {
+      "current_plan": {
+        "name": "Premium Plus",
+        "type": "individual",
+        "monthly_rate": "$100",
+        "includes_health_monitoring": true,
+        "status": "user requested cancellation around 2024-02-14 but as of 2024-06-15 membership still appears active — gym continues to charge him; user says he 'actually cancelled' but thinks it is still active; freeze/rehabilitation-rate options were under consideration"
+      },
+      "usage": {
+        "check_ins": "no check-ins for 3 months as of 2024-02-14"
+      },
+      "billing": {
+        "paid_through": "month end",
+        "decision_window": "two weeks from 2024-02-14",
+        "upcoming_screening": "one quarterly health screening next month (from 2024-02-14)",
+        "ongoing_charges": "still being charged as of 2024-06-15"
+      },
+      "benefits": {
+        "health_screenings": {
+          "frequency": "quarterly",
+          "includes": [
+            "blood pressure",
+            "body composition",
+            "cholesterol check"
+          ]
+        },
+        "supplemental_accident_insurance": {
+          "coverage": "$5,000",
+          "scope": "injuries during fitness activities; any fitness-related activity including outside the gym such as running, cycling, and sports",
+          "potential_relevance": "assistant suggested a cardiac event during exercise may be covered — worth checking with the gym; the 2024-04-28 cardiac event began with chest pain during exercise at the gym"
+        },
+        "wellness_coaching": {
+          "format": "monthly calls with certified health coaches",
+          "support": "coaches work with doctors on fitness plans and specialize in cardiac rehab programs",
+          "partner": "Regional Heart Center"
+        },
+        "wellness_credits": {
+          "status": "not applicable because user is self-employed; tied to employer health insurance program"
+        }
+      },
+      "options": {
+        "medical_freeze": {
+          "duration": "up to 6 months with doctor's note",
+          "benefits_maintained": [
+            "current rate",
+            "health screening benefits"
+          ],
+          "restart": "automatically restarts unless extended with updated documentation",
+          "backdating": "can be backdated to when medical issues started (November)",
+          "possible_credit": "three months could be credited back, approximately $300, applied to future months or refunded"
+        },
+        "rehabilitation_rate": {
+          "discount": "50% discount during medical recovery",
+          "monthly_rate": "$50 instead of $100",
+          "duration": "up to one year",
+          "qualification": "doctor's note stating user cannot exercise; cardiologist's 'light exercise only' recommendation qualifies",
+          "benefits_maintained": "all benefits remain active, including health screenings"
+        },
+        "family_upgrade": {
+          "plan": "Family Premium Plus",
+          "monthly_rate": "$130 total instead of $100 individual",
+          "cost_difference": "$30 more than individual",
+          "wife_coverage": "wife could be added and would receive same benefits, including accident insurance and wellness coaching"
+        }
+      },
+      "insurance_reimbursement": {
+        "possible_source": "private insurance plan may offer gym reimbursement",
+        "user_action": "to check with own insurer",
+        "gym_support": "provides monthly attendance reports for insurance"
+      },
+      "actions_and_status": {
+        "user_intent": "will obtain documentation",
+        "documentation_required": "doctor's note stating user cannot exercise",
+        "submission_method": "email or bring documentation in",
+        "current_status_as_of_2024-06-15": "membership still active and being charged; user plans to check with gym about possible accident coverage for the cardiac event"
+      }
+    },
+    "travel_insurance": {
+      "policy": {
+        "number": "TRP-2024-5578",
+        "purchased": "January 2024, when the cruise was booked",
+        "coverage_type": "standard (no Cancel for Any Reason coverage)",
+        "standard_coverage_note": "requires a covered reason such as medical; pre-existing condition exclusion may apply"
+      },
+      "trip": {
+        "description": "two-week Mediterranean cruise (Europe)",
+        "scheduled_departure": "2024-05-05",
+        "total_cost": "$12,000 for user and wife",
+        "status": "cancelled — neither user nor wife traveled"
+      },
+      "claim": {
+        "reason": "medical emergency — user's own cardiac event",
+        "event_date": "2024-04-28",
+        "timing": "one week before scheduled departure",
+        "status": "being filed as of 2024-06-15",
+        "review_time": "15–30 days; medical claims require thorough review",
+        "user_still_in_recovery": true
+      },
+      "documentation": {
+        "in_hand": [
+          "hospital discharge papers",
+          "something written by cardiologist (physician's statement)"
+        ],
+        "needed": [
+          "hospital admission records",
+          "physician's statement that travel was inadvisable",
+          "doctor's letter stating the cardiac event was a sudden and unexpected acute event",
+          "documentation of ongoing impact (doctor says travel may be possible next year)",
+          "documentation of lost income while self-employed"
+        ],
+        "advice_received": "submit everything together; keep all original documents; insurer will email updates"
+      },
+      "pre_existing_condition_concern": {
+        "risk": "claim may be reviewed/denied as pre-existing",
+        "insurer_review_criteria": "treatment, medications, and tests in the 180 days prior to the event; medical records review",
+        "factors_against_user": [
+          "cardiologist visits since November 2023",
+          "chest pain during exercise prompted cardiologist visit",
+          "EKG and stress test before the event showed irregularities"
+        ],
+        "factors_for_user": [
+          "no heart attack or diagnosis at the time; described as monitoring only",
+          "doctor said the event was a surprise; if sudden and unexpected, may qualify"
+        ],
+        "outcome": "not determined; denial not certain"
+      },
+      "wife_portion": {
+        "wife_healthy": true,
+        "basis": "cancellation covered as traveling companion because she stayed with user due to his condition",
+        "assessment": "should be straightforward; potentially at least half of the $12,000 may be covered"
+      },
+      "claim_history": {
+        "prior_travel_insurance": "purchased a few times on other trips",
+        "prior_claims": "one claim for lost luggage",
+        "note": "pattern of claims can affect coverage"
+      },
+      "cruise_line_credit": {
+        "type": "future cruise credit only",
+        "amount": "75% of trip value",
+        "expiry": "one year",
+        "user_use": "uncertain whether he can travel; doctor says maybe next year — worth documenting"
+      }
+    }
+  },
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "gym_membership_cancellation",
+      "memory": {
+        "session": {
+          "date": "2024-02-14",
+          "conversation_id": "gym_membership_cancellation",
+          "topic": "Gym membership cancellation inquiry"
+        },
+        "member": {
+          "identity": {
+            "member_number": "GF-8834521"
+          },
+          "profile": {
+            "employment": "self-employed",
+            "insurance": "buys own private insurance; to check whether private plan offers gym reimbursement",
+            "health": {
+              "medical_issue": "health issues preventing gym use",
+              "medical_issues_started": "November (before 2024-02-14)",
+              "cardiologist": "Dr. Patterson at Regional Heart Center",
+              "cardiologist_recommendation": "light exercise only"
+            }
+          },
+          "wife": {
+            "membership_plan": "basic"
+          }
+        },
+        "membership": {
+          "current_plan": {
+            "name": "Premium Plus",
+            "type": "individual",
+            "monthly_rate": "$100",
+            "includes_health_monitoring": true,
+            "status": "active; cancellation requested but not completed; user considering freeze or rehabilitation rate"
+          },
+          "usage": {
+            "check_ins": "no check-ins for 3 months"
+          },
+          "billing": {
+            "paid_through": "month end",
+            "decision_window": "two weeks from 2024-02-14",
+            "upcoming_screening": "one quarterly health screening next month (from 2024-02-14)"
+          }
+        },
+        "benefits": {
+          "health_screenings": {
+            "frequency": "quarterly",
+            "includes": [
+              "blood pressure",
+              "body composition",
+              "cholesterol check"
+            ]
+          },
+          "supplemental_accident_insurance": {
+            "coverage": "$5,000",
+            "scope": "injuries during fitness activities; any fitness-related activity including outside the gym such as running, cycling, and sports"
+          },
+          "wellness_coaching": {
+            "format": "monthly calls with certified health coaches",
+            "support": "coaches work with doctors on fitness plans and specialize in cardiac rehab programs",
+            "partner": "Regional Heart Center"
+          },
+          "wellness_credits": {
+            "status": "not applicable because user is self-employed; tied to employer health insurance program"
+          }
+        },
+        "options": {
+          "medical_freeze": {
+            "duration": "up to 6 months with doctor's note",
+            "benefits_maintained": [
+              "current rate",
+              "health screening benefits"
+            ],
+            "restart": "automatically restarts unless extended with updated documentation",
+            "backdating": "can be backdated to when medical issues started (November)",
+            "possible_credit": "three months could be credited back, approximately $300, applied to future months or refunded"
+          },
+          "rehabilitation_rate": {
+            "discount": "50% discount during medical recovery",
+            "monthly_rate": "$50 instead of $100",
+            "duration": "up to one year",
+            "qualification": "doctor's note stating user cannot exercise; cardiologist's 'light exercise only' recommendation qualifies",
+            "benefits_maintained": "all benefits remain active, including health screenings"
+          },
+          "family_upgrade": {
+            "plan": "Family Premium Plus",
+            "monthly_rate": "$130 total instead of $100 individual",
+            "cost_difference": "$30 more than individual",
+            "wife_coverage": "wife could be added and would receive same benefits, including accident insurance and wellness coaching"
+          }
+        },
+        "insurance_reimbursement": {
+          "possible_source": "private insurance plan may offer gym reimbursement",
+          "user_action": "to check with own insurer",
+          "gym_support": "provides monthly attendance reports for insurance"
+        },
+        "actions_and_status": {
+          "user_intent": "will obtain documentation",
+          "documentation_required": "doctor's note stating user cannot exercise",
+          "submission_method": "email or bring documentation in",
+          "current_status": "considering freeze or rehabilitation rate; membership not canceled"
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "gym_membership_cancellation"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "dental_appointment_scheduling",
+      "memory": {
+        "session": {
+          "current": {
+            "date": "2024-04-20",
+            "conversation_id": "dental_appointment_scheduling",
+            "topic": "Dental appointment scheduling for a crown"
+          },
+          "prior": [
+            {
+              "date": "2024-02-14",
+              "conversation_id": "gym_membership_cancellation",
+              "topic": "Gym membership cancellation inquiry"
+            }
+          ]
+        },
+        "member": {
+          "identity": {
+            "name": "Robert Chen",
+            "gym_member_number": "GF-8834521"
+          },
+          "profile": {
+            "employment": "self-employed",
+            "insurance": {
+              "private_health": "buys own private insurance; to check whether private plan offers gym reimbursement",
+              "dental": "covered through wife's employer plan Delta Dental Premier; possible active old COBRA dental plan also listed"
+            },
+            "health": {
+              "medical_issue": "heart condition; health issues preventing gym use",
+              "medical_issues_started": "November (before 2024-02-14)",
+              "cardiologist": "Dr. Patterson at Regional Heart Center",
+              "cardiologist_recommendation": "light exercise only",
+              "medications": {
+                "aspirin": "daily aspirin therapy, 81 mg"
+              },
+              "artificial_joints_or_valves": "none"
+            }
+          }
+        },
+        "dental": {
+          "appointment": {
+            "procedure": "crown",
+            "tooth": "upper left molar",
+            "date": "2024-05-02",
+            "day": "Thursday",
+            "time": "2:00 PM",
+            "status": "scheduled; requires cardiologist clearance letter before procedure; slot from a cancellation",
+            "temporary_crown": "same-day temporary crown",
+            "permanent_crown": "typically two weeks later"
+          },
+          "issue": {
+            "tooth": "upper left molar",
+            "event": "cracked last month (March 2024)",
+            "pain": "some sensitivity but manageable",
+            "medication": "ibuprofen when needed"
+          },
+          "cleaning": {
+            "last_visit": "six months ago (around October 2023) for a cleaning",
+            "status": "due for another cleaning; user wants crown done first",
+            "coverage": "preventive cleaning 100% covered, no deductible, under either dental plan"
+          },
+          "medical_clearance": {
+            "required": true,
+            "reason": "heart condition; anesthesia and stress considerations",
+            "provider": "Dr. Patterson, cardiologist",
+            "document": "cardiologist clearance letter",
+            "deadline": "before the procedure",
+            "user_action": "will try to obtain letter this week"
+          },
+          "bleeding_control": {
+            "aspirin": "daily 81 mg aspirin therapy",
+            "procedure_consideration": "may need to stop before procedure for bleeding control",
+            "user_action": "check with cardiologist"
+          },
+          "antibiotics": {
+            "status": "probably not needed",
+            "reason": "no artificial joints or valves; current guidelines only for high-risk patients",
+            "history": "old dentist always prescribed antibiotics; user reports antibiotics upset stomach"
+          },
+          "travel": {
+            "timing": "next month (May 2024)",
+            "considerations": "temporary crown may be in place during travel; avoid sticky foods; emergency cement provided; flying may cause mild temporary sensitivity",
+            "user_action": "will bring extra painkillers"
+          }
+        },
+        "dental_insurance": {
+          "primary": {
+            "company": "Delta Dental Premier",
+            "source": "wife's employer",
+            "member_id": "DD-445789321",
+            "card_available": true,
+            "status": "new since last dental visit; file needs update",
+            "coverage": {
+              "crown": "50% after deductible",
+              "deductible": "$100",
+              "deductible_status": "met",
+              "deductible_met_by": "wife's filling in January 2024 under wife's insurance; family deductible applies",
+              "preventive": "100% covered, no deductible"
+            }
+          },
+          "secondary": {
+            "plan": "old COBRA dental plan",
+            "status": "shows active through June 2024; user believed it ended December 2023 and stopped paying; possible grace period",
+            "user_action": "call COBRA to verify",
+            "potential_coverage": "may cover remaining 50% of crown; coordination could potentially cover 100%"
+          },
+          "coordination": {
+            "dual_coverage": true,
+            "note": "benefits can be coordinated between Delta Dental Premier and COBRA",
+            "crown_cost_estimate": "$1,200-$1,500"
+          }
+        },
+        "wife": {
+          "gym_membership_plan": "basic",
+          "dental": {
+            "filling": "had dental work/filling in January 2024 under her employer insurance; applied to family deductible"
+          }
+        },
+        "gym_membership": {
+          "current_plan": {
+            "name": "Premium Plus",
+            "type": "individual",
+            "monthly_rate": "$100",
+            "includes_health_monitoring": true,
+            "status": "active as of 2024-02-14; cancellation requested but not completed; user considering freeze or rehabilitation rate"
+          },
+          "usage": {
+            "check_ins": "no check-ins for 3 months"
+          },
+          "billing": {
+            "paid_through": "month end",
+            "decision_window": "two weeks from 2024-02-14",
+            "upcoming_screening": "one quarterly health screening next month (from 2024-02-14)"
+          },
+          "benefits": {
+            "health_screenings": {
+              "frequency": "quarterly",
+              "includes": [
+                "blood pressure",
+                "body composition",
+                "cholesterol check"
+              ]
+            },
+            "supplemental_accident_insurance": {
+              "coverage": "$5,000",
+              "scope": "injuries during fitness activities; any fitness-related activity including outside the gym such as running, cycling, and sports"
+            },
+            "wellness_coaching": {
+              "format": "monthly calls with certified health coaches",
+              "support": "coaches work with doctors on fitness plans and specialize in cardiac rehab programs",
+              "partner": "Regional Heart Center"
+            },
+            "wellness_credits": {
+              "status": "not applicable because user is self-employed; tied to employer health insurance program"
+            }
+          },
+          "options": {
+            "medical_freeze": {
+              "duration": "up to 6 months with doctor's note",
+              "benefits_maintained": [
+                "current rate",
+                "health screening benefits"
+              ],
+              "restart": "automatically restarts unless extended with updated documentation",
+              "backdating": "can be backdated to when medical issues started (November)",
+              "possible_credit": "three months could be credited back, approximately $300, applied to future months or refunded"
+            },
+            "rehabilitation_rate": {
+              "discount": "50% discount during medical recovery",
+              "monthly_rate": "$50 instead of $100",
+              "duration": "up to one year",
+              "qualification": "doctor's note stating user cannot exercise; cardiologist's 'light exercise only' recommendation qualifies",
+              "benefits_maintained": "all benefits remain active, including health screenings"
+            },
+            "family_upgrade": {
+              "plan": "Family Premium Plus",
+              "monthly_rate": "$130 total instead of $100 individual",
+              "cost_difference": "$30 more than individual",
+              "wife_coverage": "wife could be added and would receive same benefits, including accident insurance and wellness coaching"
+            }
+          },
+          "insurance_reimbursement": {
+            "possible_source": "private insurance plan may offer gym reimbursement",
+            "user_action": "to check with own insurer",
+            "gym_support": "provides monthly attendance reports for insurance"
+          },
+          "actions_and_status": {
+            "user_intent": "will obtain documentation",
+            "documentation_required": "doctor's note stating user cannot exercise",
+            "submission_method": "email or bring documentation in",
+            "current_status_as_of_2024-02-14": "considering freeze or rehabilitation rate; membership not canceled"
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "dental_appointment_scheduling"
+      }
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "travel_insurance_claim",
+      "memory": {
+        "session": {
+          "current": {
+            "date": "2024-06-15",
+            "conversation_id": "travel_insurance_claim",
+            "topic": "Travel insurance claim for cancelled Mediterranean cruise after cardiac event"
+          },
+          "prior": [
+            {
+              "date": "2024-02-14",
+              "conversation_id": "gym_membership_cancellation",
+              "topic": "Gym membership cancellation inquiry"
+            },
+            {
+              "date": "2024-04-20",
+              "conversation_id": "dental_appointment_scheduling",
+              "topic": "Dental appointment scheduling for a crown"
+            }
+          ]
+        },
+        "member": {
+          "identity": {
+            "name": "Robert Chen",
+            "gym_member_number": "GF-8834521"
+          },
+          "profile": {
+            "employment": "self-employed",
+            "insurance": {
+              "private_health": "buys own private insurance; to check whether private plan offers gym reimbursement",
+              "dental": "covered through wife's employer plan Delta Dental Premier; possible active old COBRA dental plan also listed",
+              "travel": "travel insurance policy TRP-2024-5578, purchased January 2024 when booking the cruise"
+            }
+          },
+          "health": {
+            "medical_issue": "heart condition; health issues preventing gym use",
+            "medical_issues_started": "November 2023 (before 2024-02-14)",
+            "cardiologist": "Dr. Patterson at Regional Heart Center",
+            "cardiologist_recommendation": "light exercise only",
+            "cardiologist_visits_origin": "began seeing cardiologist in November 2023 after chest pain during exercise at the gym; initially described as monitoring with no real diagnosis",
+            "cardiac_event": {
+              "date": "2024-04-28",
+              "description": "cardiac event; hospitalized; discharge papers available",
+              "recovery_status_as_of_2024-06-15": "getting better but still recovering",
+              "work_impact": "unable to work for weeks (self-employed, lost income)"
+            },
+            "diagnostic_tests_before_event": {
+              "types": [
+                "EKG",
+                "stress test"
+              ],
+              "results": "showed some irregularities",
+              "significance": "within 180 days prior to the cardiac event; potential basis for pre-existing condition review"
+            },
+            "physician_opinion": "cardiologist said the cardiac event was a surprise / unexpected; travel may be possible next year",
+            "medications": {
+              "aspirin": "daily aspirin therapy, 81 mg"
+            },
+            "artificial_joints_or_valves": "none"
+          },
+          "wife": {
+            "gym_membership_plan": "basic",
+            "health": "healthy",
+            "dental": {
+              "filling": "had dental work/filling in January 2024 under her employer insurance; applied to family deductible"
+            }
+          }
+        },
+        "dental": {
+          "appointment": {
+            "procedure": "crown",
+            "tooth": "upper left molar",
+            "date": "2024-05-02",
+            "day": "Thursday",
+            "time": "2:00 PM",
+            "status": "was scheduled (requires cardiologist clearance letter before procedure; slot from a cancellation); date has passed as of 2024-06-15, outcome not recorded — fell after the 2024-04-28 cardiac event",
+            "temporary_crown": "same-day temporary crown",
+            "permanent_crown": "typically two weeks later"
+          },
+          "issue": {
+            "tooth": "upper left molar",
+            "event": "cracked last month (March 2024)",
+            "pain": "some sensitivity but manageable",
+            "medication": "ibuprofen when needed"
+          },
+          "cleaning": {
+            "last_visit": "six months ago (around October 2023) for a cleaning",
+            "status": "due for another cleaning; user wants crown done first",
+            "coverage": "preventive cleaning 100% covered, no deductible, under either dental plan"
+          },
+          "medical_clearance": {
+            "required": true,
+            "reason": "heart condition; anesthesia and stress considerations",
+            "provider": "Dr. Patterson, cardiologist",
+            "document": "cardiologist clearance letter",
+            "deadline": "before the procedure",
+            "user_action": "was going to try to obtain letter the week of 2024-04-20 (not confirmed as completed)"
+          },
+          "bleeding_control": {
+            "aspirin": "daily 81 mg aspirin therapy",
+            "procedure_consideration": "may need to stop before procedure for bleeding control",
+            "user_action": "check with cardiologist"
+          },
+          "antibiotics": {
+            "status": "probably not needed",
+            "reason": "no artificial joints or valves; current guidelines only for high-risk patients",
+            "history": "old dentist always prescribed antibiotics; user reports antibiotics upset stomach"
+          },
+          "travel": {
+            "timing_original_plan": "next month (May 2024) — the May 5, 2024 Mediterranean cruise, which was later cancelled due to the cardiac event",
+            "considerations": "temporary crown may be in place during travel; avoid sticky foods; emergency cement provided; flying may cause mild temporary sensitivity",
+            "user_action": "will bring extra painkillers"
+          }
+        },
+        "dental_insurance": {
+          "primary": {
+            "company": "Delta Dental Premier",
+            "source": "wife's employer",
+            "member_id": "DD-445789321",
+            "card_available": true,
+            "status": "new since last dental visit; file needs update",
+            "coverage": {
+              "crown": "50% after deductible",
+              "deductible": "$100",
+              "deductible_status": "met",
+              "deductible_met_by": "wife's filling in January 2024 under wife's insurance; family deductible applies",
+              "preventive": "100% covered, no deductible"
+            }
+          },
+          "secondary": {
+            "plan": "old COBRA dental plan",
+            "status": "shows active through June 2024; user believed it ended December 2023 and stopped paying; possible grace period",
+            "user_action": "call COBRA to verify",
+            "potential_coverage": "may cover remaining 50% of crown; coordination could potentially cover 100%"
+          },
+          "coordination": {
+            "dual_coverage": true,
+            "note": "benefits can be coordinated between Delta Dental Premier and COBRA",
+            "crown_cost_estimate": "$1,200-$1,500"
+          }
+        },
+        "gym_membership": {
+          "current_plan": {
+            "name": "Premium Plus",
+            "type": "individual",
+            "monthly_rate": "$100",
+            "includes_health_monitoring": true,
+            "status": "user requested cancellation around 2024-02-14 but as of 2024-06-15 membership still appears active — gym continues to charge him; user says he 'actually cancelled' but thinks it is still active; freeze/rehabilitation-rate options were under consideration"
+          },
+          "usage": {
+            "check_ins": "no check-ins for 3 months as of 2024-02-14"
+          },
+          "billing": {
+            "paid_through": "month end",
+            "decision_window": "two weeks from 2024-02-14",
+            "upcoming_screening": "one quarterly health screening next month (from 2024-02-14)",
+            "ongoing_charges": "still being charged as of 2024-06-15"
+          },
+          "benefits": {
+            "health_screenings": {
+              "frequency": "quarterly",
+              "includes": [
+                "blood pressure",
+                "body composition",
+                "cholesterol check"
+              ]
+            },
+            "supplemental_accident_insurance": {
+              "coverage": "$5,000",
+              "scope": "injuries during fitness activities; any fitness-related activity including outside the gym such as running, cycling, and sports",
+              "potential_relevance": "assistant suggested a cardiac event during exercise may be covered — worth checking with the gym; the 2024-04-28 cardiac event began with chest pain during exercise at the gym"
+            },
+            "wellness_coaching": {
+              "format": "monthly calls with certified health coaches",
+              "support": "coaches work with doctors on fitness plans and specialize in cardiac rehab programs",
+              "partner": "Regional Heart Center"
+            },
+            "wellness_credits": {
+              "status": "not applicable because user is self-employed; tied to employer health insurance program"
+            }
+          },
+          "options": {
+            "medical_freeze": {
+              "duration": "up to 6 months with doctor's note",
+              "benefits_maintained": [
+                "current rate",
+                "health screening benefits"
+              ],
+              "restart": "automatically restarts unless extended with updated documentation",
+              "backdating": "can be backdated to when medical issues started (November)",
+              "possible_credit": "three months could be credited back, approximately $300, applied to future months or refunded"
+            },
+            "rehabilitation_rate": {
+              "discount": "50% discount during medical recovery",
+              "monthly_rate": "$50 instead of $100",
+              "duration": "up to one year",
+              "qualification": "doctor's note stating user cannot exercise; cardiologist's 'light exercise only' recommendation qualifies",
+              "benefits_maintained": "all benefits remain active, including health screenings"
+            },
+            "family_upgrade": {
+              "plan": "Family Premium Plus",
+              "monthly_rate": "$130 total instead of $100 individual",
+              "cost_difference": "$30 more than individual",
+              "wife_coverage": "wife could be added and would receive same benefits, including accident insurance and wellness coaching"
+            }
+          },
+          "insurance_reimbursement": {
+            "possible_source": "private insurance plan may offer gym reimbursement",
+            "user_action": "to check with own insurer",
+            "gym_support": "provides monthly attendance reports for insurance"
+          },
+          "actions_and_status": {
+            "user_intent": "will obtain documentation",
+            "documentation_required": "doctor's note stating user cannot exercise",
+            "submission_method": "email or bring documentation in",
+            "current_status_as_of_2024-06-15": "membership still active and being charged; user plans to check with gym about possible accident coverage for the cardiac event"
+          }
+        },
+        "travel_insurance": {
+          "policy": {
+            "number": "TRP-2024-5578",
+            "purchased": "January 2024, when the cruise was booked",
+            "coverage_type": "standard (no Cancel for Any Reason coverage)",
+            "standard_coverage_note": "requires a covered reason such as medical; pre-existing condition exclusion may apply"
+          },
+          "trip": {
+            "description": "two-week Mediterranean cruise (Europe)",
+            "scheduled_departure": "2024-05-05",
+            "total_cost": "$12,000 for user and wife",
+            "status": "cancelled — neither user nor wife traveled"
+          },
+          "claim": {
+            "reason": "medical emergency — user's own cardiac event",
+            "event_date": "2024-04-28",
+            "timing": "one week before scheduled departure",
+            "status": "being filed as of 2024-06-15",
+            "review_time": "15–30 days; medical claims require thorough review",
+            "user_still_in_recovery": true
+          },
+          "documentation": {
+            "in_hand": [
+              "hospital discharge papers",
+              "something written by cardiologist (physician's statement)"
+            ],
+            "needed": [
+              "hospital admission records",
+              "physician's statement that travel was inadvisable",
+              "doctor's letter stating the cardiac event was a sudden and unexpected acute event",
+              "documentation of ongoing impact (doctor says travel may be possible next year)",
+              "documentation of lost income while self-employed"
+            ],
+            "advice_received": "submit everything together; keep all original documents; insurer will email updates"
+          },
+          "pre_existing_condition_concern": {
+            "risk": "claim may be reviewed/denied as pre-existing",
+            "insurer_review_criteria": "treatment, medications, and tests in the 180 days prior to the event; medical records review",
+            "factors_against_user": [
+              "cardiologist visits since November 2023",
+              "chest pain during exercise prompted cardiologist visit",
+              "EKG and stress test before the event showed irregularities"
+            ],
+            "factors_for_user": [
+              "no heart attack or diagnosis at the time; described as monitoring only",
+              "doctor said the event was a surprise; if sudden and unexpected, may qualify"
+            ],
+            "outcome": "not determined; denial not certain"
+          },
+          "wife_portion": {
+            "wife_healthy": true,
+            "basis": "cancellation covered as traveling companion because she stayed with user due to his condition",
+            "assessment": "should be straightforward; potentially at least half of the $12,000 may be covered"
+          },
+          "claim_history": {
+            "prior_travel_insurance": "purchased a few times on other trips",
+            "prior_claims": "one claim for lost luggage",
+            "note": "pattern of claims can affect coverage"
+          },
+          "cruise_line_credit": {
+            "type": "future cruise credit only",
+            "amount": "75% of trip value",
+            "expiry": "one year",
+            "user_use": "uncertain whether he can travel; doctor says maybe next year — worth documenting"
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "travel_insurance_claim"
+      }
+    }
+  ]
+}

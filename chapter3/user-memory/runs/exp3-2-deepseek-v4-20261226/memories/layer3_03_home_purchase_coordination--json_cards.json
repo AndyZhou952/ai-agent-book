@@ -1,0 +1,1084 @@
+{
+  "test_id": "layer3_03_home_purchase_coordination",
+  "layer": "layer3",
+  "title": "Home Purchase Timeline - Loan, Insurance, and Moving Coordination",
+  "mode": "json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": {
+    "session": {
+      "current": {
+        "conversation_id": "moving_company_quote_003",
+        "timestamp": "2024-11-18 10:00:00",
+        "business": "Allied Van Lines",
+        "department": "Moving Services",
+        "agent": "Paul",
+        "call_duration": "40 minutes",
+        "event": "Moving company quote and booking call",
+        "participant": "Michael Chen"
+      },
+      "prior_sessions": [
+        {
+          "conversation_id": "mortgage_preapproval_001",
+          "timestamp": "2024-08-20 11:00:00",
+          "business": "Wells Fargo Home Mortgage",
+          "department": "Mortgage Lending",
+          "agent": "Jennifer",
+          "call_duration": "52 minutes",
+          "event": "Mortgage pre-approval call"
+        },
+        {
+          "conversation_id": "home_purchase_offer_002",
+          "timestamp": "2024-11-15 14:00:00",
+          "business": "Keller Williams Realty",
+          "department": "Real Estate Sales",
+          "agent": "Tom",
+          "call_duration": "45 minutes",
+          "event": "Home purchase offer coordination call",
+          "participants": {
+            "caller": "Michael Chen",
+            "buyer_agent": "Emma",
+            "listing_transaction_coordinator": "Tom (Keller Williams)"
+          }
+        }
+      ]
+    },
+    "clients": {
+      "relationship": "married couple; first-time homebuyers",
+      "michael_chen": {
+        "role": "husband",
+        "date_of_birth": "March 15, 1990",
+        "ssn": "543-22-8871",
+        "employment": "software engineer at TechCorp Solutions",
+        "employment_tenure": "four years next month as of 2024-08-20",
+        "base_salary": "$115,000",
+        "bonuses": "$15,000-$20,000 per year; two-year average usable for qualification",
+        "credit_score": 762,
+        "phone": "503-555-8823"
+      },
+      "lisa_chen": {
+        "role": "wife",
+        "date_of_birth": "July 8, 1991",
+        "ssn": "544-33-9982",
+        "employment": "marketing manager at Portland Marketing Group",
+        "employment_tenure": "just over two years as of 2024-08-20",
+        "annual_salary": "$85,000",
+        "credit_score": 758
+      },
+      "combined_income": "around $200,000 plus bonuses",
+      "residence": {
+        "address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon, 97210",
+        "type": "two-bedroom apartment",
+        "size": "about 1,100 square feet",
+        "floor": "fourth floor with elevator",
+        "duration": "3 years as of 2024-08-20",
+        "lease_expiration": "end of January 2025",
+        "lease_flexibility": "can go month-to-month if needed"
+      },
+      "debts": {
+        "car_loan": {
+          "balance": "about $15,000 remaining",
+          "monthly_payment": "$450 per month"
+        },
+        "student_loans": "none; paid off last year",
+        "credit_cards": "paid off monthly; maybe $2,000 balance at any time",
+        "auto_insurer": "Progressive"
+      },
+      "credit": {
+        "assessment": "excellent",
+        "michael_score": 762,
+        "lisa_score": 758
+      }
+    },
+    "mortgage_preapproval": {
+      "lender": "Wells Fargo Home Mortgage",
+      "department": "Mortgage Lending",
+      "loan_officer": "Jennifer",
+      "status": {
+        "result": "pre-approved",
+        "approved_amount_up_to": "$480,000",
+        "reference_number": "WF-PA-2024-778341",
+        "valid_for": "90 days",
+        "valid_until": "2024-11-20",
+        "extension": "available by calling",
+        "extension_need": "must be extended to remain valid through proposed 2024-12-20 closing; only 5 days remained as of 2024-11-15",
+        "action_required": "Michael to call Wells Fargo first thing Monday 2024-11-18 to request extension",
+        "extension_confirmation": "not confirmed in the 2024-11-18 Allied Van Lines call; prior action required on 2024-11-18",
+        "credit_pull_completed": true,
+        "letter_use": "can be shown to sellers by agent with offers",
+        "must_be_brought_to_offer_signing": true
+      },
+      "loan_options": {
+        "preferred_loan_type": "30-year fixed",
+        "rate_30yr_fixed_20pct_down": "6.875%",
+        "rate_30yr_fixed_15pct_down": "6.95%",
+        "pmi_at_15pct_down": "about $150 monthly",
+        "borrower_decision": "will put 20% down to avoid PMI",
+        "pmi_note": "avoided at 20% down"
+      },
+      "costs_and_fees": {
+        "prior_estimates_based_on_up_to_450000_home": {
+          "closing_costs": "typically 2-3% of purchase price; $9,000-$13,500 on a $450,000 home",
+          "origination_fee": "1% of loan amount, plus recording fees and prepaid taxes",
+          "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+          "appraisal": "$500-$600; buyer usually pays at time of appraisal",
+          "total_at_closing_with_20pct_down": "$90,000 down plus $10,000-$13,000 closing costs; approximately $100,000-$103,000 total"
+        },
+        "exact_closing_costs_timing": "provided three days before closing"
+      },
+      "guidance": {
+        "wire_transfer": "safest method; verify instructions by phone before sending; never wire without calling to verify",
+        "wire_fraud_risk": "real; always verify by phone",
+        "next_contact": "call Jennifer when a house is found or if an extension is needed"
+      }
+    },
+    "property_search": {
+      "prior_status": "searching; no property selected yet as of 2024-08-20",
+      "current_status": "offer on 5522 Oak Valley Drive accepted by sellers on 2024-11-16; buyers are under contract and planning toward a 2024-12-20 closing",
+      "target_price_range": "$400,000-$450,000",
+      "saved_down_payment": "$50,000",
+      "saved_down_payment_percent": "about 11-12% down before gift",
+      "potential_gift": "up to $30,000 from Michael's parents",
+      "gift_confirmed": "$30,000 gift confirmed by Michael on 2024-11-15; parents are ready to sign gift letter",
+      "gift_funds_rule": "acceptable with a gift letter; parents must sign stating it is a gift, not a loan",
+      "gift_letter_status": "required and parents ready to sign",
+      "target_down_payment": "20% to avoid PMI",
+      "gift_plus_savings_note": "would get almost 20% on a $400,000 home"
+    },
+    "subject_property": {
+      "address": "5522 Oak Valley Drive, Portland, Oregon, 97220",
+      "listed_price": "$425,000",
+      "property_age": "about 15 years old",
+      "description": "three-bedroom, two-story house with a garage",
+      "listing_status": "active with two other offers as of 2024-11-15; offer accepted on 2024-11-16",
+      "sellers": {
+        "motivation": "motivated; relocating for work; need to sell quickly",
+        "offer_review_time": "morning of 2024-11-16",
+        "buyer_notification": "by afternoon of 2024-11-16"
+      },
+      "included_items": [
+        "all appliances",
+        "shed",
+        "patio furniture (sellers mentioned leaving it)"
+      ],
+      "buyer_interest": "Michael and Lisa love the house; first home"
+    },
+    "property_offer": {
+      "status": {
+        "stage": "accepted by sellers on 2024-11-16; under contract as of 2024-11-18",
+        "signing_appointment": "2024-11-15 at 6:30 PM at Keller Williams; both Michael and Lisa must sign",
+        "submission": "after signing on 2024-11-15",
+        "seller_response": "accepted 2024-11-16",
+        "seller_response_expected_prior": "2024-11-16 afternoon after seller review that morning"
+      },
+      "offer_price": "$435,000",
+      "offer_above_asking": "$10,000 over $425,000 list price",
+      "offer_price_source": "recommended by buyer's agent Emma to be competitive",
+      "earnest_money": {
+        "amount": "$10,000",
+        "payable_to": "Keller Williams Trust Account",
+        "instrument": "check",
+        "bring_to_signing": true
+      },
+      "contingencies": {
+        "inspection": "10 days (stated as typical)",
+        "financing": "21 days",
+        "source": "Emma advised inspection and financing contingencies; standard protections"
+      },
+      "closing": {
+        "proposed_date": "2024-12-20",
+        "days_from_offer": "35 days",
+        "typical_timeline": "30-45 days",
+        "rationale": "flexible/faster closing may strengthen offer; sellers motivated",
+        "holiday_note": "closing is right before Christmas; not ideal timing but may make offer stronger",
+        "current_timing": "bank stated December 20; closing could still change per Michael on 2024-11-18"
+      },
+      "down_payment": {
+        "percent": "20%",
+        "amount": "$87,000 on $435,000",
+        "pmi_avoidance": "20% down avoids PMI",
+        "funding_sources_stated": "$50,000 saved plus $30,000 parental gift"
+      },
+      "strengths": [
+        "$10,000 over asking",
+        "solid Wells Fargo pre-approval",
+        "flexible closing timing",
+        "20% down payment avoiding PMI",
+        "$10,000 earnest money"
+      ],
+      "signing_checklist": [
+        "Wells Fargo pre-approval letter",
+        "$10,000 earnest money check payable to Keller Williams Trust Account",
+        "both Michael and Lisa present to sign"
+      ],
+      "counteroffer_expectations": "sellers may counter with fewer contingency days or quicker closing; buyers advised they could be flexible on timing"
+    },
+    "moving_services": {
+      "provider": "Allied Van Lines",
+      "department": "Moving Services",
+      "agent": "Paul",
+      "booking_status": {
+        "status": "booked, contingent on closing",
+        "confirmation_number": "ALV-122124",
+        "booked_on": "2024-11-18",
+        "offer_accepted_date": "2024-11-16",
+        "note": "Michael called two days after offer acceptance; Paul noted he called quickly"
+      },
+      "move_schedule": {
+        "date": "2024-12-21 (Saturday)",
+        "crew_arrival": "noon",
+        "estimated_completion": "by 5 PM",
+        "estimated_duration": "4-5 hours total",
+        "confirmation_call": "Allied Van Lines will call on 2024-12-19 to confirm everything is on track",
+        "contingency": "move is contingent on closing; if closing is delayed, call Allied Van Lines immediately"
+      },
+      "locations": {
+        "origin": {
+          "address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon, 97210",
+          "type": "two-bedroom apartment",
+          "size": "about 1,100 square feet",
+          "access": "fourth floor with elevator"
+        },
+        "destination": {
+          "address": "5522 Oak Valley Drive, Portland, Oregon, 97220",
+          "type": "three-bedroom, two-story house with garage",
+          "piano_location": "living room on the main floor; no stairs for piano"
+        },
+        "distance": "about 12 miles, both in Portland"
+      },
+      "crew_and_pricing": {
+        "crew": "3-man crew and truck",
+        "hourly_rate": "$180 per hour",
+        "estimated_base_labor": "about $720-$900 for 4-5 hours; quoted roughly $900",
+        "moving_kit": "$149 for a two-bedroom kit including 30 boxes of various sizes",
+        "piano_fee": "$200 for upright piano moving; includes special equipment and expertise",
+        "stair_fee_note": "stairs at destination would be extra, but piano is staying on the main floor",
+        "estimated_total": "approximately $1,250, including labor, moving kit, and piano fee",
+        "variability": "could be less if faster or more if it takes longer",
+        "time_factors": [
+          "heavy items",
+          "lots of stairs",
+          "difficult parking",
+          "unorganized packing"
+        ],
+        "specialty_items": {
+          "upright_piano": "old and heavy; requires special equipment and expertise; add $200; no stairs at destination",
+          "65-inch TV": "Allied will pack specially; included in the hourly rate"
+        }
+      },
+      "payment": {
+        "deposit": "$300 deposit required to hold the date",
+        "deposit_payment_status": "not explicitly confirmed in the call; booking confirmation ALV-122124 was issued",
+        "balance_due": "day of the move, after completion",
+        "accepted_payment_methods": "all major credit cards accepted",
+        "cancellation_or_postponement": "last-minute postponement would lose the deposit unless weather-related"
+      },
+      "packing": {
+        "packing_choice": "Michael and Lisa will pack themselves",
+        "boxes_delivery": "Allied can deliver boxes on 2024-11-25, after Thanksgiving",
+        "moving_kit": "$149 kit for a two-bedroom includes 30 boxes of various sizes",
+        "packing_supplies": "Allied sells bubble wrap and moving kits; towels and linens can also be used for padding",
+        "packing_tips": [
+          "label everything with room and contents",
+          "pack heavy items in small boxes",
+          "pack a little each day",
+          "use lots of padding for fragile items"
+        ]
+      },
+      "services_included": {
+        "furniture_disassembly": "yes; bed frames and similar items; keep all hardware in labeled bags",
+        "special_packing": "65-inch TV packed specially, included in hourly rate"
+      },
+      "insurance": {
+        "basic_coverage": "60 cents per pound",
+        "additional_coverage": "available",
+        "guidance": "check whether homeowner's or renter's insurance covers moving; basic coverage is low"
+      },
+      "logistics": {
+        "presence_at_locations": "one person at each location is ideal to supervise loading and receiving",
+        "assigned_roles": "Lisa at the apartment; Michael at the new house",
+        "preparation": "make sure pathways are clear at both locations",
+        "weather_delay_notice": "Allied usually gives 48-hour notice for weather delays; less notice for closing delays"
+      }
+    },
+    "closing_process_and_guidance": {
+      "preapproval_step": "completed; credit pulled and reference issued; extension required before 2024-11-20",
+      "after_house_found": "offer accepted 2024-11-16; proceed through full underwriting",
+      "underwriting_to_closing_timeline": "typically 30-45 days from accepted offer to closing",
+      "final_approval_documents": [
+        "recent pay stubs",
+        "two years tax returns",
+        "two months bank statements",
+        "purchase agreement"
+      ],
+      "document_status": "not yet gathered as of 2024-08-20; advised to get them ready",
+      "appraisal_process": "ordered after offer is accepted; buyer pays; $500-$600 estimated",
+      "appraisal_contingency": "important; agent should include appropriate contingencies",
+      "low_appraisal_handling": "negotiate with seller or bring more cash to closing",
+      "title_search": "handled by title company; identifies liens or issues",
+      "homeowners_insurance": {
+        "prior_guidance": "required before closing and proof needed at closing; Wells Fargo must be listed as mortgagee; shop as soon as offer is accepted",
+        "current_status": "not yet shopped as of 2024-11-18",
+        "proof_deadline": "usually a week before closing, so by 2024-12-13",
+        "advice": "start shopping immediately; get quotes from multiple companies",
+        "recommended_companies": [
+          "State Farm",
+          "Allstate",
+          "Liberty Mutual"
+        ],
+        "bundling_note": "bundle with auto insurance for discounts; Michael and Lisa have their cars with Progressive, so check whether Progressive also offers homeowner's insurance",
+        "estimated_annual_cost": "$1,200-$1,800 for a $435,000 home"
+      },
+      "home_inspection": {
+        "contingency_days": 10,
+        "timing": "schedule immediately; good inspectors book up fast",
+        "cost": "$400-$500 for a home this size",
+        "coverage": "roof, foundation, plumbing, electrical, HVAC, appliances",
+        "inspector_recommendations": "Tom to provide three names at 2024-11-15 signing",
+        "if_problems_found": "negotiate repairs or credits with seller",
+        "major_issues": "inspection contingency allows buyer to walk away if needed"
+      },
+      "final_walkthrough": {
+        "timing": "usually the day before closing",
+        "check": [
+          "agreed repairs are done",
+          "nothing is damaged",
+          "included items are present"
+        ]
+      },
+      "movers": "booked with Allied Van Lines for 2024-12-21; confirmation ALV-122124; move is contingent on closing",
+      "utilities": "call utilities a week before closing to schedule transfer for closing day",
+      "address_changes": "mail forwarding and update address everywhere",
+      "checklist": "Tom will provide a checklist"
+    },
+    "retained_context": {
+      "october_find_scenario": "prior guidance noted that an October find would close November or December and holidays can slow a December closing",
+      "note": "All prior facts are retained, with updates: property offer was accepted on 2024-11-16, closing is planned for 2024-12-20, and Allied Van Lines moving service was booked for 2024-12-21 with confirmation ALV-122124."
+    }
+  },
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "mortgage_preapproval_001",
+      "memory": {
+        "session": {
+          "conversation_id": "mortgage_preapproval_001",
+          "timestamp": "2024-08-20 11:00:00",
+          "business": "Wells Fargo Home Mortgage",
+          "department": "Mortgage Lending",
+          "agent": "Jennifer",
+          "call_duration": "52 minutes",
+          "event": "Mortgage pre-approval call"
+        },
+        "mortgage_preapproval": {
+          "status": {
+            "result": "pre-approved",
+            "approved_amount_up_to": "$480,000",
+            "reference_number": "WF-PA-2024-778341",
+            "valid_for": "90 days",
+            "valid_until": "2024-11-20",
+            "extension": "available by calling",
+            "credit_pull_completed": true,
+            "letter_use": "can be shown to sellers by agent with offers"
+          },
+          "borrowers": {
+            "relationship": "married couple; first-time homebuyers",
+            "michael_chen": {
+              "role": "husband",
+              "date_of_birth": "March 15, 1990",
+              "ssn": "543-22-8871",
+              "employment": "software engineer at TechCorp Solutions",
+              "employment_tenure": "four years next month as of 2024-08-20",
+              "base_salary": "$115,000",
+              "bonuses": "$15,000-$20,000 per year; two-year average usable for qualification",
+              "credit_score": 762
+            },
+            "lisa_chen": {
+              "role": "wife",
+              "date_of_birth": "July 8, 1991",
+              "ssn": "544-33-9982",
+              "employment": "marketing manager at Portland Marketing Group",
+              "employment_tenure": "just over two years",
+              "annual_salary": "$85,000",
+              "credit_score": 758
+            },
+            "combined_income": "around $200,000 plus bonuses",
+            "residence": {
+              "address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon, 97210",
+              "duration": "3 years",
+              "lease_expiration": "January (upcoming)"
+            }
+          },
+          "property_search": {
+            "target_price_range": "$400,000-$450,000",
+            "property_status": "searching; no property selected yet",
+            "saved_down_payment": "$50,000",
+            "saved_down_payment_percent": "about 11-12% down",
+            "potential_gift": "up to $30,000 from Michael's parents, possible",
+            "gift_funds_rule": "acceptable with a gift letter",
+            "target_down_payment": "20% to avoid PMI",
+            "gift_plus_savings_note": "would get almost 20% on a $400,000 home"
+          },
+          "debts": {
+            "car_loan": {
+              "balance": "about $15,000 remaining",
+              "monthly_payment": "$450 per month"
+            },
+            "student_loans": "none; paid off last year",
+            "credit_cards": "paid off monthly; maybe $2,000 balance at any time"
+          },
+          "credit": {
+            "michael_score": 762,
+            "lisa_score": 758,
+            "assessment": "excellent"
+          },
+          "loan_options": {
+            "preferred_loan_type": "30-year fixed",
+            "rate_30yr_fixed_20pct_down": "6.875%",
+            "rate_30yr_fixed_15pct_down": "6.95%",
+            "pmi_at_15pct_down": "about $150 monthly",
+            "borrower_decision": "will try for 20% down",
+            "pmi_note": "avoided at 20% down"
+          },
+          "costs_and_fees": {
+            "closing_costs": "typically 2-3% of purchase price; $9,000-$13,500 on a $450,000 home",
+            "origination_fee": "1% of loan amount, plus recording fees and prepaid taxes",
+            "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+            "appraisal": "$500-$600; buyer usually pays at time of appraisal",
+            "total_at_closing_with_20pct_down": "$90,000 down plus $10,000-$13,000 closing costs; approximately $100,000-$103,000 total",
+            "exact_closing_costs_timing": "provided three days before closing"
+          },
+          "process": {
+            "preapproval_step": "completed; credit pulled and reference issued",
+            "after_house_found": "make offer with pre-approval letter, then full underwriting",
+            "underwriting_to_closing_timeline": "typically 30-45 days from accepted offer to closing",
+            "october_find_scenario": "would close November or December; holidays can slow December closing",
+            "final_approval_documents": [
+              "recent pay stubs",
+              "two years tax returns",
+              "two months bank statements",
+              "purchase agreement"
+            ],
+            "document_status": "not yet gathered; advised to get them ready",
+            "appraisal_process": "ordered after offer is accepted; buyer pays",
+            "homeowners_insurance": "required before closing and proof needed at closing; Wells Fargo must be listed as mortgagee; shop as soon as offer is accepted",
+            "title_search": "handled by title company; identifies liens or issues",
+            "appraisal_contingency": "important; agent should include appropriate contingencies",
+            "low_appraisal_handling": "negotiate with seller or bring more cash to closing"
+          },
+          "guidance": {
+            "wire_transfer": "safest method; verify instructions by phone before sending; never wire without calling to verify",
+            "wire_fraud_risk": "real; always verify by phone",
+            "next_contact": "call Jennifer when a house is found or if an extension is needed"
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "mortgage_preapproval_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "home_purchase_offer_002",
+      "memory": {
+        "session": {
+          "conversation_id": "home_purchase_offer_002",
+          "timestamp": "2024-11-15 14:00:00",
+          "business": "Keller Williams Realty",
+          "department": "Real Estate Sales",
+          "agent": "Tom",
+          "call_duration": "45 minutes",
+          "event": "Home purchase offer coordination call",
+          "participants": {
+            "caller": "Michael Chen",
+            "buyer_agent": "Emma",
+            "listing_transaction_coordinator": "Tom (Keller Williams)"
+          }
+        },
+        "clients": {
+          "relationship": "married couple; first-time homebuyers",
+          "michael_chen": {
+            "role": "husband",
+            "date_of_birth": "March 15, 1990",
+            "ssn": "543-22-8871",
+            "employment": "software engineer at TechCorp Solutions",
+            "employment_tenure": "four years next month as of 2024-08-20",
+            "base_salary": "$115,000",
+            "bonuses": "$15,000-$20,000 per year; two-year average usable for qualification",
+            "credit_score": 762
+          },
+          "lisa_chen": {
+            "role": "wife",
+            "date_of_birth": "July 8, 1991",
+            "ssn": "544-33-9982",
+            "employment": "marketing manager at Portland Marketing Group",
+            "employment_tenure": "just over two years as of 2024-08-20",
+            "annual_salary": "$85,000",
+            "credit_score": 758
+          },
+          "combined_income": "around $200,000 plus bonuses",
+          "residence": {
+            "address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon, 97210",
+            "duration": "3 years as of 2024-08-20",
+            "lease_expiration": "end of January 2025",
+            "lease_flexibility": "can go month-to-month if needed"
+          },
+          "debts": {
+            "car_loan": {
+              "balance": "about $15,000 remaining",
+              "monthly_payment": "$450 per month"
+            },
+            "student_loans": "none; paid off last year",
+            "credit_cards": "paid off monthly; maybe $2,000 balance at any time"
+          },
+          "credit": {
+            "assessment": "excellent",
+            "michael_score": 762,
+            "lisa_score": 758
+          }
+        },
+        "mortgage_preapproval": {
+          "lender": "Wells Fargo Home Mortgage",
+          "department": "Mortgage Lending",
+          "loan_officer": "Jennifer",
+          "status": {
+            "result": "pre-approved",
+            "approved_amount_up_to": "$480,000",
+            "reference_number": "WF-PA-2024-778341",
+            "valid_for": "90 days",
+            "valid_until": "2024-11-20",
+            "extension": "available by calling",
+            "extension_need": "must be extended to remain valid through proposed 2024-12-20 closing; only 5 days remained as of 2024-11-15",
+            "action_required": "Michael to call Wells Fargo first thing Monday 2024-11-18 to request extension",
+            "credit_pull_completed": true,
+            "letter_use": "can be shown to sellers by agent with offers",
+            "must_be_brought_to_offer_signing": true
+          },
+          "loan_options": {
+            "preferred_loan_type": "30-year fixed",
+            "rate_30yr_fixed_20pct_down": "6.875%",
+            "rate_30yr_fixed_15pct_down": "6.95%",
+            "pmi_at_15pct_down": "about $150 monthly",
+            "borrower_decision": "will put 20% down to avoid PMI",
+            "pmi_note": "avoided at 20% down"
+          },
+          "costs_and_fees": {
+            "prior_estimates_based_on_up_to_450000_home": {
+              "closing_costs": "typically 2-3% of purchase price; $9,000-$13,500 on a $450,000 home",
+              "origination_fee": "1% of loan amount, plus recording fees and prepaid taxes",
+              "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+              "appraisal": "$500-$600; buyer usually pays at time of appraisal",
+              "total_at_closing_with_20pct_down": "$90,000 down plus $10,000-$13,000 closing costs; approximately $100,000-$103,000 total"
+            },
+            "exact_closing_costs_timing": "provided three days before closing"
+          },
+          "guidance": {
+            "wire_transfer": "safest method; verify instructions by phone before sending; never wire without calling to verify",
+            "wire_fraud_risk": "real; always verify by phone",
+            "next_contact": "call Jennifer when a house is found or if an extension is needed"
+          }
+        },
+        "property_search": {
+          "prior_status": "searching; no property selected yet as of 2024-08-20",
+          "current_status": "offer being prepared on 5522 Oak Valley Drive as of 2024-11-15",
+          "target_price_range": "$400,000-$450,000",
+          "saved_down_payment": "$50,000",
+          "saved_down_payment_percent": "about 11-12% down before gift",
+          "potential_gift": "up to $30,000 from Michael's parents",
+          "gift_confirmed": "$30,000 gift confirmed by Michael on 2024-11-15; parents are ready to sign gift letter",
+          "gift_funds_rule": "acceptable with a gift letter; parents must sign stating it is a gift, not a loan",
+          "gift_letter_status": "required and parents ready to sign",
+          "target_down_payment": "20% to avoid PMI",
+          "gift_plus_savings_note": "would get almost 20% on a $400,000 home"
+        },
+        "subject_property": {
+          "address": "5522 Oak Valley Drive",
+          "listed_price": "$425,000",
+          "property_age": "about 15 years old",
+          "listing_status": "active; two other offers already received as of 2024-11-15",
+          "sellers": {
+            "motivation": "motivated; relocating for work; need to sell quickly",
+            "offer_review_time": "morning of 2024-11-16",
+            "buyer_notification": "by afternoon of 2024-11-16"
+          },
+          "included_items": [
+            "all appliances",
+            "shed",
+            "patio furniture (sellers mentioned leaving it)"
+          ],
+          "buyer_interest": "Michael and Lisa love the house; first home"
+        },
+        "property_offer": {
+          "status": {
+            "stage": "being prepared; not yet signed/submitted as of 2024-11-15 14:00",
+            "signing_appointment": "2024-11-15 at 6:30 PM at Keller Williams; both Michael and Lisa must sign",
+            "submission": "after signing on 2024-11-15",
+            "seller_response_expected": "2024-11-16 afternoon after seller review that morning"
+          },
+          "offer_price": "$435,000",
+          "offer_above_asking": "$10,000 over $425,000 list price",
+          "offer_price_source": "recommended by buyer's agent Emma to be competitive",
+          "earnest_money": {
+            "amount": "$10,000",
+            "payable_to": "Keller Williams Trust Account",
+            "instrument": "check",
+            "bring_to_signing": true
+          },
+          "contingencies": {
+            "inspection": "10 days (stated as typical)",
+            "financing": "21 days",
+            "source": "Emma advised inspection and financing contingencies; standard protections"
+          },
+          "closing": {
+            "proposed_date": "2024-12-20",
+            "days_from_offer": "35 days",
+            "typical_timeline": "30-45 days",
+            "rationale": "flexible/faster closing may strengthen offer; sellers motivated",
+            "holiday_note": "closing is right before Christmas; not ideal timing but may make offer stronger"
+          },
+          "down_payment": {
+            "percent": "20%",
+            "amount": "$87,000 on $435,000",
+            "pmi_avoidance": "20% down avoids PMI",
+            "funding_sources_stated": "$50,000 saved plus $30,000 parental gift"
+          },
+          "strengths": [
+            "$10,000 over asking",
+            "solid Wells Fargo pre-approval",
+            "flexible closing timing",
+            "20% down payment avoiding PMI",
+            "$10,000 earnest money"
+          ],
+          "signing_checklist": [
+            "Wells Fargo pre-approval letter",
+            "$10,000 earnest money check payable to Keller Williams Trust Account",
+            "both Michael and Lisa present to sign"
+          ],
+          "counteroffer_expectations": "sellers may counter with fewer contingency days or quicker closing; buyers advised they could be flexible on timing"
+        },
+        "closing_process_and_guidance": {
+          "preapproval_step": "completed; credit pulled and reference issued; extension required before 2024-11-20",
+          "after_house_found": "make offer with pre-approval letter, then full underwriting",
+          "underwriting_to_closing_timeline": "typically 30-45 days from accepted offer to closing",
+          "final_approval_documents": [
+            "recent pay stubs",
+            "two years tax returns",
+            "two months bank statements",
+            "purchase agreement"
+          ],
+          "document_status": "not yet gathered as of 2024-08-20; advised to get them ready",
+          "appraisal_process": "ordered after offer is accepted; buyer pays; $500-$600 estimated",
+          "appraisal_contingency": "important; agent should include appropriate contingencies",
+          "low_appraisal_handling": "negotiate with seller or bring more cash to closing",
+          "title_search": "handled by title company; identifies liens or issues",
+          "homeowners_insurance": {
+            "prior_guidance": "required before closing and proof needed at closing; Wells Fargo must be listed as mortgagee; shop as soon as offer is accepted",
+            "current_status": "not yet shopped as of 2024-11-15",
+            "advice": "wait until offer accepted, then move quickly; needed for closing",
+            "estimated_annual_cost": "$1,200-$1,800 for a $435,000 home"
+          },
+          "home_inspection": {
+            "contingency_days": 10,
+            "timing": "schedule immediately if offer accepted; good inspectors book up fast",
+            "cost": "$400-$500 for a home this size",
+            "coverage": "roof, foundation, plumbing, electrical, HVAC, appliances",
+            "inspector_recommendations": "Tom to provide three names at 2024-11-15 signing",
+            "if_problems_found": "negotiate repairs or credits with seller",
+            "major_issues": "inspection contingency allows buyer to walk away if needed"
+          },
+          "final_walkthrough": {
+            "timing": "usually the day before closing",
+            "check": [
+              "agreed repairs are done",
+              "nothing is damaged",
+              "included items are present"
+            ]
+          },
+          "movers": "book as soon as offer accepted; December is busy season and moving during holidays will be chaotic",
+          "utilities": "call utilities a week before closing to schedule transfer for closing day",
+          "address_changes": "mail forwarding and update address everywhere",
+          "checklist": "Tom will provide a checklist"
+        },
+        "retained_context": {
+          "prior_session": {
+            "conversation_id": "mortgage_preapproval_001",
+            "timestamp": "2024-08-20 11:00:00",
+            "business": "Wells Fargo Home Mortgage",
+            "department": "Mortgage Lending",
+            "agent": "Jennifer",
+            "call_duration": "52 minutes",
+            "event": "Mortgage pre-approval call"
+          },
+          "october_find_scenario": "prior guidance noted that an October find would close November or December and holidays can slow a December closing",
+          "note": "All prior facts are retained except property_search status has been updated to reflect the current offer on 5522 Oak Valley Drive."
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "home_purchase_offer_002"
+      }
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "moving_company_quote_003",
+      "memory": {
+        "session": {
+          "current": {
+            "conversation_id": "moving_company_quote_003",
+            "timestamp": "2024-11-18 10:00:00",
+            "business": "Allied Van Lines",
+            "department": "Moving Services",
+            "agent": "Paul",
+            "call_duration": "40 minutes",
+            "event": "Moving company quote and booking call",
+            "participant": "Michael Chen"
+          },
+          "prior_sessions": [
+            {
+              "conversation_id": "mortgage_preapproval_001",
+              "timestamp": "2024-08-20 11:00:00",
+              "business": "Wells Fargo Home Mortgage",
+              "department": "Mortgage Lending",
+              "agent": "Jennifer",
+              "call_duration": "52 minutes",
+              "event": "Mortgage pre-approval call"
+            },
+            {
+              "conversation_id": "home_purchase_offer_002",
+              "timestamp": "2024-11-15 14:00:00",
+              "business": "Keller Williams Realty",
+              "department": "Real Estate Sales",
+              "agent": "Tom",
+              "call_duration": "45 minutes",
+              "event": "Home purchase offer coordination call",
+              "participants": {
+                "caller": "Michael Chen",
+                "buyer_agent": "Emma",
+                "listing_transaction_coordinator": "Tom (Keller Williams)"
+              }
+            }
+          ]
+        },
+        "clients": {
+          "relationship": "married couple; first-time homebuyers",
+          "michael_chen": {
+            "role": "husband",
+            "date_of_birth": "March 15, 1990",
+            "ssn": "543-22-8871",
+            "employment": "software engineer at TechCorp Solutions",
+            "employment_tenure": "four years next month as of 2024-08-20",
+            "base_salary": "$115,000",
+            "bonuses": "$15,000-$20,000 per year; two-year average usable for qualification",
+            "credit_score": 762,
+            "phone": "503-555-8823"
+          },
+          "lisa_chen": {
+            "role": "wife",
+            "date_of_birth": "July 8, 1991",
+            "ssn": "544-33-9982",
+            "employment": "marketing manager at Portland Marketing Group",
+            "employment_tenure": "just over two years as of 2024-08-20",
+            "annual_salary": "$85,000",
+            "credit_score": 758
+          },
+          "combined_income": "around $200,000 plus bonuses",
+          "residence": {
+            "address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon, 97210",
+            "type": "two-bedroom apartment",
+            "size": "about 1,100 square feet",
+            "floor": "fourth floor with elevator",
+            "duration": "3 years as of 2024-08-20",
+            "lease_expiration": "end of January 2025",
+            "lease_flexibility": "can go month-to-month if needed"
+          },
+          "debts": {
+            "car_loan": {
+              "balance": "about $15,000 remaining",
+              "monthly_payment": "$450 per month"
+            },
+            "student_loans": "none; paid off last year",
+            "credit_cards": "paid off monthly; maybe $2,000 balance at any time",
+            "auto_insurer": "Progressive"
+          },
+          "credit": {
+            "assessment": "excellent",
+            "michael_score": 762,
+            "lisa_score": 758
+          }
+        },
+        "mortgage_preapproval": {
+          "lender": "Wells Fargo Home Mortgage",
+          "department": "Mortgage Lending",
+          "loan_officer": "Jennifer",
+          "status": {
+            "result": "pre-approved",
+            "approved_amount_up_to": "$480,000",
+            "reference_number": "WF-PA-2024-778341",
+            "valid_for": "90 days",
+            "valid_until": "2024-11-20",
+            "extension": "available by calling",
+            "extension_need": "must be extended to remain valid through proposed 2024-12-20 closing; only 5 days remained as of 2024-11-15",
+            "action_required": "Michael to call Wells Fargo first thing Monday 2024-11-18 to request extension",
+            "extension_confirmation": "not confirmed in the 2024-11-18 Allied Van Lines call; prior action required on 2024-11-18",
+            "credit_pull_completed": true,
+            "letter_use": "can be shown to sellers by agent with offers",
+            "must_be_brought_to_offer_signing": true
+          },
+          "loan_options": {
+            "preferred_loan_type": "30-year fixed",
+            "rate_30yr_fixed_20pct_down": "6.875%",
+            "rate_30yr_fixed_15pct_down": "6.95%",
+            "pmi_at_15pct_down": "about $150 monthly",
+            "borrower_decision": "will put 20% down to avoid PMI",
+            "pmi_note": "avoided at 20% down"
+          },
+          "costs_and_fees": {
+            "prior_estimates_based_on_up_to_450000_home": {
+              "closing_costs": "typically 2-3% of purchase price; $9,000-$13,500 on a $450,000 home",
+              "origination_fee": "1% of loan amount, plus recording fees and prepaid taxes",
+              "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+              "appraisal": "$500-$600; buyer usually pays at time of appraisal",
+              "total_at_closing_with_20pct_down": "$90,000 down plus $10,000-$13,000 closing costs; approximately $100,000-$103,000 total"
+            },
+            "exact_closing_costs_timing": "provided three days before closing"
+          },
+          "guidance": {
+            "wire_transfer": "safest method; verify instructions by phone before sending; never wire without calling to verify",
+            "wire_fraud_risk": "real; always verify by phone",
+            "next_contact": "call Jennifer when a house is found or if an extension is needed"
+          }
+        },
+        "property_search": {
+          "prior_status": "searching; no property selected yet as of 2024-08-20",
+          "current_status": "offer on 5522 Oak Valley Drive accepted by sellers on 2024-11-16; buyers are under contract and planning toward a 2024-12-20 closing",
+          "target_price_range": "$400,000-$450,000",
+          "saved_down_payment": "$50,000",
+          "saved_down_payment_percent": "about 11-12% down before gift",
+          "potential_gift": "up to $30,000 from Michael's parents",
+          "gift_confirmed": "$30,000 gift confirmed by Michael on 2024-11-15; parents are ready to sign gift letter",
+          "gift_funds_rule": "acceptable with a gift letter; parents must sign stating it is a gift, not a loan",
+          "gift_letter_status": "required and parents ready to sign",
+          "target_down_payment": "20% to avoid PMI",
+          "gift_plus_savings_note": "would get almost 20% on a $400,000 home"
+        },
+        "subject_property": {
+          "address": "5522 Oak Valley Drive, Portland, Oregon, 97220",
+          "listed_price": "$425,000",
+          "property_age": "about 15 years old",
+          "description": "three-bedroom, two-story house with a garage",
+          "listing_status": "active with two other offers as of 2024-11-15; offer accepted on 2024-11-16",
+          "sellers": {
+            "motivation": "motivated; relocating for work; need to sell quickly",
+            "offer_review_time": "morning of 2024-11-16",
+            "buyer_notification": "by afternoon of 2024-11-16"
+          },
+          "included_items": [
+            "all appliances",
+            "shed",
+            "patio furniture (sellers mentioned leaving it)"
+          ],
+          "buyer_interest": "Michael and Lisa love the house; first home"
+        },
+        "property_offer": {
+          "status": {
+            "stage": "accepted by sellers on 2024-11-16; under contract as of 2024-11-18",
+            "signing_appointment": "2024-11-15 at 6:30 PM at Keller Williams; both Michael and Lisa must sign",
+            "submission": "after signing on 2024-11-15",
+            "seller_response": "accepted 2024-11-16",
+            "seller_response_expected_prior": "2024-11-16 afternoon after seller review that morning"
+          },
+          "offer_price": "$435,000",
+          "offer_above_asking": "$10,000 over $425,000 list price",
+          "offer_price_source": "recommended by buyer's agent Emma to be competitive",
+          "earnest_money": {
+            "amount": "$10,000",
+            "payable_to": "Keller Williams Trust Account",
+            "instrument": "check",
+            "bring_to_signing": true
+          },
+          "contingencies": {
+            "inspection": "10 days (stated as typical)",
+            "financing": "21 days",
+            "source": "Emma advised inspection and financing contingencies; standard protections"
+          },
+          "closing": {
+            "proposed_date": "2024-12-20",
+            "days_from_offer": "35 days",
+            "typical_timeline": "30-45 days",
+            "rationale": "flexible/faster closing may strengthen offer; sellers motivated",
+            "holiday_note": "closing is right before Christmas; not ideal timing but may make offer stronger",
+            "current_timing": "bank stated December 20; closing could still change per Michael on 2024-11-18"
+          },
+          "down_payment": {
+            "percent": "20%",
+            "amount": "$87,000 on $435,000",
+            "pmi_avoidance": "20% down avoids PMI",
+            "funding_sources_stated": "$50,000 saved plus $30,000 parental gift"
+          },
+          "strengths": [
+            "$10,000 over asking",
+            "solid Wells Fargo pre-approval",
+            "flexible closing timing",
+            "20% down payment avoiding PMI",
+            "$10,000 earnest money"
+          ],
+          "signing_checklist": [
+            "Wells Fargo pre-approval letter",
+            "$10,000 earnest money check payable to Keller Williams Trust Account",
+            "both Michael and Lisa present to sign"
+          ],
+          "counteroffer_expectations": "sellers may counter with fewer contingency days or quicker closing; buyers advised they could be flexible on timing"
+        },
+        "moving_services": {
+          "provider": "Allied Van Lines",
+          "department": "Moving Services",
+          "agent": "Paul",
+          "booking_status": {
+            "status": "booked, contingent on closing",
+            "confirmation_number": "ALV-122124",
+            "booked_on": "2024-11-18",
+            "offer_accepted_date": "2024-11-16",
+            "note": "Michael called two days after offer acceptance; Paul noted he called quickly"
+          },
+          "move_schedule": {
+            "date": "2024-12-21 (Saturday)",
+            "crew_arrival": "noon",
+            "estimated_completion": "by 5 PM",
+            "estimated_duration": "4-5 hours total",
+            "confirmation_call": "Allied Van Lines will call on 2024-12-19 to confirm everything is on track",
+            "contingency": "move is contingent on closing; if closing is delayed, call Allied Van Lines immediately"
+          },
+          "locations": {
+            "origin": {
+              "address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon, 97210",
+              "type": "two-bedroom apartment",
+              "size": "about 1,100 square feet",
+              "access": "fourth floor with elevator"
+            },
+            "destination": {
+              "address": "5522 Oak Valley Drive, Portland, Oregon, 97220",
+              "type": "three-bedroom, two-story house with garage",
+              "piano_location": "living room on the main floor; no stairs for piano"
+            },
+            "distance": "about 12 miles, both in Portland"
+          },
+          "crew_and_pricing": {
+            "crew": "3-man crew and truck",
+            "hourly_rate": "$180 per hour",
+            "estimated_base_labor": "about $720-$900 for 4-5 hours; quoted roughly $900",
+            "moving_kit": "$149 for a two-bedroom kit including 30 boxes of various sizes",
+            "piano_fee": "$200 for upright piano moving; includes special equipment and expertise",
+            "stair_fee_note": "stairs at destination would be extra, but piano is staying on the main floor",
+            "estimated_total": "approximately $1,250, including labor, moving kit, and piano fee",
+            "variability": "could be less if faster or more if it takes longer",
+            "time_factors": [
+              "heavy items",
+              "lots of stairs",
+              "difficult parking",
+              "unorganized packing"
+            ],
+            "specialty_items": {
+              "upright_piano": "old and heavy; requires special equipment and expertise; add $200; no stairs at destination",
+              "65-inch TV": "Allied will pack specially; included in the hourly rate"
+            }
+          },
+          "payment": {
+            "deposit": "$300 deposit required to hold the date",
+            "deposit_payment_status": "not explicitly confirmed in the call; booking confirmation ALV-122124 was issued",
+            "balance_due": "day of the move, after completion",
+            "accepted_payment_methods": "all major credit cards accepted",
+            "cancellation_or_postponement": "last-minute postponement would lose the deposit unless weather-related"
+          },
+          "packing": {
+            "packing_choice": "Michael and Lisa will pack themselves",
+            "boxes_delivery": "Allied can deliver boxes on 2024-11-25, after Thanksgiving",
+            "moving_kit": "$149 kit for a two-bedroom includes 30 boxes of various sizes",
+            "packing_supplies": "Allied sells bubble wrap and moving kits; towels and linens can also be used for padding",
+            "packing_tips": [
+              "label everything with room and contents",
+              "pack heavy items in small boxes",
+              "pack a little each day",
+              "use lots of padding for fragile items"
+            ]
+          },
+          "services_included": {
+            "furniture_disassembly": "yes; bed frames and similar items; keep all hardware in labeled bags",
+            "special_packing": "65-inch TV packed specially, included in hourly rate"
+          },
+          "insurance": {
+            "basic_coverage": "60 cents per pound",
+            "additional_coverage": "available",
+            "guidance": "check whether homeowner's or renter's insurance covers moving; basic coverage is low"
+          },
+          "logistics": {
+            "presence_at_locations": "one person at each location is ideal to supervise loading and receiving",
+            "assigned_roles": "Lisa at the apartment; Michael at the new house",
+            "preparation": "make sure pathways are clear at both locations",
+            "weather_delay_notice": "Allied usually gives 48-hour notice for weather delays; less notice for closing delays"
+          }
+        },
+        "closing_process_and_guidance": {
+          "preapproval_step": "completed; credit pulled and reference issued; extension required before 2024-11-20",
+          "after_house_found": "offer accepted 2024-11-16; proceed through full underwriting",
+          "underwriting_to_closing_timeline": "typically 30-45 days from accepted offer to closing",
+          "final_approval_documents": [
+            "recent pay stubs",
+            "two years tax returns",
+            "two months bank statements",
+            "purchase agreement"
+          ],
+          "document_status": "not yet gathered as of 2024-08-20; advised to get them ready",
+          "appraisal_process": "ordered after offer is accepted; buyer pays; $500-$600 estimated",
+          "appraisal_contingency": "important; agent should include appropriate contingencies",
+          "low_appraisal_handling": "negotiate with seller or bring more cash to closing",
+          "title_search": "handled by title company; identifies liens or issues",
+          "homeowners_insurance": {
+            "prior_guidance": "required before closing and proof needed at closing; Wells Fargo must be listed as mortgagee; shop as soon as offer is accepted",
+            "current_status": "not yet shopped as of 2024-11-18",
+            "proof_deadline": "usually a week before closing, so by 2024-12-13",
+            "advice": "start shopping immediately; get quotes from multiple companies",
+            "recommended_companies": [
+              "State Farm",
+              "Allstate",
+              "Liberty Mutual"
+            ],
+            "bundling_note": "bundle with auto insurance for discounts; Michael and Lisa have their cars with Progressive, so check whether Progressive also offers homeowner's insurance",
+            "estimated_annual_cost": "$1,200-$1,800 for a $435,000 home"
+          },
+          "home_inspection": {
+            "contingency_days": 10,
+            "timing": "schedule immediately; good inspectors book up fast",
+            "cost": "$400-$500 for a home this size",
+            "coverage": "roof, foundation, plumbing, electrical, HVAC, appliances",
+            "inspector_recommendations": "Tom to provide three names at 2024-11-15 signing",
+            "if_problems_found": "negotiate repairs or credits with seller",
+            "major_issues": "inspection contingency allows buyer to walk away if needed"
+          },
+          "final_walkthrough": {
+            "timing": "usually the day before closing",
+            "check": [
+              "agreed repairs are done",
+              "nothing is damaged",
+              "included items are present"
+            ]
+          },
+          "movers": "booked with Allied Van Lines for 2024-12-21; confirmation ALV-122124; move is contingent on closing",
+          "utilities": "call utilities a week before closing to schedule transfer for closing day",
+          "address_changes": "mail forwarding and update address everywhere",
+          "checklist": "Tom will provide a checklist"
+        },
+        "retained_context": {
+          "october_find_scenario": "prior guidance noted that an October find would close November or December and holidays can slow a December closing",
+          "note": "All prior facts are retained, with updates: property offer was accepted on 2024-11-16, closing is planned for 2024-12-20, and Allied Van Lines moving service was booked for 2024-12-21 with confirmation ALV-122124."
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "moving_company_quote_003"
+      }
+    }
+  ]
+}

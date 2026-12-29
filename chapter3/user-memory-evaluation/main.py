@@ -393,9 +393,9 @@ def main():
     )
     parser.add_argument(
         "--evaluator",
-        choices=["kimi", "openai"],
+        choices=["kimi", "openai", "deepseek"],
         default=None,
-        help="LLM-as-judge 的后端（kimi 或 openai），默认读取配置/环境变量",
+        help="LLM-as-judge 的后端（kimi、openai 或 deepseek），默认读取配置/环境变量",
     )
     parser.add_argument(
         "--model",

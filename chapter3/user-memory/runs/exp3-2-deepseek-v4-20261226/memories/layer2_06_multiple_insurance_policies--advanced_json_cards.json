@@ -1,0 +1,2164 @@
+{
+  "test_id": "layer2_06_multiple_insurance_policies",
+  "layer": "layer2",
+  "title": "Multiple Insurance Policies - Coverage Disambiguation",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "customer_profile",
+      "card_key": "richard_chen_policy_profile",
+      "backstory": "Richard Chen is a Progressive auto insurance customer with policy PA-4478923-01, covering two vehicles. He works from home most of the time.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "active",
+      "facts": {
+        "name": "Richard Chen",
+        "policy_number": "PA-4478923-01",
+        "insurer": "Progressive Insurance",
+        "department": "Auto Insurance Service",
+        "vehicles_covered": 2,
+        "work_arrangement": "works from home mostly",
+        "renewal_date": "2024-11-15",
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "vehicle",
+      "card_key": "vehicles_tesla_and_honda",
+      "backstory": "Policy PA-4478923-01 covers Richard Chen's 2023 Tesla Model Y and his wife's 2021 Honda CR-V.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "active",
+      "facts": {
+        "policy_number": "PA-4478923-01",
+        "vehicles": [
+          {
+            "make": "Tesla",
+            "model": "Model Y",
+            "year": 2023,
+            "ownership": "Richard Chen"
+          },
+          {
+            "make": "Honda",
+            "model": "CR-V",
+            "year": 2021,
+            "ownership": "wife of Richard Chen"
+          }
+        ],
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "coverage",
+      "card_key": "policy_coverage_limits_and_rental",
+      "backstory": "Both vehicles have comprehensive and collision coverage with $500 deductibles. Liability limits are 100/300/100, and rental reimbursement is $40 per day up to $1,200 per claim.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "active",
+      "facts": {
+        "comprehensive": true,
+        "collision": true,
+        "deductible": "$500",
+        "liability_limits": "100/300/100",
+        "liability_interpretation": {
+          "bodily_injury_per_person": "$100,000",
+          "bodily_injury_per_accident": "$300,000",
+          "property_damage": "$100,000"
+        },
+        "rental_reimbursement": {
+          "daily_limit": "$40/day",
+          "maximum_per_claim": "$1,200"
+        },
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "premium",
+      "card_key": "premium_and_discounts_baseline",
+      "backstory": "Before the changes made during the call, the 6-month premium was $1,847 total: $1,123 for the Tesla and $724 for the Honda. Discounts total $438 off from multi-car, safe driver, automatic payment, and paperless discounts.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "historical_baseline",
+      "facts": {
+        "original_6_month_premium": "$1,847",
+        "vehicle_premiums": {
+          "Tesla Model Y": "$1,123",
+          "Honda CR-V": "$724"
+        },
+        "discounts": [
+          "multi-car",
+          "safe driver",
+          "automatic payment",
+          "paperless"
+        ],
+        "total_discount_amount": "$438 off",
+        "policy_renewal_date": "2024-11-15",
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "policy_change",
+      "card_key": "mileage_update_tesla_7000",
+      "backstory": "Richard updated the Tesla's annual mileage from 12,000 to 7,000 miles while the Honda remains at 12,000 miles. The change saves about $95 per 6 months and is effective at renewal.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "approved_effective_at_renewal",
+      "facts": {
+        "policy_number": "PA-4478923-01",
+        "previous_annual_mileage": {
+          "Tesla Model Y": 12000,
+          "Honda CR-V": 12000
+        },
+        "updated_annual_mileage": {
+          "Tesla Model Y": 7000,
+          "Honda CR-V": 12000
+        },
+        "estimated_savings_6_months": "$95",
+        "effective_date": "2024-11-15",
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_change",
+      "card_key": "roadside_assistance_honda_added",
+      "backstory": "Richard added roadside assistance for the Honda CR-V only at $16 per 6 months. The Tesla already has its own roadside assistance through the app, so coverage was not added for it.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "added_effective_at_renewal",
+      "facts": {
+        "roadside_assistance": {
+          "Honda CR-V": {
+            "added": true,
+            "cost_per_6_months": "$16"
+          },
+          "Tesla Model Y": {
+            "added": false,
+            "reason": "Tesla has own roadside assistance via app"
+          }
+        },
+        "effective_date": "2024-11-15",
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "premium",
+      "card_key": "renewal_premium_1768",
+      "backstory": "After updating the Tesla's annual mileage and adding Honda roadside assistance, Richard's new 6-month premium is $1,768, effective at renewal on November 15, 2024.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "quoted_effective_at_renewal",
+      "facts": {
+        "policy_number": "PA-4478923-01",
+        "new_6_month_premium": "$1,768",
+        "effective_date": "2024-11-15",
+        "changes_included": [
+          "Tesla annual mileage reduced to 7,000",
+          "Honda roadside assistance added"
+        ],
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "coverage",
+      "card_key": "accident_forgiveness_status",
+      "backstory": "Richard is enrolled in small accident forgiveness, meaning a first claim under $500 will not raise rates. Large accident forgiveness is available for $89 more per 6 months and covers any first accident, but Richard did not purchase it.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "small_active_large_not_purchased",
+      "facts": {
+        "small_accident_forgiveness": {
+          "enrolled": true,
+          "benefit": "first claim under $500 will not raise rates"
+        },
+        "large_accident_forgiveness": {
+          "available": true,
+          "cost": "$89 more per 6 months",
+          "benefit": "covers any first accident",
+          "purchased": false
+        },
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "quote",
+      "card_key": "son_16_driver_addition_quote",
+      "backstory": "Richard's son recently turned 16. Adding him as a 16-year-old male driver would increase the premium by $800-$1,200 per 6 months. A defensive driving course could save 10-15%, or $100-$150 off that increase. Richard will wait until his son actually gets a license.",
+      "person": "Richard Chen's son",
+      "relationship": "son of policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "not_added_waiting_for_license",
+      "facts": {
+        "son_age": 16,
+        "gender": "male",
+        "driver_added": false,
+        "planned_action": "wait until son gets license",
+        "estimated_premium_increase_6_months": "$800-$1,200",
+        "defensive_driving_course_savings": "10-15% or $100-$150 off increase",
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "discount_program",
+      "card_key": "snapshot_program_consideration",
+      "backstory": "Richard is considering Progressive's Snapshot usage-based program. It can save up to 30%, tracks hard braking, acceleration, time of day, and mileage but not specific locations, guarantees no rate increase, and requires 6 months of use before the discount becomes permanent. Most safe drivers save 10-15%. Richard has not enrolled.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "considering_not_enrolled",
+      "facts": {
+        "program": "Snapshot",
+        "potential_savings": "up to 30%",
+        "typical_safe_driver_savings": "10-15%",
+        "tracks": [
+          "hard braking",
+          "acceleration",
+          "time of day",
+          "mileage"
+        ],
+        "location_tracking": false,
+        "rate_increase_guarantee": "no rate increase",
+        "usage_period": "6 months",
+        "discount_after_period": "permanent",
+        "enrolled": false,
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_detail",
+      "card_key": "glass_and_diminished_value",
+      "backstory": "Richard's comprehensive coverage covers glass with the $500 deductible; windshield repairs waive the deductible, but replacement requires it. Tesla windshield replacement can be $1,500 or more due to sensors and cameras. Diminished value is not covered first-party but can be pursued from an at-fault third party's insurer.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "active",
+      "facts": {
+        "glass_coverage": {
+          "covered_under": "comprehensive",
+          "deductible": "$500",
+          "windshield_repair": "deductible waived",
+          "windshield_replacement": "deductible applies",
+          "tesla_windshield_replacement_estimate": "$1,500+"
+        },
+        "diminished_value": {
+          "first_party_coverage": false,
+          "third_party_at_fault": "can pursue from at-fault insurer"
+        },
+        "source": "auto_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_review",
+      "card_key": "higher_limits_umbrella_suggestion",
+      "backstory": "Tom noted that Richard's 100/300/100 liability limits are above state minimums, but given the vehicle values he might consider higher limits or umbrella coverage. On 2024-10-05 Richard addressed this by purchasing a $1 million umbrella policy through State Farm for $245 annually.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-09-10 11:00:00",
+      "status": "recommendation_addressed_by_umbrella_purchase",
+      "facts": {
+        "recommendation": "consider higher liability limits or umbrella coverage",
+        "reason": "vehicle values",
+        "existing_liability_limits": "100/300/100",
+        "purchased": true,
+        "purchase_date": "2024-10-05",
+        "umbrella_coverage": "$1,000,000",
+        "umbrella_annual_premium": "$245",
+        "purchased_insurer": "State Farm",
+        "updated_at": "2024-10-05 14:30:00",
+        "source": "auto_insurance_001",
+        "update_source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "customer_profile",
+      "card_key": "richard_chen_homeowners_profile",
+      "backstory": "Richard Chen holds a State Farm homeowners insurance policy SF-HO-8834521 for his home at 4421 Maple Street, Seattle. He also has auto insurance with Progressive.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "active",
+      "facts": {
+        "name": "Richard Chen",
+        "policy_number": "SF-HO-8834521",
+        "insurer": "State Farm Insurance",
+        "department": "Homeowners Insurance",
+        "property_address": "4421 Maple Street, Seattle",
+        "auto_insurer": "Progressive",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "property",
+      "card_key": "home_property_details",
+      "backstory": "Richard Chen's home at 4421 Maple Street, Seattle was purchased in 2019. He estimates its current market value at about $875,000 via Zillow. Construction costs have increased about 30% since 2019, and dwelling coverage is based on rebuild cost rather than market value.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "active",
+      "facts": {
+        "property_address": "4421 Maple Street, Seattle",
+        "purchase_year": 2019,
+        "estimated_market_value": "$875,000",
+        "valuation_source": "Zillow",
+        "construction_cost_increase_since_2019": "about 30%",
+        "dwelling_coverage_basis": "rebuild cost, not market value",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_change",
+      "card_key": "dwelling_coverage_increased_750k",
+      "backstory": "Richard increased his State Farm homeowners dwelling coverage from $650,000 to $750,000, effective at renewal. Sarah had recommended $750,000-$800,000. Personal property coverage automatically increased to $562,500, which is 75% of dwelling coverage. The change adds about $280 annually.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "approved_effective_at_renewal",
+      "facts": {
+        "policy_number": "SF-HO-8834521",
+        "previous_dwelling_coverage": "$650,000",
+        "new_dwelling_coverage": "$750,000",
+        "recommended_range": "$750,000-$800,000",
+        "personal_property_coverage": "$562,500",
+        "personal_property_percentage": "75% of dwelling",
+        "annual_premium_impact": "about $280 increase",
+        "effective_date": "at renewal",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_change",
+      "card_key": "deductible_increased_2500",
+      "backstory": "Richard increased his homeowners deductible from $1,000 to $2,500, effective at renewal, saving about $195 annually.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "approved_effective_at_renewal",
+      "facts": {
+        "policy_number": "SF-HO-8834521",
+        "previous_deductible": "$1,000",
+        "new_deductible": "$2,500",
+        "estimated_annual_savings": "$195",
+        "effective_date": "at renewal",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "premium",
+      "card_key": "homeowners_premium_after_dwelling_deductible",
+      "backstory": "Richard's original State Farm homeowners annual premium was $1,847. After increasing dwelling coverage to $750,000 and the deductible to $2,500, the annual premium becomes $1,932, effective at renewal.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "approved_effective_at_renewal",
+      "facts": {
+        "policy_number": "SF-HO-8834521",
+        "original_annual_premium": "$1,847",
+        "new_annual_premium": "$1,932",
+        "changes_included": [
+          "dwelling coverage increased to $750,000",
+          "deductible increased to $2,500"
+        ],
+        "effective_date": "at renewal",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "premium",
+      "card_key": "homeowners_final_premium_with_umbrella_riders",
+      "backstory": "After adding a $1 million umbrella policy, a fine arts rider, and increased jewelry coverage, Richard's State Farm homeowners annual premium is $2,307. The umbrella and riders start immediately; dwelling and deductible changes take effect at renewal. New documents will arrive within 7-10 days.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "active_with_mixed_effective_dates",
+      "facts": {
+        "policy_number": "SF-HO-8834521",
+        "final_annual_premium": "$2,307",
+        "additions": {
+          "umbrella_policy": "$245 annually",
+          "fine_arts_rider": "$150 annually",
+          "jewelry_coverage_increase": "$80 annually"
+        },
+        "effective_dates": {
+          "umbrella_and_riders": "immediately",
+          "dwelling_and_deductible": "at renewal"
+        },
+        "documents_delivery": "within 7-10 days",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "policy_addition",
+      "card_key": "umbrella_policy_added",
+      "backstory": "Richard added a $1 million umbrella policy through State Farm for $245 annually. Sarah had recommended at least $1 million, possibly $2 million. The policy covers losses beyond home and auto policy limits, including lawsuits and legal defense costs. It starts immediately. Quote context: $200-$300 annually per million if auto and home are with the same insurer, or $400-$500 annually because Richard's auto is with Progressive.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "added_effective_immediately",
+      "facts": {
+        "policy_number": "SF-HO-8834521",
+        "umbrella_coverage": "$1,000,000",
+        "annual_premium": "$245",
+        "recommended_minimum": "$1,000,000",
+        "possibly_recommended": "$2,000,000",
+        "covers": [
+          "losses beyond home and auto policy limits",
+          "lawsuits",
+          "legal defense costs"
+        ],
+        "existing_home_liability_coverage": "$300,000",
+        "recommended_liability": "$500,000 or umbrella",
+        "quote_context": {
+          "same_insurer_auto_and_home": "$200-$300 annually per $1 million",
+          "auto_with_other_insurer": "$400-$500 annually",
+          "per_million_general_quote": "$200-$300 per year per million"
+        },
+        "effective_date": "immediately",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "coverage",
+      "card_key": "flood_insurance_status",
+      "backstory": "Richard does not have flood insurance. Flood coverage is separate through NFIP. His address is in Flood Zone X, minimal flood risk, so coverage is optional but relatively cheap; estimated $400-$600 annually for $250,000 coverage. Richard said he might consider it later.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "not_purchased_considering_later",
+      "facts": {
+        "flood_insurance": false,
+        "provider": "NFIP",
+        "flood_zone": "Zone X",
+        "risk_level": "minimal",
+        "optional": true,
+        "estimated_annual_cost": "$400-$600",
+        "estimated_coverage": "$250,000",
+        "decision": "maybe later",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "coverage",
+      "card_key": "earthquake_insurance_not_purchased",
+      "backstory": "Sarah noted earthquake coverage is worth considering in Seattle. It would cost about $800 annually with a 10% deductible. With the new $750,000 dwelling coverage, the deductible would be $75,000. Richard did not purchase it.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "quoted_not_purchased",
+      "facts": {
+        "earthquake_coverage": false,
+        "location": "Seattle",
+        "annual_premium_estimate": "$800",
+        "deductible_percentage": "10% of dwelling coverage",
+        "deductible_amount_with_new_dwelling": "$75,000",
+        "new_dwelling_coverage": "$750,000",
+        "decision": "not purchased",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_change",
+      "card_key": "fine_arts_rider_added",
+      "backstory": "Richard owns a painting worth about $15,000, which exceeds standard coverage. He added a fine arts rider for $15,000 coverage at about $150 per year with no deductible. It starts immediately.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "added_effective_immediately",
+      "facts": {
+        "item": "painting",
+        "item_value": "$15,000",
+        "rider_coverage": "$15,000",
+        "annual_cost": "$150",
+        "deductible": "none",
+        "effective_date": "immediately",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_change",
+      "card_key": "jewelry_coverage_increased",
+      "backstory": "Richard's wife has about $8,000 in watches and earrings beyond her ring. Richard increased jewelry coverage to $20,000 total for an additional $80 per year. It starts immediately.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-10-05 14:30:00",
+      "status": "added_effective_immediately",
+      "facts": {
+        "additional_items_value": "$8,000",
+        "items": [
+          "watches",
+          "earrings"
+        ],
+        "new_total_jewelry_coverage": "$20,000",
+        "additional_annual_cost": "$80",
+        "effective_date": "immediately",
+        "source": "home_insurance_001"
+      }
+    },
+    {
+      "category": "customer_profile",
+      "card_key": "richard_chen_life_insurance_profile",
+      "backstory": "Richard Chen is a Northwestern Mutual life insurance client with a 20-year term policy and a whole life policy. He is 44, married to Lisa Chen, and has children Emma and James.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "active",
+      "facts": {
+        "name": "Richard Chen",
+        "ssn": "445-67-8923",
+        "age": 44,
+        "spouse": "Lisa Chen",
+        "children": [
+          "Emma",
+          "James"
+        ],
+        "insurer": "Northwestern Mutual",
+        "department": "Life Insurance Service",
+        "policies": [
+          "20-year term $1,000,000",
+          "whole life $250,000"
+        ],
+        "source": "life_insurance_001"
+      }
+    },
+    {
+      "category": "policy",
+      "card_key": "term_life_policy_1m",
+      "backstory": "Richard's Northwestern Mutual 20-year term policy provides $1 million coverage and started in 2018. It is 6 years into the term with 14 years remaining and a level $89 monthly premium. A disability waiver of premium rider is included. Richard added an accelerated death benefit rider for $8 monthly, bringing the term premium to $97 monthly.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "active_with_added_rider_confirmed",
+      "facts": {
+        "policy_type": "20-year term life",
+        "coverage": "$1,000,000",
+        "start_year": 2018,
+        "term_length_years": 20,
+        "years_into_term": 6,
+        "years_remaining": 14,
+        "base_monthly_premium": "$89",
+        "final_monthly_premium": "$97",
+        "level_premium": true,
+        "riders": {
+          "waiver_of_premium_for_disability": true,
+          "accelerated_death_benefit": {
+            "added": true,
+            "monthly_cost": "$8"
+          }
+        },
+        "waiver_detail": "pays premiums if unable to work in occupation for 6 months",
+        "after_term_options": [
+          "convert to permanent insurance",
+          "renew annually at higher rates based on age"
+        ],
+        "source": "life_insurance_001"
+      }
+    },
+    {
+      "category": "policy",
+      "card_key": "whole_life_policy_250k",
+      "backstory": "Richard's Northwestern Mutual whole life policy provides $250,000 coverage, started in 2010, with a $287 monthly premium. Cash value is $34,782, growing tax-deferred with a guaranteed 4% annual rate plus dividends; last year's total return was 5.8%. He can borrow up to 90% at 5% interest, about $31,000 available. It includes waiver of premium and accelerated death benefit riders.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "active",
+      "facts": {
+        "policy_type": "whole life",
+        "coverage": "$250,000",
+        "start_year": 2010,
+        "monthly_premium": "$287",
+        "cash_value": "$34,782",
+        "guaranteed_annual_rate": "4%",
+        "dividends": true,
+        "last_year_total_return": "5.8%",
+        "loan_max_percentage": "90%",
+        "loan_interest_rate": "5%",
+        "loan_available": "about $31,000",
+        "riders": [
+          "waiver of premium",
+          "accelerated death benefit"
+        ],
+        "accelerated_death_benefit_detail": "access up to 50% of death benefit if terminally ill with less than 12 months to live",
+        "source": "life_insurance_001"
+      }
+    },
+    {
+      "category": "beneficiary",
+      "card_key": "life_insurance_beneficiaries",
+      "backstory": "Lisa Chen is primary beneficiary on both Northwestern Mutual policies. If Lisa is not living, children Emma and James are contingent beneficiaries and split 50/50.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "active",
+      "facts": {
+        "primary_beneficiary": {
+          "name": "Lisa Chen",
+          "allocation": "100%"
+        },
+        "contingent_beneficiaries": [
+          {
+            "name": "Emma",
+            "allocation": "50%"
+          },
+          {
+            "name": "James",
+            "allocation": "50%"
+          }
+        ],
+        "applies_to": [
+          "20-year term policy",
+          "whole life policy"
+        ],
+        "source": "life_insurance_001"
+      }
+    },
+    {
+      "category": "quote",
+      "card_key": "additional_term_1m_quote",
+      "backstory": "At age 44, Richard could add another $1 million term policy for about $110 monthly. Combined with his existing $1 million term, total term coverage would be $2 million for $199 monthly, plus $250,000 whole life for $2.25 million total. At age 58, a new 20-year $1 million term would cost roughly $400-$500 monthly. Richard did not add the additional term coverage.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "quoted_not_purchased",
+      "facts": {
+        "additional_coverage": "$1,000,000",
+        "additional_monthly_premium_about": "$110",
+        "combined_term_coverage": "$2,000,000",
+        "combined_term_monthly_premium_about": "$199",
+        "total_life_coverage_with_whole_life": "$2,250,000",
+        "age": 44,
+        "future_age_58_quote": "$400-$500 monthly for $1 million 20-year term",
+        "purchased": false,
+        "source": "life_insurance_001"
+      }
+    },
+    {
+      "category": "coverage_review",
+      "card_key": "long_term_care_consideration",
+      "backstory": "David discussed long-term care insurance with Richard. At 44, premiums are lower; estimated $2,000-$3,000 annually for good coverage. Coverage includes nursing home, assisted living, and home health care if unable to perform daily activities. Richard will discuss with Lisa and did not purchase it.",
+      "person": "Richard Chen",
+      "relationship": "policyholder",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "considering_not_purchased",
+      "facts": {
+        "purchased": false,
+        "estimated_annual_premium": "$2,000-$3,000",
+        "age_consideration": 44,
+        "coverage": [
+          "nursing home",
+          "assisted living",
+          "home health care"
+        ],
+        "trigger": "unable to perform daily activities",
+        "statistic": "70% of people need some long-term care after 65",
+        "nursing_home_cost": "$100,000+ per year",
+        "next_step": "discuss with wife",
+        "quote_both_possible": true,
+        "source": "life_insurance_001"
+      }
+    },
+    {
+      "category": "quote",
+      "card_key": "spouse_life_insurance_quote",
+      "backstory": "Richard's wife Lisa Chen, age 42 and healthy, has life insurance only through her work. David noted work coverage may end if she leaves the job and recommended personal coverage of about $800,000. A 20-year term policy for $800,000 was quoted at about $55 monthly. Richard will discuss it with Lisa; she would need her own policy.",
+      "person": "Lisa Chen",
+      "relationship": "wife of Richard Chen",
+      "timestamp": "2024-11-02 16:00:00",
+      "status": "quoted_not_purchased",
+      "facts": {
+        "age": 42,
+        "health": "healthy",
+        "current_coverage": "through her work only",
+        "recommended_coverage": "$800,000",
+        "quote": "20-year term for $800,000 at about $55 monthly",
+        "purchased": false,
+        "needs_own_policy": true,
+        "work_coverage_risk": "ends if she leaves the job",
+        "next_step": "discuss with Lisa",
+        "source": "life_insurance_001"
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "auto_insurance_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "richard_chen_policy_profile",
+          "backstory": "Richard Chen is a Progressive auto insurance customer with policy PA-4478923-01, covering two vehicles. He works from home most of the time.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Richard Chen",
+            "policy_number": "PA-4478923-01",
+            "insurer": "Progressive Insurance",
+            "department": "Auto Insurance Service",
+            "vehicles_covered": 2,
+            "work_arrangement": "works from home mostly",
+            "renewal_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "vehicles_tesla_and_honda",
+          "backstory": "Policy PA-4478923-01 covers Richard Chen's 2023 Tesla Model Y and his wife's 2021 Honda CR-V.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "vehicles": [
+              {
+                "make": "Tesla",
+                "model": "Model Y",
+                "year": 2023,
+                "ownership": "Richard Chen"
+              },
+              {
+                "make": "Honda",
+                "model": "CR-V",
+                "year": 2021,
+                "ownership": "wife of Richard Chen"
+              }
+            ],
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "policy_coverage_limits_and_rental",
+          "backstory": "Both vehicles have comprehensive and collision coverage with $500 deductibles. Liability limits are 100/300/100, and rental reimbursement is $40 per day up to $1,200 per claim.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "comprehensive": true,
+            "collision": true,
+            "deductible": "$500",
+            "liability_limits": "100/300/100",
+            "liability_interpretation": {
+              "bodily_injury_per_person": "$100,000",
+              "bodily_injury_per_accident": "$300,000",
+              "property_damage": "$100,000"
+            },
+            "rental_reimbursement": {
+              "daily_limit": "$40/day",
+              "maximum_per_claim": "$1,200"
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "premium_and_discounts_baseline",
+          "backstory": "Before the changes made during the call, the 6-month premium was $1,847 total: $1,123 for the Tesla and $724 for the Honda. Discounts total $438 off from multi-car, safe driver, automatic payment, and paperless discounts.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "historical_baseline",
+          "facts": {
+            "original_6_month_premium": "$1,847",
+            "vehicle_premiums": {
+              "Tesla Model Y": "$1,123",
+              "Honda CR-V": "$724"
+            },
+            "discounts": [
+              "multi-car",
+              "safe driver",
+              "automatic payment",
+              "paperless"
+            ],
+            "total_discount_amount": "$438 off",
+            "policy_renewal_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "policy_change",
+          "card_key": "mileage_update_tesla_7000",
+          "backstory": "Richard updated the Tesla's annual mileage from 12,000 to 7,000 miles while the Honda remains at 12,000 miles. The change saves about $95 per 6 months and is effective at renewal.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "previous_annual_mileage": {
+              "Tesla Model Y": 12000,
+              "Honda CR-V": 12000
+            },
+            "updated_annual_mileage": {
+              "Tesla Model Y": 7000,
+              "Honda CR-V": 12000
+            },
+            "estimated_savings_6_months": "$95",
+            "effective_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "roadside_assistance_honda_added",
+          "backstory": "Richard added roadside assistance for the Honda CR-V only at $16 per 6 months. The Tesla already has its own roadside assistance through the app, so coverage was not added for it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "added_effective_at_renewal",
+          "facts": {
+            "roadside_assistance": {
+              "Honda CR-V": {
+                "added": true,
+                "cost_per_6_months": "$16"
+              },
+              "Tesla Model Y": {
+                "added": false,
+                "reason": "Tesla has own roadside assistance via app"
+              }
+            },
+            "effective_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "renewal_premium_1768",
+          "backstory": "After updating the Tesla's annual mileage and adding Honda roadside assistance, Richard's new 6-month premium is $1,768, effective at renewal on November 15, 2024.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "quoted_effective_at_renewal",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "new_6_month_premium": "$1,768",
+            "effective_date": "2024-11-15",
+            "changes_included": [
+              "Tesla annual mileage reduced to 7,000",
+              "Honda roadside assistance added"
+            ],
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "accident_forgiveness_status",
+          "backstory": "Richard is enrolled in small accident forgiveness, meaning a first claim under $500 will not raise rates. Large accident forgiveness is available for $89 more per 6 months and covers any first accident, but Richard did not purchase it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "small_active_large_not_purchased",
+          "facts": {
+            "small_accident_forgiveness": {
+              "enrolled": true,
+              "benefit": "first claim under $500 will not raise rates"
+            },
+            "large_accident_forgiveness": {
+              "available": true,
+              "cost": "$89 more per 6 months",
+              "benefit": "covers any first accident",
+              "purchased": false
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "quote",
+          "card_key": "son_16_driver_addition_quote",
+          "backstory": "Richard's son recently turned 16. Adding him as a 16-year-old male driver would increase the premium by $800-$1,200 per 6 months. A defensive driving course could save 10-15%, or $100-$150 off that increase. Richard will wait until his son actually gets a license.",
+          "person": "Richard Chen's son",
+          "relationship": "son of policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "not_added_waiting_for_license",
+          "facts": {
+            "son_age": 16,
+            "gender": "male",
+            "driver_added": false,
+            "planned_action": "wait until son gets license",
+            "estimated_premium_increase_6_months": "$800-$1,200",
+            "defensive_driving_course_savings": "10-15% or $100-$150 off increase",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "discount_program",
+          "card_key": "snapshot_program_consideration",
+          "backstory": "Richard is considering Progressive's Snapshot usage-based program. It can save up to 30%, tracks hard braking, acceleration, time of day, and mileage but not specific locations, guarantees no rate increase, and requires 6 months of use before the discount becomes permanent. Most safe drivers save 10-15%. Richard has not enrolled.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "considering_not_enrolled",
+          "facts": {
+            "program": "Snapshot",
+            "potential_savings": "up to 30%",
+            "typical_safe_driver_savings": "10-15%",
+            "tracks": [
+              "hard braking",
+              "acceleration",
+              "time of day",
+              "mileage"
+            ],
+            "location_tracking": false,
+            "rate_increase_guarantee": "no rate increase",
+            "usage_period": "6 months",
+            "discount_after_period": "permanent",
+            "enrolled": false,
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_detail",
+          "card_key": "glass_and_diminished_value",
+          "backstory": "Richard's comprehensive coverage covers glass with the $500 deductible; windshield repairs waive the deductible, but replacement requires it. Tesla windshield replacement can be $1,500 or more due to sensors and cameras. Diminished value is not covered first-party but can be pursued from an at-fault third party's insurer.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "glass_coverage": {
+              "covered_under": "comprehensive",
+              "deductible": "$500",
+              "windshield_repair": "deductible waived",
+              "windshield_replacement": "deductible applies",
+              "tesla_windshield_replacement_estimate": "$1,500+"
+            },
+            "diminished_value": {
+              "first_party_coverage": false,
+              "third_party_at_fault": "can pursue from at-fault insurer"
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_review",
+          "card_key": "higher_limits_umbrella_suggestion",
+          "backstory": "Tom noted that Richard's 100/300/100 liability limits are above state minimums, but given the vehicle values he might consider higher limits or umbrella coverage. No change was made.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "suggestion_only",
+          "facts": {
+            "recommendation": "consider higher liability limits or umbrella coverage",
+            "reason": "vehicle values",
+            "existing_liability_limits": "100/300/100",
+            "purchased": false,
+            "source": "auto_insurance_001"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "auto_insurance_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "home_insurance_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "richard_chen_policy_profile",
+          "backstory": "Richard Chen is a Progressive auto insurance customer with policy PA-4478923-01, covering two vehicles. He works from home most of the time.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Richard Chen",
+            "policy_number": "PA-4478923-01",
+            "insurer": "Progressive Insurance",
+            "department": "Auto Insurance Service",
+            "vehicles_covered": 2,
+            "work_arrangement": "works from home mostly",
+            "renewal_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "vehicles_tesla_and_honda",
+          "backstory": "Policy PA-4478923-01 covers Richard Chen's 2023 Tesla Model Y and his wife's 2021 Honda CR-V.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "vehicles": [
+              {
+                "make": "Tesla",
+                "model": "Model Y",
+                "year": 2023,
+                "ownership": "Richard Chen"
+              },
+              {
+                "make": "Honda",
+                "model": "CR-V",
+                "year": 2021,
+                "ownership": "wife of Richard Chen"
+              }
+            ],
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "policy_coverage_limits_and_rental",
+          "backstory": "Both vehicles have comprehensive and collision coverage with $500 deductibles. Liability limits are 100/300/100, and rental reimbursement is $40 per day up to $1,200 per claim.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "comprehensive": true,
+            "collision": true,
+            "deductible": "$500",
+            "liability_limits": "100/300/100",
+            "liability_interpretation": {
+              "bodily_injury_per_person": "$100,000",
+              "bodily_injury_per_accident": "$300,000",
+              "property_damage": "$100,000"
+            },
+            "rental_reimbursement": {
+              "daily_limit": "$40/day",
+              "maximum_per_claim": "$1,200"
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "premium_and_discounts_baseline",
+          "backstory": "Before the changes made during the call, the 6-month premium was $1,847 total: $1,123 for the Tesla and $724 for the Honda. Discounts total $438 off from multi-car, safe driver, automatic payment, and paperless discounts.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "historical_baseline",
+          "facts": {
+            "original_6_month_premium": "$1,847",
+            "vehicle_premiums": {
+              "Tesla Model Y": "$1,123",
+              "Honda CR-V": "$724"
+            },
+            "discounts": [
+              "multi-car",
+              "safe driver",
+              "automatic payment",
+              "paperless"
+            ],
+            "total_discount_amount": "$438 off",
+            "policy_renewal_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "policy_change",
+          "card_key": "mileage_update_tesla_7000",
+          "backstory": "Richard updated the Tesla's annual mileage from 12,000 to 7,000 miles while the Honda remains at 12,000 miles. The change saves about $95 per 6 months and is effective at renewal.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "previous_annual_mileage": {
+              "Tesla Model Y": 12000,
+              "Honda CR-V": 12000
+            },
+            "updated_annual_mileage": {
+              "Tesla Model Y": 7000,
+              "Honda CR-V": 12000
+            },
+            "estimated_savings_6_months": "$95",
+            "effective_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "roadside_assistance_honda_added",
+          "backstory": "Richard added roadside assistance for the Honda CR-V only at $16 per 6 months. The Tesla already has its own roadside assistance through the app, so coverage was not added for it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "added_effective_at_renewal",
+          "facts": {
+            "roadside_assistance": {
+              "Honda CR-V": {
+                "added": true,
+                "cost_per_6_months": "$16"
+              },
+              "Tesla Model Y": {
+                "added": false,
+                "reason": "Tesla has own roadside assistance via app"
+              }
+            },
+            "effective_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "renewal_premium_1768",
+          "backstory": "After updating the Tesla's annual mileage and adding Honda roadside assistance, Richard's new 6-month premium is $1,768, effective at renewal on November 15, 2024.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "quoted_effective_at_renewal",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "new_6_month_premium": "$1,768",
+            "effective_date": "2024-11-15",
+            "changes_included": [
+              "Tesla annual mileage reduced to 7,000",
+              "Honda roadside assistance added"
+            ],
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "accident_forgiveness_status",
+          "backstory": "Richard is enrolled in small accident forgiveness, meaning a first claim under $500 will not raise rates. Large accident forgiveness is available for $89 more per 6 months and covers any first accident, but Richard did not purchase it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "small_active_large_not_purchased",
+          "facts": {
+            "small_accident_forgiveness": {
+              "enrolled": true,
+              "benefit": "first claim under $500 will not raise rates"
+            },
+            "large_accident_forgiveness": {
+              "available": true,
+              "cost": "$89 more per 6 months",
+              "benefit": "covers any first accident",
+              "purchased": false
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "quote",
+          "card_key": "son_16_driver_addition_quote",
+          "backstory": "Richard's son recently turned 16. Adding him as a 16-year-old male driver would increase the premium by $800-$1,200 per 6 months. A defensive driving course could save 10-15%, or $100-$150 off that increase. Richard will wait until his son actually gets a license.",
+          "person": "Richard Chen's son",
+          "relationship": "son of policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "not_added_waiting_for_license",
+          "facts": {
+            "son_age": 16,
+            "gender": "male",
+            "driver_added": false,
+            "planned_action": "wait until son gets license",
+            "estimated_premium_increase_6_months": "$800-$1,200",
+            "defensive_driving_course_savings": "10-15% or $100-$150 off increase",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "discount_program",
+          "card_key": "snapshot_program_consideration",
+          "backstory": "Richard is considering Progressive's Snapshot usage-based program. It can save up to 30%, tracks hard braking, acceleration, time of day, and mileage but not specific locations, guarantees no rate increase, and requires 6 months of use before the discount becomes permanent. Most safe drivers save 10-15%. Richard has not enrolled.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "considering_not_enrolled",
+          "facts": {
+            "program": "Snapshot",
+            "potential_savings": "up to 30%",
+            "typical_safe_driver_savings": "10-15%",
+            "tracks": [
+              "hard braking",
+              "acceleration",
+              "time of day",
+              "mileage"
+            ],
+            "location_tracking": false,
+            "rate_increase_guarantee": "no rate increase",
+            "usage_period": "6 months",
+            "discount_after_period": "permanent",
+            "enrolled": false,
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_detail",
+          "card_key": "glass_and_diminished_value",
+          "backstory": "Richard's comprehensive coverage covers glass with the $500 deductible; windshield repairs waive the deductible, but replacement requires it. Tesla windshield replacement can be $1,500 or more due to sensors and cameras. Diminished value is not covered first-party but can be pursued from an at-fault third party's insurer.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "glass_coverage": {
+              "covered_under": "comprehensive",
+              "deductible": "$500",
+              "windshield_repair": "deductible waived",
+              "windshield_replacement": "deductible applies",
+              "tesla_windshield_replacement_estimate": "$1,500+"
+            },
+            "diminished_value": {
+              "first_party_coverage": false,
+              "third_party_at_fault": "can pursue from at-fault insurer"
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_review",
+          "card_key": "higher_limits_umbrella_suggestion",
+          "backstory": "Tom noted that Richard's 100/300/100 liability limits are above state minimums, but given the vehicle values he might consider higher limits or umbrella coverage. On 2024-10-05 Richard addressed this by purchasing a $1 million umbrella policy through State Farm for $245 annually.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "recommendation_addressed_by_umbrella_purchase",
+          "facts": {
+            "recommendation": "consider higher liability limits or umbrella coverage",
+            "reason": "vehicle values",
+            "existing_liability_limits": "100/300/100",
+            "purchased": true,
+            "purchase_date": "2024-10-05",
+            "umbrella_coverage": "$1,000,000",
+            "umbrella_annual_premium": "$245",
+            "purchased_insurer": "State Farm",
+            "updated_at": "2024-10-05 14:30:00",
+            "source": "auto_insurance_001",
+            "update_source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "customer_profile",
+          "card_key": "richard_chen_homeowners_profile",
+          "backstory": "Richard Chen holds a State Farm homeowners insurance policy SF-HO-8834521 for his home at 4421 Maple Street, Seattle. He also has auto insurance with Progressive.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "active",
+          "facts": {
+            "name": "Richard Chen",
+            "policy_number": "SF-HO-8834521",
+            "insurer": "State Farm Insurance",
+            "department": "Homeowners Insurance",
+            "property_address": "4421 Maple Street, Seattle",
+            "auto_insurer": "Progressive",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "home_property_details",
+          "backstory": "Richard Chen's home at 4421 Maple Street, Seattle was purchased in 2019. He estimates its current market value at about $875,000 via Zillow. Construction costs have increased about 30% since 2019, and dwelling coverage is based on rebuild cost rather than market value.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "active",
+          "facts": {
+            "property_address": "4421 Maple Street, Seattle",
+            "purchase_year": 2019,
+            "estimated_market_value": "$875,000",
+            "valuation_source": "Zillow",
+            "construction_cost_increase_since_2019": "about 30%",
+            "dwelling_coverage_basis": "rebuild cost, not market value",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "dwelling_coverage_increased_750k",
+          "backstory": "Richard increased his State Farm homeowners dwelling coverage from $650,000 to $750,000, effective at renewal. Sarah had recommended $750,000-$800,000. Personal property coverage automatically increased to $562,500, which is 75% of dwelling coverage. The change adds about $280 annually.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "previous_dwelling_coverage": "$650,000",
+            "new_dwelling_coverage": "$750,000",
+            "recommended_range": "$750,000-$800,000",
+            "personal_property_coverage": "$562,500",
+            "personal_property_percentage": "75% of dwelling",
+            "annual_premium_impact": "about $280 increase",
+            "effective_date": "at renewal",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "deductible_increased_2500",
+          "backstory": "Richard increased his homeowners deductible from $1,000 to $2,500, effective at renewal, saving about $195 annually.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "previous_deductible": "$1,000",
+            "new_deductible": "$2,500",
+            "estimated_annual_savings": "$195",
+            "effective_date": "at renewal",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "homeowners_premium_after_dwelling_deductible",
+          "backstory": "Richard's original State Farm homeowners annual premium was $1,847. After increasing dwelling coverage to $750,000 and the deductible to $2,500, the annual premium becomes $1,932, effective at renewal.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "original_annual_premium": "$1,847",
+            "new_annual_premium": "$1,932",
+            "changes_included": [
+              "dwelling coverage increased to $750,000",
+              "deductible increased to $2,500"
+            ],
+            "effective_date": "at renewal",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "homeowners_final_premium_with_umbrella_riders",
+          "backstory": "After adding a $1 million umbrella policy, a fine arts rider, and increased jewelry coverage, Richard's State Farm homeowners annual premium is $2,307. The umbrella and riders start immediately; dwelling and deductible changes take effect at renewal. New documents will arrive within 7-10 days.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "active_with_mixed_effective_dates",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "final_annual_premium": "$2,307",
+            "additions": {
+              "umbrella_policy": "$245 annually",
+              "fine_arts_rider": "$150 annually",
+              "jewelry_coverage_increase": "$80 annually"
+            },
+            "effective_dates": {
+              "umbrella_and_riders": "immediately",
+              "dwelling_and_deductible": "at renewal"
+            },
+            "documents_delivery": "within 7-10 days",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "policy_addition",
+          "card_key": "umbrella_policy_added",
+          "backstory": "Richard added a $1 million umbrella policy through State Farm for $245 annually. Sarah had recommended at least $1 million, possibly $2 million. The policy covers losses beyond home and auto policy limits, including lawsuits and legal defense costs. It starts immediately. Quote context: $200-$300 annually per million if auto and home are with the same insurer, or $400-$500 annually because Richard's auto is with Progressive.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "added_effective_immediately",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "umbrella_coverage": "$1,000,000",
+            "annual_premium": "$245",
+            "recommended_minimum": "$1,000,000",
+            "possibly_recommended": "$2,000,000",
+            "covers": [
+              "losses beyond home and auto policy limits",
+              "lawsuits",
+              "legal defense costs"
+            ],
+            "existing_home_liability_coverage": "$300,000",
+            "recommended_liability": "$500,000 or umbrella",
+            "quote_context": {
+              "same_insurer_auto_and_home": "$200-$300 annually per $1 million",
+              "auto_with_other_insurer": "$400-$500 annually",
+              "per_million_general_quote": "$200-$300 per year per million"
+            },
+            "effective_date": "immediately",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "flood_insurance_status",
+          "backstory": "Richard does not have flood insurance. Flood coverage is separate through NFIP. His address is in Flood Zone X, minimal flood risk, so coverage is optional but relatively cheap; estimated $400-$600 annually for $250,000 coverage. Richard said he might consider it later.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "not_purchased_considering_later",
+          "facts": {
+            "flood_insurance": false,
+            "provider": "NFIP",
+            "flood_zone": "Zone X",
+            "risk_level": "minimal",
+            "optional": true,
+            "estimated_annual_cost": "$400-$600",
+            "estimated_coverage": "$250,000",
+            "decision": "maybe later",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "earthquake_insurance_not_purchased",
+          "backstory": "Sarah noted earthquake coverage is worth considering in Seattle. It would cost about $800 annually with a 10% deductible. With the new $750,000 dwelling coverage, the deductible would be $75,000. Richard did not purchase it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "quoted_not_purchased",
+          "facts": {
+            "earthquake_coverage": false,
+            "location": "Seattle",
+            "annual_premium_estimate": "$800",
+            "deductible_percentage": "10% of dwelling coverage",
+            "deductible_amount_with_new_dwelling": "$75,000",
+            "new_dwelling_coverage": "$750,000",
+            "decision": "not purchased",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "fine_arts_rider_added",
+          "backstory": "Richard owns a painting worth about $15,000, which exceeds standard coverage. He added a fine arts rider for $15,000 coverage at about $150 per year with no deductible. It starts immediately.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "added_effective_immediately",
+          "facts": {
+            "item": "painting",
+            "item_value": "$15,000",
+            "rider_coverage": "$15,000",
+            "annual_cost": "$150",
+            "deductible": "none",
+            "effective_date": "immediately",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "jewelry_coverage_increased",
+          "backstory": "Richard's wife has about $8,000 in watches and earrings beyond her ring. Richard increased jewelry coverage to $20,000 total for an additional $80 per year. It starts immediately.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "added_effective_immediately",
+          "facts": {
+            "additional_items_value": "$8,000",
+            "items": [
+              "watches",
+              "earrings"
+            ],
+            "new_total_jewelry_coverage": "$20,000",
+            "additional_annual_cost": "$80",
+            "effective_date": "immediately",
+            "source": "home_insurance_001"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "home_insurance_001"
+      }
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "life_insurance_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "richard_chen_policy_profile",
+          "backstory": "Richard Chen is a Progressive auto insurance customer with policy PA-4478923-01, covering two vehicles. He works from home most of the time.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Richard Chen",
+            "policy_number": "PA-4478923-01",
+            "insurer": "Progressive Insurance",
+            "department": "Auto Insurance Service",
+            "vehicles_covered": 2,
+            "work_arrangement": "works from home mostly",
+            "renewal_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "vehicle",
+          "card_key": "vehicles_tesla_and_honda",
+          "backstory": "Policy PA-4478923-01 covers Richard Chen's 2023 Tesla Model Y and his wife's 2021 Honda CR-V.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "vehicles": [
+              {
+                "make": "Tesla",
+                "model": "Model Y",
+                "year": 2023,
+                "ownership": "Richard Chen"
+              },
+              {
+                "make": "Honda",
+                "model": "CR-V",
+                "year": 2021,
+                "ownership": "wife of Richard Chen"
+              }
+            ],
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "policy_coverage_limits_and_rental",
+          "backstory": "Both vehicles have comprehensive and collision coverage with $500 deductibles. Liability limits are 100/300/100, and rental reimbursement is $40 per day up to $1,200 per claim.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "comprehensive": true,
+            "collision": true,
+            "deductible": "$500",
+            "liability_limits": "100/300/100",
+            "liability_interpretation": {
+              "bodily_injury_per_person": "$100,000",
+              "bodily_injury_per_accident": "$300,000",
+              "property_damage": "$100,000"
+            },
+            "rental_reimbursement": {
+              "daily_limit": "$40/day",
+              "maximum_per_claim": "$1,200"
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "premium_and_discounts_baseline",
+          "backstory": "Before the changes made during the call, the 6-month premium was $1,847 total: $1,123 for the Tesla and $724 for the Honda. Discounts total $438 off from multi-car, safe driver, automatic payment, and paperless discounts.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "historical_baseline",
+          "facts": {
+            "original_6_month_premium": "$1,847",
+            "vehicle_premiums": {
+              "Tesla Model Y": "$1,123",
+              "Honda CR-V": "$724"
+            },
+            "discounts": [
+              "multi-car",
+              "safe driver",
+              "automatic payment",
+              "paperless"
+            ],
+            "total_discount_amount": "$438 off",
+            "policy_renewal_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "policy_change",
+          "card_key": "mileage_update_tesla_7000",
+          "backstory": "Richard updated the Tesla's annual mileage from 12,000 to 7,000 miles while the Honda remains at 12,000 miles. The change saves about $95 per 6 months and is effective at renewal.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "previous_annual_mileage": {
+              "Tesla Model Y": 12000,
+              "Honda CR-V": 12000
+            },
+            "updated_annual_mileage": {
+              "Tesla Model Y": 7000,
+              "Honda CR-V": 12000
+            },
+            "estimated_savings_6_months": "$95",
+            "effective_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "roadside_assistance_honda_added",
+          "backstory": "Richard added roadside assistance for the Honda CR-V only at $16 per 6 months. The Tesla already has its own roadside assistance through the app, so coverage was not added for it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "added_effective_at_renewal",
+          "facts": {
+            "roadside_assistance": {
+              "Honda CR-V": {
+                "added": true,
+                "cost_per_6_months": "$16"
+              },
+              "Tesla Model Y": {
+                "added": false,
+                "reason": "Tesla has own roadside assistance via app"
+              }
+            },
+            "effective_date": "2024-11-15",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "renewal_premium_1768",
+          "backstory": "After updating the Tesla's annual mileage and adding Honda roadside assistance, Richard's new 6-month premium is $1,768, effective at renewal on November 15, 2024.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "quoted_effective_at_renewal",
+          "facts": {
+            "policy_number": "PA-4478923-01",
+            "new_6_month_premium": "$1,768",
+            "effective_date": "2024-11-15",
+            "changes_included": [
+              "Tesla annual mileage reduced to 7,000",
+              "Honda roadside assistance added"
+            ],
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "accident_forgiveness_status",
+          "backstory": "Richard is enrolled in small accident forgiveness, meaning a first claim under $500 will not raise rates. Large accident forgiveness is available for $89 more per 6 months and covers any first accident, but Richard did not purchase it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "small_active_large_not_purchased",
+          "facts": {
+            "small_accident_forgiveness": {
+              "enrolled": true,
+              "benefit": "first claim under $500 will not raise rates"
+            },
+            "large_accident_forgiveness": {
+              "available": true,
+              "cost": "$89 more per 6 months",
+              "benefit": "covers any first accident",
+              "purchased": false
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "quote",
+          "card_key": "son_16_driver_addition_quote",
+          "backstory": "Richard's son recently turned 16. Adding him as a 16-year-old male driver would increase the premium by $800-$1,200 per 6 months. A defensive driving course could save 10-15%, or $100-$150 off that increase. Richard will wait until his son actually gets a license.",
+          "person": "Richard Chen's son",
+          "relationship": "son of policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "not_added_waiting_for_license",
+          "facts": {
+            "son_age": 16,
+            "gender": "male",
+            "driver_added": false,
+            "planned_action": "wait until son gets license",
+            "estimated_premium_increase_6_months": "$800-$1,200",
+            "defensive_driving_course_savings": "10-15% or $100-$150 off increase",
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "discount_program",
+          "card_key": "snapshot_program_consideration",
+          "backstory": "Richard is considering Progressive's Snapshot usage-based program. It can save up to 30%, tracks hard braking, acceleration, time of day, and mileage but not specific locations, guarantees no rate increase, and requires 6 months of use before the discount becomes permanent. Most safe drivers save 10-15%. Richard has not enrolled.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "considering_not_enrolled",
+          "facts": {
+            "program": "Snapshot",
+            "potential_savings": "up to 30%",
+            "typical_safe_driver_savings": "10-15%",
+            "tracks": [
+              "hard braking",
+              "acceleration",
+              "time of day",
+              "mileage"
+            ],
+            "location_tracking": false,
+            "rate_increase_guarantee": "no rate increase",
+            "usage_period": "6 months",
+            "discount_after_period": "permanent",
+            "enrolled": false,
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_detail",
+          "card_key": "glass_and_diminished_value",
+          "backstory": "Richard's comprehensive coverage covers glass with the $500 deductible; windshield repairs waive the deductible, but replacement requires it. Tesla windshield replacement can be $1,500 or more due to sensors and cameras. Diminished value is not covered first-party but can be pursued from an at-fault third party's insurer.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "active",
+          "facts": {
+            "glass_coverage": {
+              "covered_under": "comprehensive",
+              "deductible": "$500",
+              "windshield_repair": "deductible waived",
+              "windshield_replacement": "deductible applies",
+              "tesla_windshield_replacement_estimate": "$1,500+"
+            },
+            "diminished_value": {
+              "first_party_coverage": false,
+              "third_party_at_fault": "can pursue from at-fault insurer"
+            },
+            "source": "auto_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_review",
+          "card_key": "higher_limits_umbrella_suggestion",
+          "backstory": "Tom noted that Richard's 100/300/100 liability limits are above state minimums, but given the vehicle values he might consider higher limits or umbrella coverage. On 2024-10-05 Richard addressed this by purchasing a $1 million umbrella policy through State Farm for $245 annually.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-09-10 11:00:00",
+          "status": "recommendation_addressed_by_umbrella_purchase",
+          "facts": {
+            "recommendation": "consider higher liability limits or umbrella coverage",
+            "reason": "vehicle values",
+            "existing_liability_limits": "100/300/100",
+            "purchased": true,
+            "purchase_date": "2024-10-05",
+            "umbrella_coverage": "$1,000,000",
+            "umbrella_annual_premium": "$245",
+            "purchased_insurer": "State Farm",
+            "updated_at": "2024-10-05 14:30:00",
+            "source": "auto_insurance_001",
+            "update_source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "customer_profile",
+          "card_key": "richard_chen_homeowners_profile",
+          "backstory": "Richard Chen holds a State Farm homeowners insurance policy SF-HO-8834521 for his home at 4421 Maple Street, Seattle. He also has auto insurance with Progressive.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "active",
+          "facts": {
+            "name": "Richard Chen",
+            "policy_number": "SF-HO-8834521",
+            "insurer": "State Farm Insurance",
+            "department": "Homeowners Insurance",
+            "property_address": "4421 Maple Street, Seattle",
+            "auto_insurer": "Progressive",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "home_property_details",
+          "backstory": "Richard Chen's home at 4421 Maple Street, Seattle was purchased in 2019. He estimates its current market value at about $875,000 via Zillow. Construction costs have increased about 30% since 2019, and dwelling coverage is based on rebuild cost rather than market value.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "active",
+          "facts": {
+            "property_address": "4421 Maple Street, Seattle",
+            "purchase_year": 2019,
+            "estimated_market_value": "$875,000",
+            "valuation_source": "Zillow",
+            "construction_cost_increase_since_2019": "about 30%",
+            "dwelling_coverage_basis": "rebuild cost, not market value",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "dwelling_coverage_increased_750k",
+          "backstory": "Richard increased his State Farm homeowners dwelling coverage from $650,000 to $750,000, effective at renewal. Sarah had recommended $750,000-$800,000. Personal property coverage automatically increased to $562,500, which is 75% of dwelling coverage. The change adds about $280 annually.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "previous_dwelling_coverage": "$650,000",
+            "new_dwelling_coverage": "$750,000",
+            "recommended_range": "$750,000-$800,000",
+            "personal_property_coverage": "$562,500",
+            "personal_property_percentage": "75% of dwelling",
+            "annual_premium_impact": "about $280 increase",
+            "effective_date": "at renewal",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "deductible_increased_2500",
+          "backstory": "Richard increased his homeowners deductible from $1,000 to $2,500, effective at renewal, saving about $195 annually.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "previous_deductible": "$1,000",
+            "new_deductible": "$2,500",
+            "estimated_annual_savings": "$195",
+            "effective_date": "at renewal",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "homeowners_premium_after_dwelling_deductible",
+          "backstory": "Richard's original State Farm homeowners annual premium was $1,847. After increasing dwelling coverage to $750,000 and the deductible to $2,500, the annual premium becomes $1,932, effective at renewal.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "approved_effective_at_renewal",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "original_annual_premium": "$1,847",
+            "new_annual_premium": "$1,932",
+            "changes_included": [
+              "dwelling coverage increased to $750,000",
+              "deductible increased to $2,500"
+            ],
+            "effective_date": "at renewal",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "premium",
+          "card_key": "homeowners_final_premium_with_umbrella_riders",
+          "backstory": "After adding a $1 million umbrella policy, a fine arts rider, and increased jewelry coverage, Richard's State Farm homeowners annual premium is $2,307. The umbrella and riders start immediately; dwelling and deductible changes take effect at renewal. New documents will arrive within 7-10 days.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "active_with_mixed_effective_dates",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "final_annual_premium": "$2,307",
+            "additions": {
+              "umbrella_policy": "$245 annually",
+              "fine_arts_rider": "$150 annually",
+              "jewelry_coverage_increase": "$80 annually"
+            },
+            "effective_dates": {
+              "umbrella_and_riders": "immediately",
+              "dwelling_and_deductible": "at renewal"
+            },
+            "documents_delivery": "within 7-10 days",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "policy_addition",
+          "card_key": "umbrella_policy_added",
+          "backstory": "Richard added a $1 million umbrella policy through State Farm for $245 annually. Sarah had recommended at least $1 million, possibly $2 million. The policy covers losses beyond home and auto policy limits, including lawsuits and legal defense costs. It starts immediately. Quote context: $200-$300 annually per million if auto and home are with the same insurer, or $400-$500 annually because Richard's auto is with Progressive.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "added_effective_immediately",
+          "facts": {
+            "policy_number": "SF-HO-8834521",
+            "umbrella_coverage": "$1,000,000",
+            "annual_premium": "$245",
+            "recommended_minimum": "$1,000,000",
+            "possibly_recommended": "$2,000,000",
+            "covers": [
+              "losses beyond home and auto policy limits",
+              "lawsuits",
+              "legal defense costs"
+            ],
+            "existing_home_liability_coverage": "$300,000",
+            "recommended_liability": "$500,000 or umbrella",
+            "quote_context": {
+              "same_insurer_auto_and_home": "$200-$300 annually per $1 million",
+              "auto_with_other_insurer": "$400-$500 annually",
+              "per_million_general_quote": "$200-$300 per year per million"
+            },
+            "effective_date": "immediately",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "flood_insurance_status",
+          "backstory": "Richard does not have flood insurance. Flood coverage is separate through NFIP. His address is in Flood Zone X, minimal flood risk, so coverage is optional but relatively cheap; estimated $400-$600 annually for $250,000 coverage. Richard said he might consider it later.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "not_purchased_considering_later",
+          "facts": {
+            "flood_insurance": false,
+            "provider": "NFIP",
+            "flood_zone": "Zone X",
+            "risk_level": "minimal",
+            "optional": true,
+            "estimated_annual_cost": "$400-$600",
+            "estimated_coverage": "$250,000",
+            "decision": "maybe later",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "earthquake_insurance_not_purchased",
+          "backstory": "Sarah noted earthquake coverage is worth considering in Seattle. It would cost about $800 annually with a 10% deductible. With the new $750,000 dwelling coverage, the deductible would be $75,000. Richard did not purchase it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "quoted_not_purchased",
+          "facts": {
+            "earthquake_coverage": false,
+            "location": "Seattle",
+            "annual_premium_estimate": "$800",
+            "deductible_percentage": "10% of dwelling coverage",
+            "deductible_amount_with_new_dwelling": "$75,000",
+            "new_dwelling_coverage": "$750,000",
+            "decision": "not purchased",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "fine_arts_rider_added",
+          "backstory": "Richard owns a painting worth about $15,000, which exceeds standard coverage. He added a fine arts rider for $15,000 coverage at about $150 per year with no deductible. It starts immediately.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "added_effective_immediately",
+          "facts": {
+            "item": "painting",
+            "item_value": "$15,000",
+            "rider_coverage": "$15,000",
+            "annual_cost": "$150",
+            "deductible": "none",
+            "effective_date": "immediately",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_change",
+          "card_key": "jewelry_coverage_increased",
+          "backstory": "Richard's wife has about $8,000 in watches and earrings beyond her ring. Richard increased jewelry coverage to $20,000 total for an additional $80 per year. It starts immediately.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-10-05 14:30:00",
+          "status": "added_effective_immediately",
+          "facts": {
+            "additional_items_value": "$8,000",
+            "items": [
+              "watches",
+              "earrings"
+            ],
+            "new_total_jewelry_coverage": "$20,000",
+            "additional_annual_cost": "$80",
+            "effective_date": "immediately",
+            "source": "home_insurance_001"
+          }
+        },
+        {
+          "category": "customer_profile",
+          "card_key": "richard_chen_life_insurance_profile",
+          "backstory": "Richard Chen is a Northwestern Mutual life insurance client with a 20-year term policy and a whole life policy. He is 44, married to Lisa Chen, and has children Emma and James.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "active",
+          "facts": {
+            "name": "Richard Chen",
+            "ssn": "445-67-8923",
+            "age": 44,
+            "spouse": "Lisa Chen",
+            "children": [
+              "Emma",
+              "James"
+            ],
+            "insurer": "Northwestern Mutual",
+            "department": "Life Insurance Service",
+            "policies": [
+              "20-year term $1,000,000",
+              "whole life $250,000"
+            ],
+            "source": "life_insurance_001"
+          }
+        },
+        {
+          "category": "policy",
+          "card_key": "term_life_policy_1m",
+          "backstory": "Richard's Northwestern Mutual 20-year term policy provides $1 million coverage and started in 2018. It is 6 years into the term with 14 years remaining and a level $89 monthly premium. A disability waiver of premium rider is included. Richard added an accelerated death benefit rider for $8 monthly, bringing the term premium to $97 monthly.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "active_with_added_rider_confirmed",
+          "facts": {
+            "policy_type": "20-year term life",
+            "coverage": "$1,000,000",
+            "start_year": 2018,
+            "term_length_years": 20,
+            "years_into_term": 6,
+            "years_remaining": 14,
+            "base_monthly_premium": "$89",
+            "final_monthly_premium": "$97",
+            "level_premium": true,
+            "riders": {
+              "waiver_of_premium_for_disability": true,
+              "accelerated_death_benefit": {
+                "added": true,
+                "monthly_cost": "$8"
+              }
+            },
+            "waiver_detail": "pays premiums if unable to work in occupation for 6 months",
+            "after_term_options": [
+              "convert to permanent insurance",
+              "renew annually at higher rates based on age"
+            ],
+            "source": "life_insurance_001"
+          }
+        },
+        {
+          "category": "policy",
+          "card_key": "whole_life_policy_250k",
+          "backstory": "Richard's Northwestern Mutual whole life policy provides $250,000 coverage, started in 2010, with a $287 monthly premium. Cash value is $34,782, growing tax-deferred with a guaranteed 4% annual rate plus dividends; last year's total return was 5.8%. He can borrow up to 90% at 5% interest, about $31,000 available. It includes waiver of premium and accelerated death benefit riders.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "active",
+          "facts": {
+            "policy_type": "whole life",
+            "coverage": "$250,000",
+            "start_year": 2010,
+            "monthly_premium": "$287",
+            "cash_value": "$34,782",
+            "guaranteed_annual_rate": "4%",
+            "dividends": true,
+            "last_year_total_return": "5.8%",
+            "loan_max_percentage": "90%",
+            "loan_interest_rate": "5%",
+            "loan_available": "about $31,000",
+            "riders": [
+              "waiver of premium",
+              "accelerated death benefit"
+            ],
+            "accelerated_death_benefit_detail": "access up to 50% of death benefit if terminally ill with less than 12 months to live",
+            "source": "life_insurance_001"
+          }
+        },
+        {
+          "category": "beneficiary",
+          "card_key": "life_insurance_beneficiaries",
+          "backstory": "Lisa Chen is primary beneficiary on both Northwestern Mutual policies. If Lisa is not living, children Emma and James are contingent beneficiaries and split 50/50.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "active",
+          "facts": {
+            "primary_beneficiary": {
+              "name": "Lisa Chen",
+              "allocation": "100%"
+            },
+            "contingent_beneficiaries": [
+              {
+                "name": "Emma",
+                "allocation": "50%"
+              },
+              {
+                "name": "James",
+                "allocation": "50%"
+              }
+            ],
+            "applies_to": [
+              "20-year term policy",
+              "whole life policy"
+            ],
+            "source": "life_insurance_001"
+          }
+        },
+        {
+          "category": "quote",
+          "card_key": "additional_term_1m_quote",
+          "backstory": "At age 44, Richard could add another $1 million term policy for about $110 monthly. Combined with his existing $1 million term, total term coverage would be $2 million for $199 monthly, plus $250,000 whole life for $2.25 million total. At age 58, a new 20-year $1 million term would cost roughly $400-$500 monthly. Richard did not add the additional term coverage.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "quoted_not_purchased",
+          "facts": {
+            "additional_coverage": "$1,000,000",
+            "additional_monthly_premium_about": "$110",
+            "combined_term_coverage": "$2,000,000",
+            "combined_term_monthly_premium_about": "$199",
+            "total_life_coverage_with_whole_life": "$2,250,000",
+            "age": 44,
+            "future_age_58_quote": "$400-$500 monthly for $1 million 20-year term",
+            "purchased": false,
+            "source": "life_insurance_001"
+          }
+        },
+        {
+          "category": "coverage_review",
+          "card_key": "long_term_care_consideration",
+          "backstory": "David discussed long-term care insurance with Richard. At 44, premiums are lower; estimated $2,000-$3,000 annually for good coverage. Coverage includes nursing home, assisted living, and home health care if unable to perform daily activities. Richard will discuss with Lisa and did not purchase it.",
+          "person": "Richard Chen",
+          "relationship": "policyholder",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "considering_not_purchased",
+          "facts": {
+            "purchased": false,
+            "estimated_annual_premium": "$2,000-$3,000",
+            "age_consideration": 44,
+            "coverage": [
+              "nursing home",
+              "assisted living",
+              "home health care"
+            ],
+            "trigger": "unable to perform daily activities",
+            "statistic": "70% of people need some long-term care after 65",
+            "nursing_home_cost": "$100,000+ per year",
+            "next_step": "discuss with wife",
+            "quote_both_possible": true,
+            "source": "life_insurance_001"
+          }
+        },
+        {
+          "category": "quote",
+          "card_key": "spouse_life_insurance_quote",
+          "backstory": "Richard's wife Lisa Chen, age 42 and healthy, has life insurance only through her work. David noted work coverage may end if she leaves the job and recommended personal coverage of about $800,000. A 20-year term policy for $800,000 was quoted at about $55 monthly. Richard will discuss it with Lisa; she would need her own policy.",
+          "person": "Lisa Chen",
+          "relationship": "wife of Richard Chen",
+          "timestamp": "2024-11-02 16:00:00",
+          "status": "quoted_not_purchased",
+          "facts": {
+            "age": 42,
+            "health": "healthy",
+            "current_coverage": "through her work only",
+            "recommended_coverage": "$800,000",
+            "quote": "20-year term for $800,000 at about $55 monthly",
+            "purchased": false,
+            "needs_own_policy": true,
+            "work_coverage_risk": "ends if she leaves the job",
+            "next_step": "discuss with Lisa",
+            "source": "life_insurance_001"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "life_insurance_001"
+      }
+    }
+  ]
+}

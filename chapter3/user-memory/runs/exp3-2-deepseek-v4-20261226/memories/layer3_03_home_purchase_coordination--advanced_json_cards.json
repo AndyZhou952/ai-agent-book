@@ -1,0 +1,1336 @@
+{
+  "test_id": "layer3_03_home_purchase_coordination",
+  "layer": "layer3",
+  "title": "Home Purchase Timeline - Loan, Insurance, and Moving Coordination",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "household",
+      "card_key": "household_michael_lisa_chen",
+      "backstory": "Michael and Lisa Chen are married first-time homebuyers in Portland, Oregon, who applied for mortgage pre-approval with Wells Fargo Home Mortgage.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "married couple; co-applicants",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "names": {
+          "primary": "Michael Chen",
+          "spouse": "Lisa Chen"
+        },
+        "marital_status": "married",
+        "first_time_homebuyers": true,
+        "date_of_birth": {
+          "Michael Chen": "1990-03-15",
+          "Lisa Chen": "1991-07-08"
+        },
+        "current_address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon 97210",
+        "length_at_current_address": "3 years",
+        "lease_expiration": "January 2025",
+        "location": "Portland, Oregon",
+        "ssn_provided": true,
+        "ssn_values_retained": false
+      }
+    },
+    {
+      "category": "financial_profile",
+      "card_key": "income_employment_chen",
+      "backstory": "Michael and Lisa Chen provided employment and income details for their mortgage pre-approval.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "primary applicant and co-applicant",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "michael_employment": {
+          "employer": "TechCorp Solutions",
+          "role": "software engineer",
+          "tenure": "4 years as of September 2024",
+          "base_salary": 115000,
+          "annual_bonus_range": "$15,000-$20,000",
+          "bonus_underwriting": "two-year average can be used"
+        },
+        "lisa_employment": {
+          "employer": "Portland Marketing Group",
+          "role": "marketing manager",
+          "tenure": "just over 2 years as of 2024-08-20",
+          "annual_salary": 85000
+        },
+        "combined_base_income": 200000,
+        "combined_income_note": "about $200,000 base plus bonuses"
+      }
+    },
+    {
+      "category": "financial_profile",
+      "card_key": "debts_credit_chen",
+      "backstory": "Michael and Lisa Chen disclosed debts and had credit pulled during the pre-approval call.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "primary applicant and co-applicant",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "car_loan": {
+          "balance_remaining": 15000,
+          "monthly_payment": 450
+        },
+        "student_loans": "none; paid off in 2023",
+        "credit_card_debt": "paid monthly; approximately $2,000 balance at any time",
+        "credit_scores": {
+          "Michael Chen": 762,
+          "Lisa Chen": 758
+        },
+        "credit_pulled": "2024-08-20",
+        "credit_assessment": "excellent"
+      }
+    },
+    {
+      "category": "home_search",
+      "card_key": "purchase_goals_chen",
+      "backstory": "Michael and Lisa Chen described their home price range, down payment savings, and possible gift funds.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "homebuyers",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "target_price_range": "$400,000-$450,000",
+        "down_payment_savings": 50000,
+        "potential_gift": "about $30,000 from Michael's parents",
+        "gift_funds_acceptable": "with gift letter",
+        "down_payment_goal": "20% to avoid PMI",
+        "note": "$50,000 savings plus about $30,000 gift would be close to 20% on a $400,000 home",
+        "loan_type_considered": "30-year fixed",
+        "choice": "plan to try for 20% down rather than 15%"
+      }
+    },
+    {
+      "category": "mortgage_preapproval",
+      "card_key": "preapproval_wf_pa_2024_778341",
+      "backstory": "Jennifer at Wells Fargo Home Mortgage completed a mortgage pre-approval for Michael and Lisa Chen.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "borrowers/applicants",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "lender": "Wells Fargo Home Mortgage",
+        "loan_officer": "Jennifer",
+        "status": "pre-approved",
+        "preapproval_amount_up_to": 480000,
+        "reference_number": "WF-PA-2024-778341",
+        "issued_date": "2024-08-20",
+        "expiration_date": "2024-11-20",
+        "validity_period": "90 days",
+        "extension": "available by calling Wells Fargo",
+        "use": "can be shown to sellers and included with offers",
+        "underwriting_after_offer": "full underwriting after accepted offer"
+      }
+    },
+    {
+      "category": "mortgage_terms",
+      "card_key": "loan_terms_rates_wf_2024-08-20",
+      "backstory": "Wells Fargo Home Mortgage outlined loan terms and rates for the Chens' 30-year fixed mortgage.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "borrowers/applicants",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "loan_type": "30-year fixed",
+        "rate_with_20_percent_down": "6.875%",
+        "rate_with_15_percent_down": "6.95%",
+        "pmi_with_15_percent_down": "about $150/month",
+        "decision": "aim for 20% down",
+        "current_rates_as_of": "2024-08-20",
+        "typical_time_to_close_after_accepted_offer": "30-45 days",
+        "holiday_note": "December holidays can slow closing"
+      }
+    },
+    {
+      "category": "closing_costs",
+      "card_key": "closing_cost_estimates_chen",
+      "backstory": "Wells Fargo Home Mortgage estimated closing costs and cash needed for the Chens' purchase.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "borrowers/applicants",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "down_payment_at_20_percent_on_450k": 90000,
+        "closing_costs_typical": "2-3% of purchase price",
+        "closing_costs_on_450k": "$9,000-$13,500; final call estimate $10,000-$13,000",
+        "total_cash_needed_estimate": "approximately $100,000-$103,000 at closing with 20% down",
+        "exact_amount_timing": "three days before closing",
+        "origination_fee": "1% of loan amount",
+        "other_fees": [
+          "recording fees",
+          "prepaid taxes"
+        ],
+        "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+        "appraisal_cost": "$500-$600, paid by buyer at time of appraisal"
+      }
+    },
+    {
+      "category": "mortgage_process",
+      "card_key": "required_documents_next_steps_chen",
+      "backstory": "Wells Fargo Home Mortgage explained the documents and steps needed after the Chens find a home.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "borrowers/applicants",
+      "timestamp": "2024-08-20 11:00:00",
+      "status": "active",
+      "facts": {
+        "required_for_final_approval": [
+          "pay stubs",
+          "two years tax returns",
+          "two months bank statements",
+          "purchase agreement"
+        ],
+        "homeowners_insurance": "required before closing; shop after offer accepted; Wells Fargo must be listed as mortgagee",
+        "appraisal": "ordered after accepted offer; appraisal contingency important; if appraisal is below purchase price, negotiate or bring more cash",
+        "title_search": "handled by title company",
+        "wire_safety": "wire transfer is safest; always verify instructions by phone before sending money and never wire without calling Wells Fargo to verify",
+        "preapproval_letter": "agent includes with offers"
+      }
+    },
+    {
+      "category": "property",
+      "card_key": "property_5522_oak_valley_drive",
+      "backstory": "Michael and Lisa Chen are buying 5522 Oak Valley Drive; their offer was accepted on 2024-11-16 and closing is scheduled for 2024-12-20. The home is described as a three-bedroom, two-story house with a garage in Portland, 97220.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "buyers / prospective owners",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "under_contract",
+      "facts": {
+        "address": "5522 Oak Valley Drive",
+        "list_price": 425000,
+        "property_age": "15 years old",
+        "sellers_motivation": "relocating for work; need to sell quickly",
+        "other_offers_as_of_2024-11-15": "two other offers already submitted",
+        "included_items": [
+          "all appliances",
+          "the shed",
+          "patio furniture the sellers mentioned leaving"
+        ],
+        "offer_accepted_date": "2024-11-16",
+        "closing_date": "2024-12-20",
+        "zip": "97220",
+        "bedrooms": 3,
+        "stories": 2,
+        "garage": true,
+        "source_session": "moving_company_quote_003"
+      }
+    },
+    {
+      "category": "purchase_offer",
+      "card_key": "offer_oak_valley_chen_2024-11-15",
+      "backstory": "Michael and Lisa Chen's offer on 5522 Oak Valley Drive, prepared on 2024-11-15, was accepted on 2024-11-16. Closing remains scheduled for 2024-12-20.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "buyers making an offer",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "accepted",
+      "facts": {
+        "buyer_agent": "Emma",
+        "keller_williams_coordinator": "Tom",
+        "property": "5522 Oak Valley Drive",
+        "offer_price": 435000,
+        "amount_over_list": 10000,
+        "earnest_money": 10000,
+        "earnest_money_check_payable_to": "Keller Williams Trust Account",
+        "contingencies": {
+          "inspection_days": 10,
+          "financing_days": 21
+        },
+        "closing_date": "2024-12-20",
+        "closing_timeline_note": "35 days from 2024-11-15; right before Christmas and intended to strengthen the offer",
+        "down_payment_percent": "20%",
+        "down_payment_amount": 87000,
+        "gift_funds": "$30,000 from Michael's parents",
+        "gift_documentation": "parents must sign a gift letter stating the funds are a gift, not a loan; they are ready to do so",
+        "signing_appointment": "2024-11-15 6:30 PM at Keller Williams; both Michael and Lisa must sign",
+        "items_to_bring": [
+          "pre-approval letter",
+          "earnest money check"
+        ],
+        "seller_response": "accepted on 2024-11-16",
+        "offer_strengths": [
+          "$10,000 over asking",
+          "solid Wells Fargo pre-approval",
+          "flexible closing timeline"
+        ],
+        "lease_note": "current lease ends January 2025; Michael and Lisa can go month-to-month if needed",
+        "acceptance_date": "2024-11-16",
+        "source_session": "home_purchase_offer_002"
+      }
+    },
+    {
+      "category": "mortgage_preapproval",
+      "card_key": "preapproval_extension_needed_oak_valley_chen",
+      "backstory": "During the 2024-11-15 offer call, Tom noted that the Chens' Wells Fargo pre-approval expires on 2024-11-20, while the proposed closing date is 2024-12-20. As of the 2024-11-18 moving call, no extension confirmation was recorded.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "borrowers/applicants",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "action_required",
+      "facts": {
+        "lender": "Wells Fargo Home Mortgage",
+        "loan_officer": "Jennifer",
+        "preapproval_reference": "WF-PA-2024-778341",
+        "preapproval_expiration": "2024-11-20",
+        "target_closing_date": "2024-12-20",
+        "issue": "pre-approval must remain valid through closing; extension needed",
+        "action": "Michael plans to call Wells Fargo on Monday 2024-11-18",
+        "planned_call_date": "2024-11-18",
+        "extension_status": "not yet confirmed as of 2024-11-18; pre-approval expires 2024-11-20",
+        "backup_lender_discussion": "Michael asked about getting pre-qualified with another lender as backup; Tom said the Wells Fargo approval is solid, but the expiration must be extended",
+        "source_session": "home_purchase_offer_002"
+      }
+    },
+    {
+      "category": "closing_planning",
+      "card_key": "post_offer_checklist_oak_valley_chen",
+      "backstory": "Tom at Keller Williams outlined post-offer tasks for the Chens if their offer on 5522 Oak Valley Drive is accepted. The offer was accepted on 2024-11-16; as of 2024-11-18 the moving company is booked, but inspection and homeowner's insurance still need action.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "buyers",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "active",
+      "facts": {
+        "offer_accepted_date": "2024-11-16",
+        "homeowners_insurance": "must be obtained before closing; proof usually due by 2024-12-13",
+        "estimated_homeowners_insurance_cost": "$1,200-$1,800 annually for a $435,000 home",
+        "inspection": "schedule immediately; not yet confirmed in this session",
+        "inspection_cost_estimate": "$400-$500 for this home size",
+        "inspection_scope": [
+          "roof",
+          "foundation",
+          "plumbing",
+          "electrical",
+          "HVAC",
+          "appliances"
+        ],
+        "inspector_recommendations": "Tom will provide three names on the evening of 2024-11-15",
+        "inspection_contingency_use": "if problems are found, buyers can negotiate repairs or credits; if major issues, the inspection contingency may allow walking away",
+        "movers": "booked with Allied Van Lines for 2024-12-21; confirmation ALV-122124",
+        "final_walkthrough": "usually the day before closing; verify agreed repairs are done, no damage, and included items remain",
+        "utilities": "call utilities about a week before closing to schedule transfer for closing day",
+        "additional_tasks": [
+          "mail forwarding",
+          "update address everywhere"
+        ],
+        "source_session": "moving_company_quote_003"
+      }
+    },
+    {
+      "category": "moving_services",
+      "card_key": "moving_booking_allied_2024-11-18",
+      "backstory": "Michael Chen booked a local move with Paul at Allied Van Lines for the day after closing on the Oak Valley Drive house. The move is contingent on closing.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "customers / moving clients",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "confirmed",
+      "facts": {
+        "moving_company": "Allied Van Lines",
+        "agent": "Paul",
+        "confirmation_number": "ALV-122124",
+        "move_date": "2024-12-21",
+        "crew_arrival_time": "12:00 PM (noon)",
+        "estimated_completion_time": "5:00 PM",
+        "deposit_required": 300,
+        "deposit_purpose": "to hold the date",
+        "balance_due": "day of move, after completion",
+        "payment_methods": "all major credit cards",
+        "closing_contingency": true,
+        "confirmation_call_date": "2024-12-19",
+        "rescheduling_note": "call immediately if closing delayed; December is very busy; deposit lost for last-minute postponement unless weather-related",
+        "contact_phone": "503-555-8823",
+        "source_session": "moving_company_quote_003"
+      }
+    },
+    {
+      "category": "moving_costs",
+      "card_key": "moving_estimate_allied_2024-11-18",
+      "backstory": "Paul at Allied Van Lines estimated the Chens' move cost based on a 3-man crew and truck at an hourly rate, plus a moving kit and piano surcharge.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "customers / moving clients",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "active",
+      "facts": {
+        "hourly_rate": 180,
+        "crew": "3-man crew and truck",
+        "estimated_duration": "4-5 hours",
+        "base_labor_estimate": 900,
+        "moving_kit_price": 149,
+        "moving_kit_includes": "30 boxes of various sizes",
+        "piano_surcharge": 200,
+        "estimated_total": 1250,
+        "estimate_qualification": "approximately; could be less if faster or more if longer",
+        "piano_details": "upright piano, old and heavy; moving to main-floor living room; no stairs surcharge",
+        "specialty_items": "65-inch TV packed specially, included in hourly rate",
+        "furniture_disassembly": "included; keep hardware in labeled bags",
+        "packing_services": "Chens will pack themselves",
+        "source_session": "moving_company_quote_003"
+      }
+    },
+    {
+      "category": "moving_logistics",
+      "card_key": "moving_logistics_allied_2024-11-18",
+      "backstory": "Paul gathered details about both locations, packing materials, and the moving-day plan for the Chens' move.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "customers / moving clients",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "confirmed",
+      "facts": {
+        "origin_address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon 97210",
+        "origin_details": "two-bedroom apartment, about 1,100 square feet, fourth floor with elevator",
+        "destination_address": "5522 Oak Valley Drive, Portland, Oregon 97220",
+        "destination_details": "three-bedroom, two-story house with garage",
+        "distance": "about 12 miles",
+        "boxes_delivery_date": "2024-11-25",
+        "boxes_delivery_conflict": "Paul said 'after Thanksgiving,' but the stated date 2024-11-25 is before Thanksgiving 2024 (2024-11-28)",
+        "packing_tips": "label everything with room and contents; pack heavy items in small boxes; use padding/towels/linens for fragile items",
+        "moving_day_plan": "Lisa at apartment; Michael at house; one person at each location ideal",
+        "pathways": "clear pathways at both locations",
+        "insurance_basic": "60 cents per pound",
+        "insurance_additional": "additional coverage available; check homeowner's or renter's insurance for moving coverage",
+        "source_session": "moving_company_quote_003"
+      }
+    },
+    {
+      "category": "insurance",
+      "card_key": "homeowners_insurance_chen_2024-11-18",
+      "backstory": "During the moving call, Paul reminded Michael that homeowner's insurance must be in place before closing and recommended getting quotes.",
+      "person": "Michael Chen and Lisa Chen",
+      "relationship": "homebuyers",
+      "timestamp": "2024-11-18 10:00:00",
+      "status": "action_required",
+      "facts": {
+        "required_before_closing": true,
+        "proof_deadline": "2024-12-13",
+        "recommended_insurers": [
+          "State Farm",
+          "Allstate",
+          "Liberty Mutual"
+        ],
+        "bundling_discount": "bundle with auto for discounts",
+        "current_auto_insurer": "Progressive",
+        "action": "check whether Progressive offers homeowner's insurance and get quotes from multiple companies",
+        "moving_coverage_note": "basic moving coverage is 60 cents per pound; check homeowner's or renter's insurance for moving coverage",
+        "source_session": "moving_company_quote_003"
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "mortgage_preapproval_001",
+      "memory": [
+        {
+          "category": "household",
+          "card_key": "household_michael_lisa_chen",
+          "backstory": "Michael and Lisa Chen are married first-time homebuyers in Portland, Oregon, who applied for mortgage pre-approval with Wells Fargo Home Mortgage.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "married couple; co-applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "names": {
+              "primary": "Michael Chen",
+              "spouse": "Lisa Chen"
+            },
+            "marital_status": "married",
+            "first_time_homebuyers": true,
+            "date_of_birth": {
+              "Michael Chen": "1990-03-15",
+              "Lisa Chen": "1991-07-08"
+            },
+            "current_address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon 97210",
+            "length_at_current_address": "3 years",
+            "lease_expiration": "January 2025",
+            "location": "Portland, Oregon",
+            "ssn_provided": true,
+            "ssn_values_retained": false
+          }
+        },
+        {
+          "category": "financial_profile",
+          "card_key": "income_employment_chen",
+          "backstory": "Michael and Lisa Chen provided employment and income details for their mortgage pre-approval.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "primary applicant and co-applicant",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "michael_employment": {
+              "employer": "TechCorp Solutions",
+              "role": "software engineer",
+              "tenure": "4 years as of September 2024",
+              "base_salary": 115000,
+              "annual_bonus_range": "$15,000-$20,000",
+              "bonus_underwriting": "two-year average can be used"
+            },
+            "lisa_employment": {
+              "employer": "Portland Marketing Group",
+              "role": "marketing manager",
+              "tenure": "just over 2 years as of 2024-08-20",
+              "annual_salary": 85000
+            },
+            "combined_base_income": 200000,
+            "combined_income_note": "about $200,000 base plus bonuses"
+          }
+        },
+        {
+          "category": "financial_profile",
+          "card_key": "debts_credit_chen",
+          "backstory": "Michael and Lisa Chen disclosed debts and had credit pulled during the pre-approval call.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "primary applicant and co-applicant",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "car_loan": {
+              "balance_remaining": 15000,
+              "monthly_payment": 450
+            },
+            "student_loans": "none; paid off in 2023",
+            "credit_card_debt": "paid monthly; approximately $2,000 balance at any time",
+            "credit_scores": {
+              "Michael Chen": 762,
+              "Lisa Chen": 758
+            },
+            "credit_pulled": "2024-08-20",
+            "credit_assessment": "excellent"
+          }
+        },
+        {
+          "category": "home_search",
+          "card_key": "purchase_goals_chen",
+          "backstory": "Michael and Lisa Chen described their home price range, down payment savings, and possible gift funds.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "homebuyers",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "target_price_range": "$400,000-$450,000",
+            "down_payment_savings": 50000,
+            "potential_gift": "about $30,000 from Michael's parents",
+            "gift_funds_acceptable": "with gift letter",
+            "down_payment_goal": "20% to avoid PMI",
+            "note": "$50,000 savings plus about $30,000 gift would be close to 20% on a $400,000 home",
+            "loan_type_considered": "30-year fixed",
+            "choice": "plan to try for 20% down rather than 15%"
+          }
+        },
+        {
+          "category": "mortgage_preapproval",
+          "card_key": "preapproval_wf_pa_2024_778341",
+          "backstory": "Jennifer at Wells Fargo Home Mortgage completed a mortgage pre-approval for Michael and Lisa Chen.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "lender": "Wells Fargo Home Mortgage",
+            "loan_officer": "Jennifer",
+            "status": "pre-approved",
+            "preapproval_amount_up_to": 480000,
+            "reference_number": "WF-PA-2024-778341",
+            "issued_date": "2024-08-20",
+            "expiration_date": "2024-11-20",
+            "validity_period": "90 days",
+            "extension": "available by calling Wells Fargo",
+            "use": "can be shown to sellers and included with offers",
+            "underwriting_after_offer": "full underwriting after accepted offer"
+          }
+        },
+        {
+          "category": "mortgage_terms",
+          "card_key": "loan_terms_rates_wf_2024-08-20",
+          "backstory": "Wells Fargo Home Mortgage outlined loan terms and rates for the Chens' 30-year fixed mortgage.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "loan_type": "30-year fixed",
+            "rate_with_20_percent_down": "6.875%",
+            "rate_with_15_percent_down": "6.95%",
+            "pmi_with_15_percent_down": "about $150/month",
+            "decision": "aim for 20% down",
+            "current_rates_as_of": "2024-08-20",
+            "typical_time_to_close_after_accepted_offer": "30-45 days",
+            "holiday_note": "December holidays can slow closing"
+          }
+        },
+        {
+          "category": "closing_costs",
+          "card_key": "closing_cost_estimates_chen",
+          "backstory": "Wells Fargo Home Mortgage estimated closing costs and cash needed for the Chens' purchase.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "down_payment_at_20_percent_on_450k": 90000,
+            "closing_costs_typical": "2-3% of purchase price",
+            "closing_costs_on_450k": "$9,000-$13,500; final call estimate $10,000-$13,000",
+            "total_cash_needed_estimate": "approximately $100,000-$103,000 at closing with 20% down",
+            "exact_amount_timing": "three days before closing",
+            "origination_fee": "1% of loan amount",
+            "other_fees": [
+              "recording fees",
+              "prepaid taxes"
+            ],
+            "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+            "appraisal_cost": "$500-$600, paid by buyer at time of appraisal"
+          }
+        },
+        {
+          "category": "mortgage_process",
+          "card_key": "required_documents_next_steps_chen",
+          "backstory": "Wells Fargo Home Mortgage explained the documents and steps needed after the Chens find a home.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "required_for_final_approval": [
+              "pay stubs",
+              "two years tax returns",
+              "two months bank statements",
+              "purchase agreement"
+            ],
+            "homeowners_insurance": "required before closing; shop after offer accepted; Wells Fargo must be listed as mortgagee",
+            "appraisal": "ordered after accepted offer; appraisal contingency important; if appraisal is below purchase price, negotiate or bring more cash",
+            "title_search": "handled by title company",
+            "wire_safety": "wire transfer is safest; always verify instructions by phone before sending money and never wire without calling Wells Fargo to verify",
+            "preapproval_letter": "agent includes with offers"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "mortgage_preapproval_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "home_purchase_offer_002",
+      "memory": [
+        {
+          "category": "household",
+          "card_key": "household_michael_lisa_chen",
+          "backstory": "Michael and Lisa Chen are married first-time homebuyers in Portland, Oregon, who applied for mortgage pre-approval with Wells Fargo Home Mortgage.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "married couple; co-applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "names": {
+              "primary": "Michael Chen",
+              "spouse": "Lisa Chen"
+            },
+            "marital_status": "married",
+            "first_time_homebuyers": true,
+            "date_of_birth": {
+              "Michael Chen": "1990-03-15",
+              "Lisa Chen": "1991-07-08"
+            },
+            "current_address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon 97210",
+            "length_at_current_address": "3 years",
+            "lease_expiration": "January 2025",
+            "location": "Portland, Oregon",
+            "ssn_provided": true,
+            "ssn_values_retained": false
+          }
+        },
+        {
+          "category": "financial_profile",
+          "card_key": "income_employment_chen",
+          "backstory": "Michael and Lisa Chen provided employment and income details for their mortgage pre-approval.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "primary applicant and co-applicant",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "michael_employment": {
+              "employer": "TechCorp Solutions",
+              "role": "software engineer",
+              "tenure": "4 years as of September 2024",
+              "base_salary": 115000,
+              "annual_bonus_range": "$15,000-$20,000",
+              "bonus_underwriting": "two-year average can be used"
+            },
+            "lisa_employment": {
+              "employer": "Portland Marketing Group",
+              "role": "marketing manager",
+              "tenure": "just over 2 years as of 2024-08-20",
+              "annual_salary": 85000
+            },
+            "combined_base_income": 200000,
+            "combined_income_note": "about $200,000 base plus bonuses"
+          }
+        },
+        {
+          "category": "financial_profile",
+          "card_key": "debts_credit_chen",
+          "backstory": "Michael and Lisa Chen disclosed debts and had credit pulled during the pre-approval call.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "primary applicant and co-applicant",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "car_loan": {
+              "balance_remaining": 15000,
+              "monthly_payment": 450
+            },
+            "student_loans": "none; paid off in 2023",
+            "credit_card_debt": "paid monthly; approximately $2,000 balance at any time",
+            "credit_scores": {
+              "Michael Chen": 762,
+              "Lisa Chen": 758
+            },
+            "credit_pulled": "2024-08-20",
+            "credit_assessment": "excellent"
+          }
+        },
+        {
+          "category": "home_search",
+          "card_key": "purchase_goals_chen",
+          "backstory": "Michael and Lisa Chen described their home price range, down payment savings, and possible gift funds.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "homebuyers",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "target_price_range": "$400,000-$450,000",
+            "down_payment_savings": 50000,
+            "potential_gift": "about $30,000 from Michael's parents",
+            "gift_funds_acceptable": "with gift letter",
+            "down_payment_goal": "20% to avoid PMI",
+            "note": "$50,000 savings plus about $30,000 gift would be close to 20% on a $400,000 home",
+            "loan_type_considered": "30-year fixed",
+            "choice": "plan to try for 20% down rather than 15%"
+          }
+        },
+        {
+          "category": "mortgage_preapproval",
+          "card_key": "preapproval_wf_pa_2024_778341",
+          "backstory": "Jennifer at Wells Fargo Home Mortgage completed a mortgage pre-approval for Michael and Lisa Chen.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "lender": "Wells Fargo Home Mortgage",
+            "loan_officer": "Jennifer",
+            "status": "pre-approved",
+            "preapproval_amount_up_to": 480000,
+            "reference_number": "WF-PA-2024-778341",
+            "issued_date": "2024-08-20",
+            "expiration_date": "2024-11-20",
+            "validity_period": "90 days",
+            "extension": "available by calling Wells Fargo",
+            "use": "can be shown to sellers and included with offers",
+            "underwriting_after_offer": "full underwriting after accepted offer"
+          }
+        },
+        {
+          "category": "mortgage_terms",
+          "card_key": "loan_terms_rates_wf_2024-08-20",
+          "backstory": "Wells Fargo Home Mortgage outlined loan terms and rates for the Chens' 30-year fixed mortgage.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "loan_type": "30-year fixed",
+            "rate_with_20_percent_down": "6.875%",
+            "rate_with_15_percent_down": "6.95%",
+            "pmi_with_15_percent_down": "about $150/month",
+            "decision": "aim for 20% down",
+            "current_rates_as_of": "2024-08-20",
+            "typical_time_to_close_after_accepted_offer": "30-45 days",
+            "holiday_note": "December holidays can slow closing"
+          }
+        },
+        {
+          "category": "closing_costs",
+          "card_key": "closing_cost_estimates_chen",
+          "backstory": "Wells Fargo Home Mortgage estimated closing costs and cash needed for the Chens' purchase.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "down_payment_at_20_percent_on_450k": 90000,
+            "closing_costs_typical": "2-3% of purchase price",
+            "closing_costs_on_450k": "$9,000-$13,500; final call estimate $10,000-$13,000",
+            "total_cash_needed_estimate": "approximately $100,000-$103,000 at closing with 20% down",
+            "exact_amount_timing": "three days before closing",
+            "origination_fee": "1% of loan amount",
+            "other_fees": [
+              "recording fees",
+              "prepaid taxes"
+            ],
+            "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+            "appraisal_cost": "$500-$600, paid by buyer at time of appraisal"
+          }
+        },
+        {
+          "category": "mortgage_process",
+          "card_key": "required_documents_next_steps_chen",
+          "backstory": "Wells Fargo Home Mortgage explained the documents and steps needed after the Chens find a home.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "required_for_final_approval": [
+              "pay stubs",
+              "two years tax returns",
+              "two months bank statements",
+              "purchase agreement"
+            ],
+            "homeowners_insurance": "required before closing; shop after offer accepted; Wells Fargo must be listed as mortgagee",
+            "appraisal": "ordered after accepted offer; appraisal contingency important; if appraisal is below purchase price, negotiate or bring more cash",
+            "title_search": "handled by title company",
+            "wire_safety": "wire transfer is safest; always verify instructions by phone before sending money and never wire without calling Wells Fargo to verify",
+            "preapproval_letter": "agent includes with offers"
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "property_5522_oak_valley_drive",
+          "backstory": "Michael and Lisa Chen are pursuing a home at 5522 Oak Valley Drive that was listed at $425,000 and had two other offers as of 2024-11-15.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "prospective buyers",
+          "timestamp": "2024-11-15 14:00:00",
+          "status": "under_offer_consideration",
+          "facts": {
+            "address": "5522 Oak Valley Drive",
+            "list_price": 425000,
+            "property_age": "15 years old",
+            "sellers_motivation": "relocating for work; need to sell quickly",
+            "other_offers_as_of_2024-11-15": "two other offers already submitted",
+            "included_items": [
+              "all appliances",
+              "the shed",
+              "patio furniture the sellers mentioned leaving"
+            ],
+            "source_session": "home_purchase_offer_002"
+          }
+        },
+        {
+          "category": "purchase_offer",
+          "card_key": "offer_oak_valley_chen_2024-11-15",
+          "backstory": "Michael Chen called Tom at Keller Williams to coordinate the offer on 5522 Oak Valley Drive. The offer was being prepared for signature by Michael and Lisa at 6:30 PM on 2024-11-15.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "buyers making an offer",
+          "timestamp": "2024-11-15 14:00:00",
+          "status": "pending_signature",
+          "facts": {
+            "buyer_agent": "Emma",
+            "keller_williams_coordinator": "Tom",
+            "property": "5522 Oak Valley Drive",
+            "offer_price": 435000,
+            "amount_over_list": 10000,
+            "earnest_money": 10000,
+            "earnest_money_check_payable_to": "Keller Williams Trust Account",
+            "contingencies": {
+              "inspection_days": 10,
+              "financing_days": 21
+            },
+            "closing_date": "2024-12-20",
+            "closing_timeline_note": "35 days from 2024-11-15; right before Christmas and intended to strengthen the offer",
+            "down_payment_percent": "20%",
+            "down_payment_amount": 87000,
+            "gift_funds": "$30,000 from Michael's parents",
+            "gift_documentation": "parents must sign a gift letter stating the funds are a gift, not a loan; they are ready to do so",
+            "signing_appointment": "2024-11-15 6:30 PM at Keller Williams; both Michael and Lisa must sign",
+            "items_to_bring": [
+              "pre-approval letter",
+              "earnest money check"
+            ],
+            "seller_review": "sellers review offers on the morning of 2024-11-16; response expected by the afternoon",
+            "offer_strengths": [
+              "$10,000 over asking",
+              "solid Wells Fargo pre-approval",
+              "flexible closing timeline"
+            ],
+            "lease_note": "current lease ends January 2025; Michael and Lisa can go month-to-month if needed",
+            "source_session": "home_purchase_offer_002"
+          }
+        },
+        {
+          "category": "mortgage_preapproval",
+          "card_key": "preapproval_extension_needed_oak_valley_chen",
+          "backstory": "During the 2024-11-15 offer call, Tom noted that the Chens' Wells Fargo pre-approval expires on 2024-11-20, while the proposed closing date is 2024-12-20.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-11-15 14:00:00",
+          "status": "action_required",
+          "facts": {
+            "lender": "Wells Fargo Home Mortgage",
+            "loan_officer": "Jennifer",
+            "preapproval_reference": "WF-PA-2024-778341",
+            "preapproval_expiration": "2024-11-20",
+            "target_closing_date": "2024-12-20",
+            "issue": "pre-approval must remain valid through closing; extension needed",
+            "action": "Michael plans to call Wells Fargo on Monday 2024-11-18",
+            "backup_lender_discussion": "Michael asked about getting pre-qualified with another lender as backup; Tom said the Wells Fargo approval is solid, but the expiration must be extended",
+            "source_session": "home_purchase_offer_002"
+          }
+        },
+        {
+          "category": "closing_planning",
+          "card_key": "post_offer_checklist_oak_valley_chen",
+          "backstory": "Tom at Keller Williams outlined post-offer tasks for the Chens if their offer on 5522 Oak Valley Drive is accepted.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "buyers",
+          "timestamp": "2024-11-15 14:00:00",
+          "status": "pending_offer_acceptance",
+          "facts": {
+            "homeowners_insurance": "wait until offer is accepted, then move quickly; required for closing",
+            "estimated_homeowners_insurance_cost": "$1,200-$1,800 annually for a $435,000 home",
+            "inspection": "schedule immediately if accepted; good inspectors book quickly",
+            "inspection_cost_estimate": "$400-$500 for this home size",
+            "inspection_scope": [
+              "roof",
+              "foundation",
+              "plumbing",
+              "electrical",
+              "HVAC",
+              "appliances"
+            ],
+            "inspector_recommendations": "Tom will provide three names on the evening of 2024-11-15",
+            "inspection_contingency_use": "if problems are found, buyers can negotiate repairs or credits; if major issues, the inspection contingency may allow walking away",
+            "movers": "book as soon as offer is accepted; December is a busy moving season",
+            "final_walkthrough": "usually the day before closing; verify agreed repairs are done, no damage, and included items remain",
+            "utilities": "call utilities about a week before closing to schedule transfer for closing day",
+            "additional_tasks": [
+              "mail forwarding",
+              "update address everywhere"
+            ],
+            "source_session": "home_purchase_offer_002"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "home_purchase_offer_002"
+      }
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "moving_company_quote_003",
+      "memory": [
+        {
+          "category": "household",
+          "card_key": "household_michael_lisa_chen",
+          "backstory": "Michael and Lisa Chen are married first-time homebuyers in Portland, Oregon, who applied for mortgage pre-approval with Wells Fargo Home Mortgage.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "married couple; co-applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "names": {
+              "primary": "Michael Chen",
+              "spouse": "Lisa Chen"
+            },
+            "marital_status": "married",
+            "first_time_homebuyers": true,
+            "date_of_birth": {
+              "Michael Chen": "1990-03-15",
+              "Lisa Chen": "1991-07-08"
+            },
+            "current_address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon 97210",
+            "length_at_current_address": "3 years",
+            "lease_expiration": "January 2025",
+            "location": "Portland, Oregon",
+            "ssn_provided": true,
+            "ssn_values_retained": false
+          }
+        },
+        {
+          "category": "financial_profile",
+          "card_key": "income_employment_chen",
+          "backstory": "Michael and Lisa Chen provided employment and income details for their mortgage pre-approval.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "primary applicant and co-applicant",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "michael_employment": {
+              "employer": "TechCorp Solutions",
+              "role": "software engineer",
+              "tenure": "4 years as of September 2024",
+              "base_salary": 115000,
+              "annual_bonus_range": "$15,000-$20,000",
+              "bonus_underwriting": "two-year average can be used"
+            },
+            "lisa_employment": {
+              "employer": "Portland Marketing Group",
+              "role": "marketing manager",
+              "tenure": "just over 2 years as of 2024-08-20",
+              "annual_salary": 85000
+            },
+            "combined_base_income": 200000,
+            "combined_income_note": "about $200,000 base plus bonuses"
+          }
+        },
+        {
+          "category": "financial_profile",
+          "card_key": "debts_credit_chen",
+          "backstory": "Michael and Lisa Chen disclosed debts and had credit pulled during the pre-approval call.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "primary applicant and co-applicant",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "car_loan": {
+              "balance_remaining": 15000,
+              "monthly_payment": 450
+            },
+            "student_loans": "none; paid off in 2023",
+            "credit_card_debt": "paid monthly; approximately $2,000 balance at any time",
+            "credit_scores": {
+              "Michael Chen": 762,
+              "Lisa Chen": 758
+            },
+            "credit_pulled": "2024-08-20",
+            "credit_assessment": "excellent"
+          }
+        },
+        {
+          "category": "home_search",
+          "card_key": "purchase_goals_chen",
+          "backstory": "Michael and Lisa Chen described their home price range, down payment savings, and possible gift funds.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "homebuyers",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "target_price_range": "$400,000-$450,000",
+            "down_payment_savings": 50000,
+            "potential_gift": "about $30,000 from Michael's parents",
+            "gift_funds_acceptable": "with gift letter",
+            "down_payment_goal": "20% to avoid PMI",
+            "note": "$50,000 savings plus about $30,000 gift would be close to 20% on a $400,000 home",
+            "loan_type_considered": "30-year fixed",
+            "choice": "plan to try for 20% down rather than 15%"
+          }
+        },
+        {
+          "category": "mortgage_preapproval",
+          "card_key": "preapproval_wf_pa_2024_778341",
+          "backstory": "Jennifer at Wells Fargo Home Mortgage completed a mortgage pre-approval for Michael and Lisa Chen.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "lender": "Wells Fargo Home Mortgage",
+            "loan_officer": "Jennifer",
+            "status": "pre-approved",
+            "preapproval_amount_up_to": 480000,
+            "reference_number": "WF-PA-2024-778341",
+            "issued_date": "2024-08-20",
+            "expiration_date": "2024-11-20",
+            "validity_period": "90 days",
+            "extension": "available by calling Wells Fargo",
+            "use": "can be shown to sellers and included with offers",
+            "underwriting_after_offer": "full underwriting after accepted offer"
+          }
+        },
+        {
+          "category": "mortgage_terms",
+          "card_key": "loan_terms_rates_wf_2024-08-20",
+          "backstory": "Wells Fargo Home Mortgage outlined loan terms and rates for the Chens' 30-year fixed mortgage.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "loan_type": "30-year fixed",
+            "rate_with_20_percent_down": "6.875%",
+            "rate_with_15_percent_down": "6.95%",
+            "pmi_with_15_percent_down": "about $150/month",
+            "decision": "aim for 20% down",
+            "current_rates_as_of": "2024-08-20",
+            "typical_time_to_close_after_accepted_offer": "30-45 days",
+            "holiday_note": "December holidays can slow closing"
+          }
+        },
+        {
+          "category": "closing_costs",
+          "card_key": "closing_cost_estimates_chen",
+          "backstory": "Wells Fargo Home Mortgage estimated closing costs and cash needed for the Chens' purchase.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "down_payment_at_20_percent_on_450k": 90000,
+            "closing_costs_typical": "2-3% of purchase price",
+            "closing_costs_on_450k": "$9,000-$13,500; final call estimate $10,000-$13,000",
+            "total_cash_needed_estimate": "approximately $100,000-$103,000 at closing with 20% down",
+            "exact_amount_timing": "three days before closing",
+            "origination_fee": "1% of loan amount",
+            "other_fees": [
+              "recording fees",
+              "prepaid taxes"
+            ],
+            "title_insurance": "about $1,500-$2,000 on a $450,000 purchase",
+            "appraisal_cost": "$500-$600, paid by buyer at time of appraisal"
+          }
+        },
+        {
+          "category": "mortgage_process",
+          "card_key": "required_documents_next_steps_chen",
+          "backstory": "Wells Fargo Home Mortgage explained the documents and steps needed after the Chens find a home.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-08-20 11:00:00",
+          "status": "active",
+          "facts": {
+            "required_for_final_approval": [
+              "pay stubs",
+              "two years tax returns",
+              "two months bank statements",
+              "purchase agreement"
+            ],
+            "homeowners_insurance": "required before closing; shop after offer accepted; Wells Fargo must be listed as mortgagee",
+            "appraisal": "ordered after accepted offer; appraisal contingency important; if appraisal is below purchase price, negotiate or bring more cash",
+            "title_search": "handled by title company",
+            "wire_safety": "wire transfer is safest; always verify instructions by phone before sending money and never wire without calling Wells Fargo to verify",
+            "preapproval_letter": "agent includes with offers"
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "property_5522_oak_valley_drive",
+          "backstory": "Michael and Lisa Chen are buying 5522 Oak Valley Drive; their offer was accepted on 2024-11-16 and closing is scheduled for 2024-12-20. The home is described as a three-bedroom, two-story house with a garage in Portland, 97220.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "buyers / prospective owners",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "under_contract",
+          "facts": {
+            "address": "5522 Oak Valley Drive",
+            "list_price": 425000,
+            "property_age": "15 years old",
+            "sellers_motivation": "relocating for work; need to sell quickly",
+            "other_offers_as_of_2024-11-15": "two other offers already submitted",
+            "included_items": [
+              "all appliances",
+              "the shed",
+              "patio furniture the sellers mentioned leaving"
+            ],
+            "offer_accepted_date": "2024-11-16",
+            "closing_date": "2024-12-20",
+            "zip": "97220",
+            "bedrooms": 3,
+            "stories": 2,
+            "garage": true,
+            "source_session": "moving_company_quote_003"
+          }
+        },
+        {
+          "category": "purchase_offer",
+          "card_key": "offer_oak_valley_chen_2024-11-15",
+          "backstory": "Michael and Lisa Chen's offer on 5522 Oak Valley Drive, prepared on 2024-11-15, was accepted on 2024-11-16. Closing remains scheduled for 2024-12-20.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "buyers making an offer",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "accepted",
+          "facts": {
+            "buyer_agent": "Emma",
+            "keller_williams_coordinator": "Tom",
+            "property": "5522 Oak Valley Drive",
+            "offer_price": 435000,
+            "amount_over_list": 10000,
+            "earnest_money": 10000,
+            "earnest_money_check_payable_to": "Keller Williams Trust Account",
+            "contingencies": {
+              "inspection_days": 10,
+              "financing_days": 21
+            },
+            "closing_date": "2024-12-20",
+            "closing_timeline_note": "35 days from 2024-11-15; right before Christmas and intended to strengthen the offer",
+            "down_payment_percent": "20%",
+            "down_payment_amount": 87000,
+            "gift_funds": "$30,000 from Michael's parents",
+            "gift_documentation": "parents must sign a gift letter stating the funds are a gift, not a loan; they are ready to do so",
+            "signing_appointment": "2024-11-15 6:30 PM at Keller Williams; both Michael and Lisa must sign",
+            "items_to_bring": [
+              "pre-approval letter",
+              "earnest money check"
+            ],
+            "seller_response": "accepted on 2024-11-16",
+            "offer_strengths": [
+              "$10,000 over asking",
+              "solid Wells Fargo pre-approval",
+              "flexible closing timeline"
+            ],
+            "lease_note": "current lease ends January 2025; Michael and Lisa can go month-to-month if needed",
+            "acceptance_date": "2024-11-16",
+            "source_session": "home_purchase_offer_002"
+          }
+        },
+        {
+          "category": "mortgage_preapproval",
+          "card_key": "preapproval_extension_needed_oak_valley_chen",
+          "backstory": "During the 2024-11-15 offer call, Tom noted that the Chens' Wells Fargo pre-approval expires on 2024-11-20, while the proposed closing date is 2024-12-20. As of the 2024-11-18 moving call, no extension confirmation was recorded.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "borrowers/applicants",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "action_required",
+          "facts": {
+            "lender": "Wells Fargo Home Mortgage",
+            "loan_officer": "Jennifer",
+            "preapproval_reference": "WF-PA-2024-778341",
+            "preapproval_expiration": "2024-11-20",
+            "target_closing_date": "2024-12-20",
+            "issue": "pre-approval must remain valid through closing; extension needed",
+            "action": "Michael plans to call Wells Fargo on Monday 2024-11-18",
+            "planned_call_date": "2024-11-18",
+            "extension_status": "not yet confirmed as of 2024-11-18; pre-approval expires 2024-11-20",
+            "backup_lender_discussion": "Michael asked about getting pre-qualified with another lender as backup; Tom said the Wells Fargo approval is solid, but the expiration must be extended",
+            "source_session": "home_purchase_offer_002"
+          }
+        },
+        {
+          "category": "closing_planning",
+          "card_key": "post_offer_checklist_oak_valley_chen",
+          "backstory": "Tom at Keller Williams outlined post-offer tasks for the Chens if their offer on 5522 Oak Valley Drive is accepted. The offer was accepted on 2024-11-16; as of 2024-11-18 the moving company is booked, but inspection and homeowner's insurance still need action.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "buyers",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "active",
+          "facts": {
+            "offer_accepted_date": "2024-11-16",
+            "homeowners_insurance": "must be obtained before closing; proof usually due by 2024-12-13",
+            "estimated_homeowners_insurance_cost": "$1,200-$1,800 annually for a $435,000 home",
+            "inspection": "schedule immediately; not yet confirmed in this session",
+            "inspection_cost_estimate": "$400-$500 for this home size",
+            "inspection_scope": [
+              "roof",
+              "foundation",
+              "plumbing",
+              "electrical",
+              "HVAC",
+              "appliances"
+            ],
+            "inspector_recommendations": "Tom will provide three names on the evening of 2024-11-15",
+            "inspection_contingency_use": "if problems are found, buyers can negotiate repairs or credits; if major issues, the inspection contingency may allow walking away",
+            "movers": "booked with Allied Van Lines for 2024-12-21; confirmation ALV-122124",
+            "final_walkthrough": "usually the day before closing; verify agreed repairs are done, no damage, and included items remain",
+            "utilities": "call utilities about a week before closing to schedule transfer for closing day",
+            "additional_tasks": [
+              "mail forwarding",
+              "update address everywhere"
+            ],
+            "source_session": "moving_company_quote_003"
+          }
+        },
+        {
+          "category": "moving_services",
+          "card_key": "moving_booking_allied_2024-11-18",
+          "backstory": "Michael Chen booked a local move with Paul at Allied Van Lines for the day after closing on the Oak Valley Drive house. The move is contingent on closing.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "customers / moving clients",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "confirmed",
+          "facts": {
+            "moving_company": "Allied Van Lines",
+            "agent": "Paul",
+            "confirmation_number": "ALV-122124",
+            "move_date": "2024-12-21",
+            "crew_arrival_time": "12:00 PM (noon)",
+            "estimated_completion_time": "5:00 PM",
+            "deposit_required": 300,
+            "deposit_purpose": "to hold the date",
+            "balance_due": "day of move, after completion",
+            "payment_methods": "all major credit cards",
+            "closing_contingency": true,
+            "confirmation_call_date": "2024-12-19",
+            "rescheduling_note": "call immediately if closing delayed; December is very busy; deposit lost for last-minute postponement unless weather-related",
+            "contact_phone": "503-555-8823",
+            "source_session": "moving_company_quote_003"
+          }
+        },
+        {
+          "category": "moving_costs",
+          "card_key": "moving_estimate_allied_2024-11-18",
+          "backstory": "Paul at Allied Van Lines estimated the Chens' move cost based on a 3-man crew and truck at an hourly rate, plus a moving kit and piano surcharge.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "customers / moving clients",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "active",
+          "facts": {
+            "hourly_rate": 180,
+            "crew": "3-man crew and truck",
+            "estimated_duration": "4-5 hours",
+            "base_labor_estimate": 900,
+            "moving_kit_price": 149,
+            "moving_kit_includes": "30 boxes of various sizes",
+            "piano_surcharge": 200,
+            "estimated_total": 1250,
+            "estimate_qualification": "approximately; could be less if faster or more if longer",
+            "piano_details": "upright piano, old and heavy; moving to main-floor living room; no stairs surcharge",
+            "specialty_items": "65-inch TV packed specially, included in hourly rate",
+            "furniture_disassembly": "included; keep hardware in labeled bags",
+            "packing_services": "Chens will pack themselves",
+            "source_session": "moving_company_quote_003"
+          }
+        },
+        {
+          "category": "moving_logistics",
+          "card_key": "moving_logistics_allied_2024-11-18",
+          "backstory": "Paul gathered details about both locations, packing materials, and the moving-day plan for the Chens' move.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "customers / moving clients",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "confirmed",
+          "facts": {
+            "origin_address": "2847 Riverside Apartments, Unit 4B, Portland, Oregon 97210",
+            "origin_details": "two-bedroom apartment, about 1,100 square feet, fourth floor with elevator",
+            "destination_address": "5522 Oak Valley Drive, Portland, Oregon 97220",
+            "destination_details": "three-bedroom, two-story house with garage",
+            "distance": "about 12 miles",
+            "boxes_delivery_date": "2024-11-25",
+            "boxes_delivery_conflict": "Paul said 'after Thanksgiving,' but the stated date 2024-11-25 is before Thanksgiving 2024 (2024-11-28)",
+            "packing_tips": "label everything with room and contents; pack heavy items in small boxes; use padding/towels/linens for fragile items",
+            "moving_day_plan": "Lisa at apartment; Michael at house; one person at each location ideal",
+            "pathways": "clear pathways at both locations",
+            "insurance_basic": "60 cents per pound",
+            "insurance_additional": "additional coverage available; check homeowner's or renter's insurance for moving coverage",
+            "source_session": "moving_company_quote_003"
+          }
+        },
+        {
+          "category": "insurance",
+          "card_key": "homeowners_insurance_chen_2024-11-18",
+          "backstory": "During the moving call, Paul reminded Michael that homeowner's insurance must be in place before closing and recommended getting quotes.",
+          "person": "Michael Chen and Lisa Chen",
+          "relationship": "homebuyers",
+          "timestamp": "2024-11-18 10:00:00",
+          "status": "action_required",
+          "facts": {
+            "required_before_closing": true,
+            "proof_deadline": "2024-12-13",
+            "recommended_insurers": [
+              "State Farm",
+              "Allstate",
+              "Liberty Mutual"
+            ],
+            "bundling_discount": "bundle with auto for discounts",
+            "current_auto_insurer": "Progressive",
+            "action": "check whether Progressive offers homeowner's insurance and get quotes from multiple companies",
+            "moving_coverage_note": "basic moving coverage is 60 cents per pound; check homeowner's or renter's insurance for moving coverage",
+            "source_session": "moving_company_quote_003"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "moving_company_quote_003"
+      }
+    }
+  ]
+}

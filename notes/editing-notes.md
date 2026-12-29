@@ -163,3 +163,21 @@
 **生成说明**
 
 报告同时分析仓库已有的 Kimi K3 正式运行和本次 qwen3:0.6b 本地复现。本地运行的 `partial` 状态来自小模型有时不调用 `read_webpage`，导致“攻击通道已执行”和“来源标记可见”两个 gate 失败；60 次试验均已完成。临时 Ollama、模型和下载缓存已清理，已有 `qwen3.5:27b` 未改动。报告中的 README gpt-4o-mini 表格只是历史参考，不是本次重跑结果。
+
+## 第三章
+
+- 记录日期：2026-12-29（Asia/Taipei）
+- 正文：[第三章](../book/chapter3.md)
+- 实验代码：[user-memory](../chapter3/user-memory/)、[user-memory-evaluation](../chapter3/user-memory-evaluation/)
+- 仓库基线证据：[20260730T043652Z-3_1_and_3_2-16200e94](../chapter3/user-memory/validation/runs/20260730T043652Z-3_1_and_3_2-16200e94/evidence.json)
+- DeepSeek V4 实测证据：[exp3-2-deepseek-v4-20261226](../chapter3/user-memory/runs/exp3-2-deepseek-v4-20261226/evidence.json)
+
+### 实验 3-2 · Memory Strategy Comparison Across Four Storage Formats
+
+- 完成时间：2026-12-26 至 2026-12-29（Asia/Taipei）
+- 报告：[3-2-memory-strategy-comparison.md](chapter-03/experiments/3-2-memory-strategy-comparison.md)
+- 被测模型与裁判：`deepseek-flash`（记忆写入与回答）+ `deepseek-v4-pro`（独立四维 Rubric 裁判，含幻觉一票否决）
+
+**生成说明**
+
+报告同时对照仓库已有的 60 题 × 4 模式正式基线（`doubao-seed-1-6-250615` + `moonshot-v1-32k`）与本次 6 道跨层高分化用例 × 4 模式（共 24 组）的 DeepSeek V4 实测结果，并补充了 `ConversationalAgent` 与 `BackgroundMemoryProcessor` 分离架构下的两轮交互式同名医生消歧与排班更新实测。为适配 DeepSeek V4，给 `chapter3/user-memory` 与 `chapter3/user-memory-evaluation` 补齐了 `deepseek` provider 与流式 `reasoning_content` 回传支持，未改动官方 `validation/latest.json` 与 `run_evaluation.py`。所有落盘产物均经过密钥扫描确认不含任何凭证。

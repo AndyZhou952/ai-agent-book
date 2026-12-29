@@ -1,0 +1,1216 @@
+{
+  "test_id": "layer2_02_multiple_properties",
+  "layer": "layer2",
+  "title": "Multiple Properties - Home and Rental Property Disambiguation",
+  "mode": "advanced_json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    {
+      "category": "customer_profile",
+      "card_key": "customer_daniel_sarah_park",
+      "backstory": "Daniel and Sarah Park own and live in 2847 Maple Drive, Naperville, Illinois, which they purchased in September 2024. Daniel has now bought 1156 Oak Street, Chicago, a three-flat where he will occupy the first-floor unit and rent the other two; this is his first rental property. They plan to move into the Chicago property in a year or two and may then rent out Naperville. Daniel's email is danielpark85@email.com.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "policyholders",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "active",
+      "facts": {
+        "full_name": "Daniel and Sarah Park",
+        "email": "danielpark85@email.com",
+        "current_residence": "2847 Maple Drive, Naperville, Illinois",
+        "current_primary_residence_confirmed": "2024-10-28",
+        "prior_residence": "condo in Chicago",
+        "prior_condo_insurer": "State Farm",
+        "new_primary_residence": "2847 Maple Drive, Naperville, Illinois 60540",
+        "purchase_price": 485000,
+        "closing_date": "2024-09-20",
+        "second_property": "1156 Oak Street, Chicago, IL 60614",
+        "second_property_role": "owner-occupied three-flat rental/investment",
+        "first_time_landlord": true,
+        "occupies_unit": "first-floor unit at 1156 Oak Street",
+        "future_plan": "move into 1156 Oak Street in 1–2 years; may rent out Naperville then",
+        "source": "Allstate homeowners call 2024-09-12; Allstate landlord insurance call 2024-10-28"
+      }
+    },
+    {
+      "category": "property",
+      "card_key": "property_2847_maple_drive",
+      "backstory": "Primary residence at 2847 Maple Drive, Naperville, Illinois: a two-story colonial built in 1998, about 3,200 square feet, four bedrooms and three and a half baths. Purchase price was $485,000 and closing was September 20, 2024. Daniel confirmed on October 28, 2024 that this remains his Naperville home/primary residence.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "owners",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "owned_primary_residence",
+      "facts": {
+        "address": "2847 Maple Drive",
+        "city": "Naperville",
+        "state": "Illinois",
+        "zip": "60540",
+        "year_built": 1998,
+        "style": "two-story colonial",
+        "square_feet": 3200,
+        "bedrooms": 4,
+        "bathrooms": 3.5,
+        "purchase_price": 485000,
+        "closing_date": "2024-09-20",
+        "occupancy": "primary_residence",
+        "previous_residence": "condo in Chicago",
+        "status_confirmed": "owned/primary residence as of 2024-10-28"
+      }
+    },
+    {
+      "category": "property_features",
+      "card_key": "property_features_2847_maple_drive",
+      "backstory": "Home features and risk items recorded for underwriting: relatively new roof and HVAC systems, gas fireplace, full finished non-walkout basement, attached wood deck with hot tub, backyard shed, attached two-car garage, and a friendly golden retriever. No pool or trampoline; swing set is being considered for the children.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "property_owners",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "recorded",
+      "facts": {
+        "roof_type": "architectural shingles",
+        "roof_replaced_year": 2019,
+        "roof_age_at_call_years": 5,
+        "heating": "forced air",
+        "furnace_year": 2018,
+        "cooling": "central AC",
+        "ac_year": 2020,
+        "fireplace": "gas fireplace in family room",
+        "basement": "full finished basement with rec room and office",
+        "basement_walkout": false,
+        "basement_windows": "small windows",
+        "pool": "none",
+        "hot_tub": {
+          "present": true,
+          "age_years": 3,
+          "capacity_persons": 6,
+          "location": "back deck",
+          "kept_by_buyers": true
+        },
+        "deck": {
+          "material": "wood",
+          "attached_to_house": true,
+          "approx_dimensions": "20 by 15 feet"
+        },
+        "shed": {
+          "present": true,
+          "approx_dimensions": "10 by 12"
+        },
+        "garage": "two-car attached",
+        "dog": {
+          "present": true,
+          "breed": "golden retriever",
+          "temperament": "very friendly",
+          "breed_restriction": "none for golden retrievers"
+        },
+        "trampoline": "none",
+        "swing_set": "considering getting one for the kids; swing sets are fine"
+      }
+    },
+    {
+      "category": "claims_history",
+      "card_key": "claims_2847_maple_drive_2017_wind",
+      "backstory": "The seller disclosed one prior claim on the property for wind damage to the roof in 2017. The roof was replaced in 2019, which is related to that claim.",
+      "person": "Seller of 2847 Maple Drive",
+      "relationship": "prior_owner",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "disclosed",
+      "facts": {
+        "claim_year": 2017,
+        "claim_type": "wind damage to roof",
+        "disclosed_by": "seller",
+        "related_roof_replacement_year": 2019,
+        "property": "2847 Maple Drive, Naperville, IL 60540"
+      }
+    },
+    {
+      "category": "insurance_policy",
+      "card_key": "policy_HO-558847291",
+      "backstory": "Allstate homeowners policy for the Naperville home: policy number HO-558847291, effective at 12:01 AM on September 20, 2024. Confirmed active during the October 28, 2024 call and bundled with new Chicago policy HO-558897435 for a multi-policy discount. Binder was emailed to danielpark85@email.com for closing. First National Bank is listed as mortgagee with loan number 445872291. Annual premium is $2,042, paid in full. Tom handled the original September 12 call; Jim Patterson is the current local agent.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "policyholders",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "active",
+      "facts": {
+        "insurer": "Allstate Insurance",
+        "department": "Homeowners Insurance",
+        "policy_number": "HO-558847291",
+        "effective_date": "2024-09-20",
+        "effective_time": "12:01 AM",
+        "property_address": "2847 Maple Drive, Naperville, IL 60540",
+        "binder_delivery": "email to danielpark85@email.com",
+        "mortgagee": "First National Bank",
+        "mortgagee_loan_number": "445872291",
+        "annual_premium": 2042,
+        "payment_method": "paid_in_full",
+        "agent_at_binding": "Tom",
+        "current_local_agent": "Jim Patterson",
+        "confirmed_active_on": "2024-10-28",
+        "bundled_with": "HO-558897435"
+      }
+    },
+    {
+      "category": "coverage",
+      "card_key": "coverage_HO-558847291",
+      "backstory": "Selected coverage includes dwelling coverage of $380,000, personal property coverage of $285,000, liability coverage of $500,000, and a $1,000 deductible. A jewelry rider was added for a $12,000 engagement ring at about $120 per year. Water backup coverage was added for $10,000 at $75 per year. Flood insurance was skipped; a $1 million umbrella policy was considered but deferred. The seller offered a one-year American Home Shield home warranty, which is separate from insurance.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "insured",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "selected",
+      "facts": {
+        "dwelling_coverage": 380000,
+        "personal_property_coverage": 285000,
+        "personal_property_percent_of_dwelling": 75,
+        "liability_coverage": 500000,
+        "deductible": 1000,
+        "jewelry_rider": {
+          "item": "engagement ring",
+          "insured_value": 12000,
+          "annual_premium_approx": 120,
+          "standard_policy_jewelry_limit": 2500
+        },
+        "water_backup": {
+          "coverage": 10000,
+          "annual_premium": 75
+        },
+        "flood_insurance": {
+          "decision": "skipped",
+          "flood_zone": "X",
+          "annual_estimate": 450,
+          "lender_required": false
+        },
+        "umbrella": {
+          "decision": "deferred_can_add_later",
+          "limit": 1000000,
+          "annual_estimate": 200
+        },
+        "home_warranty": {
+          "provider": "American Home Shield",
+          "paid_by": "seller",
+          "term": "one year",
+          "note": "separate from insurance; covers appliance and system repairs and wear-and-tear issues"
+        }
+      }
+    },
+    {
+      "category": "billing",
+      "card_key": "premium_HO-558847291",
+      "backstory": "The policy annual premium is $2,042 when paid in full. The monthly option is $178 for 12 months, totaling $2,136; paying in full saves $84. Deductible pricing shown was $1,847 annual premium with a $1,000 deductible and $1,592 with a $2,500 deductible. The customer chose the $1,000 deductible.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "policyholders",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "selected",
+      "facts": {
+        "annual_premium": 2042,
+        "payment_choice": "paid_in_full",
+        "monthly_premium": 178,
+        "monthly_months": 12,
+        "monthly_total": 2136,
+        "annual_savings_paid_in_full": 84,
+        "deductible_1000_annual_premium": 1847,
+        "deductible_2500_annual_premium": 1592,
+        "selected_deductible": 1000
+      }
+    },
+    {
+      "category": "mortgage",
+      "card_key": "mortgagee_first_national_bank",
+      "backstory": "First National Bank is the mortgagee for the new home purchase and is listed on the Allstate policy. The loan number is 445872291.",
+      "person": "First National Bank",
+      "relationship": "mortgagee",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "listed_on_policy",
+      "facts": {
+        "name": "First National Bank",
+        "loan_number": "445872291",
+        "role": "mortgagee",
+        "policy_number": "HO-558847291"
+      }
+    },
+    {
+      "category": "insurance_transition",
+      "card_key": "condo_state_farm_cancellation_plan",
+      "backstory": "The current Chicago condo is insured with State Farm. The agent advised canceling the condo policy only after complete move-out and key handover, likely at the end of September, so there is overlap and no coverage gap.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "current_policyholders",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "planned",
+      "facts": {
+        "current_insurer": "State Farm",
+        "insured_property": "condo in Chicago",
+        "cancellation_timing": "after complete move-out and key handover; possibly end of September",
+        "goal": "overlap, no coverage gap"
+      }
+    },
+    {
+      "category": "interaction",
+      "card_key": "call_allstate_tom_2024-09-12",
+      "backstory": "A 62-minute homeowners insurance call took place with Tom from Allstate on September 12, 2024.",
+      "person": "Tom",
+      "relationship": "Allstate agent",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "completed",
+      "facts": {
+        "agent_name": "Tom",
+        "company": "Allstate Insurance",
+        "department": "Homeowners Insurance",
+        "call_duration_minutes": 62,
+        "conversation_id": "primary_home_insurance_001",
+        "call_date": "2024-09-12 11:00:00"
+      }
+    },
+    {
+      "category": "advisory",
+      "card_key": "roof_depreciation_guidance",
+      "backstory": "Tom explained that normal roof aging is not covered, but storm damage would be covered minus depreciation. Roofs depreciate about 5% per year after 10 years old. The current roof is 5 years old, so it would receive full replacement value now.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "customer",
+      "timestamp": "2024-09-12 11:00:00",
+      "status": "advice_recorded",
+      "facts": {
+        "normal_aging_covered": false,
+        "storm_damage_covered": "yes, minus depreciation",
+        "roof_depreciation_rule": "about 5% per year after 10 years old",
+        "roof_age_at_call_years": 5,
+        "roof_replacement_year": 2019,
+        "roof_full_replacement_value_now": true
+      }
+    },
+    {
+      "category": "property",
+      "card_key": "property_1156_oak_street",
+      "backstory": "New investment/owner-occupied property at 1156 Oak Street, Chicago, IL 60614 (Lincoln Park): a three-flat built in 1925, purchased for $675,000 with closing scheduled for October 29, 2024. Daniel will occupy the first-floor unit and rent the second and third floors.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "owners_pending_closing",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "pending_closing",
+      "facts": {
+        "address": "1156 Oak Street",
+        "city": "Chicago",
+        "state": "Illinois",
+        "zip": "60614",
+        "neighborhood": "Lincoln Park",
+        "property_type": "three-flat multi-family",
+        "year_built": 1925,
+        "units": 3,
+        "unit_square_feet": 1100,
+        "total_square_feet": 3300,
+        "purchase_price": 675000,
+        "closing_date": "2024-10-29",
+        "occupancy": "owner-occupied multi-family; Daniel occupies first-floor unit; second and third units rental",
+        "owner_occupied": true,
+        "property_use": "investment/rental with owner-occupied unit"
+      }
+    },
+    {
+      "category": "rental_profile",
+      "card_key": "rental_profile_1156_oak_street",
+      "backstory": "Rental and occupancy details for 1156 Oak Street: Daniel will occupy the first-floor unit; the second floor is rented at $1,850 per month with 8 months remaining on the lease; the third floor is vacant and under renovation, expected to rent for about $2,000 per month after completion in about two months. Each unit has a separate entrance and separate utilities.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "landlord/owner-occupant",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "recorded",
+      "facts": {
+        "owner_unit": "first floor",
+        "second_floor": {
+          "status": "rented",
+          "rent_per_month": 1850,
+          "lease_remaining_months": 8
+        },
+        "third_floor": {
+          "status": "vacant_under_renovation",
+          "expected_rent_per_month": 2000,
+          "renovation_expected_completion": "about two months from 2024-10-28"
+        },
+        "separate_entrances": true,
+        "separate_utilities": true,
+        "parking_allocation": "each unit gets one spot",
+        "tenant_renters_insurance": "Daniel will require tenants to carry renters insurance"
+      }
+    },
+    {
+      "category": "property_features",
+      "card_key": "property_features_1156_oak_street",
+      "backstory": "Risk and construction details for 1156 Oak Street: flat rubber roof replaced in 2018; electric updated in 2020; plumbing updated in 2021; kitchens being updated; third-floor renovation underway. Shared unfinished basement with concrete floors and walls for laundry and storage. Two-car garage in back plus one driveway spot, one spot per unit. No central air; window units currently, with central air planned later. Seller reported no flooding history; property is not in a flood zone but is near the lake.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "property_owners_pending_closing",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "recorded",
+      "facts": {
+        "roof": "flat rubber roof",
+        "roof_replaced_year": 2018,
+        "electric_updated_year": 2020,
+        "plumbing_updated_year": 2021,
+        "kitchens": "being updated",
+        "third_floor_renovation": "underway; expected complete in about two months",
+        "basement": "shared unfinished basement for laundry and storage; concrete floors and walls",
+        "parking": "two-car garage in back plus one driveway spot; each unit gets one spot",
+        "central_air": "none currently; window units; planned future addition",
+        "flooding_history": "seller reported no issues",
+        "flood_zone": "not in a flood zone",
+        "flood_concern": "near the lake"
+      }
+    },
+    {
+      "category": "insurance_policy",
+      "card_key": "policy_HO-558897435",
+      "backstory": "Allstate landlord/owner-occupied multi-family policy for 1156 Oak Street: policy number HO-558897435. Binder is being emailed to danielpark85@email.com for the October 29, 2024 closing. Annual premium is $3,247 before multi-policy discount and $2,922 after the discount; Daniel chose to pay annually using the card on file. The policy is bundled with Naperville policy HO-558847291. Michelle handled the call; Jim Patterson is the local agent.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "policyholders",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "bound_pending_effective",
+      "facts": {
+        "insurer": "Allstate Insurance",
+        "department": "Landlord Insurance",
+        "policy_number": "HO-558897435",
+        "property_address": "1156 Oak Street, Chicago, IL 60614",
+        "effective_date": "2024-10-29",
+        "binder_delivery": "email to danielpark85@email.com",
+        "annual_premium": 3247,
+        "multi_policy_discounted_premium": 2922,
+        "multi_policy_discount_amount": 325,
+        "payment_method": "paid_annually",
+        "payment_card": "same card on file",
+        "bundled_with": "HO-558847291",
+        "call_agent": "Michelle",
+        "local_agent": "Jim Patterson",
+        "exterior_inspection": "may occur within first 60 days; Allstate will notify first"
+      }
+    },
+    {
+      "category": "coverage",
+      "card_key": "coverage_HO-558897435",
+      "backstory": "Coverage guidance and selections for the Chicago three-flat: dwelling coverage recommended at $520,000, liability coverage at $1 million minimum, and loss-of-rent coverage of $30,000 (about 12 months of income). Daniel's personal property in his own unit is covered; tenants need their own renters insurance, which Daniel plans to require in leases. Water backup coverage was recommended but acceptance was not explicitly confirmed. Property is not in a flood zone but is near the lake.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "insured",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "selected",
+      "facts": {
+        "dwelling_coverage": 520000,
+        "liability_coverage": 1000000,
+        "loss_of_rent_coverage": 30000,
+        "loss_of_rent_approx_months": 12,
+        "personal_property": "owner's unit personal property covered",
+        "tenant_belongings": "tenants need their own renters insurance",
+        "tenant_renters_insurance_requirement": "recommended; Daniel will add to lease",
+        "water_backup": "recommended by agent; acceptance not explicitly confirmed",
+        "flood_zone": "not in a flood zone",
+        "flood_concern": "near the lake"
+      }
+    },
+    {
+      "category": "billing",
+      "card_key": "premium_HO-558897435",
+      "backstory": "The Chicago property policy annual premium is $3,247; with the multi-policy discount it is $2,922. Daniel chose annual payment, saving 8%, about $234 compared with monthly. He authorized use of the same credit card on file.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "policyholders",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "selected",
+      "facts": {
+        "annual_premium": 3247,
+        "discounted_annual_premium": 2922,
+        "multi_policy_discount_amount": 325,
+        "payment_choice": "paid_annually",
+        "annual_savings_vs_monthly": 234,
+        "annual_savings_percent": 8,
+        "card_on_file": true
+      }
+    },
+    {
+      "category": "interaction",
+      "card_key": "call_allstate_michelle_2024-10-28",
+      "backstory": "A 56-minute Allstate Landlord Insurance call with Michelle on October 28, 2024. Daniel Park arranged coverage for 1156 Oak Street, confirmed he already had Naperville policy HO-558847291, and received the new policy number HO-558897435 with binder delivery by email.",
+      "person": "Michelle",
+      "relationship": "Allstate agent",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "completed",
+      "facts": {
+        "agent_name": "Michelle",
+        "company": "Allstate Insurance",
+        "department": "Landlord Insurance",
+        "call_duration_minutes": 56,
+        "conversation_id": "rental_property_insurance_002",
+        "call_date": "2024-10-28 15:30:00",
+        "caller": "Daniel Park",
+        "existing_policy_referenced": "HO-558847291",
+        "new_policy_number": "HO-558897435"
+      }
+    },
+    {
+      "category": "agent_relationship",
+      "card_key": "agent_assignment_jim_patterson",
+      "backstory": "Jim Patterson is Daniel Park's local Allstate agent, with an office in downtown Naperville. Michelle said she would copy him on the new Chicago policy HO-558897435. Tom had handled the September 12, 2024 homeowners call for Naperville policy HO-558847291.",
+      "person": "Jim Patterson",
+      "relationship": "Allstate local agent",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "current",
+      "facts": {
+        "name": "Jim Patterson",
+        "company": "Allstate Insurance",
+        "role": "local agent",
+        "office_location": "downtown Naperville",
+        "assigned_policy": "HO-558897435",
+        "previous_agent_for_sept_call": "Tom",
+        "contact": "available during business hours; claims via 24/7 line or mobile app"
+      }
+    },
+    {
+      "category": "advisory",
+      "card_key": "landlord_insurance_guidance_1156_oak_street",
+      "backstory": "Michelle advised Daniel to require tenant renters insurance, carry at least $1 million liability for the rental, consider grip strips on the old wood stairs, notify Allstate when the third-floor renovation is complete, and consider adding central air because window units can cause water damage. Allstate may perform an exterior inspection within the first 60 days with prior notice to Daniel.",
+      "person": "Daniel and Sarah Park",
+      "relationship": "customer",
+      "timestamp": "2024-10-28 15:30:00",
+      "status": "advice_recorded",
+      "facts": {
+        "require_tenant_renters_insurance": true,
+        "recommended_liability_minimum": 1000000,
+        "stair_safety": "consider grip strips on old wood stairs",
+        "renovation_notification": "notify Allstate when third-floor renovation is complete",
+        "central_air": "would add value and reduce window-unit water risk",
+        "inspection": "exterior inspection possible within first 60 days; Allstate will notify first"
+      }
+    }
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "primary_home_insurance_001",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "customer_daniel_sarah_park",
+          "backstory": "Daniel and Sarah Park are buying 2847 Maple Drive in Naperville, Illinois as their primary residence. They currently live in a Chicago condo insured through State Farm and plan to move after closing. Daniel's email is danielpark85@email.com.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "active",
+          "facts": {
+            "full_name": "Daniel and Sarah Park",
+            "email": "danielpark85@email.com",
+            "current_residence": "condo in Chicago",
+            "current_condo_insurer": "State Farm",
+            "new_primary_residence": "2847 Maple Drive, Naperville, Illinois 60540",
+            "purchase_price": 485000,
+            "closing_date": "2024-09-20",
+            "source": "Allstate homeowners insurance call"
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "property_2847_maple_drive",
+          "backstory": "New primary residence under contract: two-story colonial built in 1998, about 3,200 square feet, four bedrooms and three and a half baths. Purchase price was $485,000 and closing is September 20, 2024.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "owners_pending_closing",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "pending_closing",
+          "facts": {
+            "address": "2847 Maple Drive",
+            "city": "Naperville",
+            "state": "Illinois",
+            "zip": "60540",
+            "year_built": 1998,
+            "style": "two-story colonial",
+            "square_feet": 3200,
+            "bedrooms": 4,
+            "bathrooms": 3.5,
+            "purchase_price": 485000,
+            "closing_date": "2024-09-20",
+            "occupancy": "primary_residence",
+            "previous_residence": "condo in Chicago"
+          }
+        },
+        {
+          "category": "property_features",
+          "card_key": "property_features_2847_maple_drive",
+          "backstory": "Home features and risk items recorded for underwriting: relatively new roof and HVAC systems, gas fireplace, full finished non-walkout basement, attached wood deck with hot tub, backyard shed, attached two-car garage, and a friendly golden retriever. No pool or trampoline; swing set is being considered for the children.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "property_owners_pending_closing",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "recorded",
+          "facts": {
+            "roof_type": "architectural shingles",
+            "roof_replaced_year": 2019,
+            "roof_age_at_call_years": 5,
+            "heating": "forced air",
+            "furnace_year": 2018,
+            "cooling": "central AC",
+            "ac_year": 2020,
+            "fireplace": "gas fireplace in family room",
+            "basement": "full finished basement with rec room and office",
+            "basement_walkout": false,
+            "basement_windows": "small windows",
+            "pool": "none",
+            "hot_tub": {
+              "present": true,
+              "age_years": 3,
+              "capacity_persons": 6,
+              "location": "back deck",
+              "kept_by_buyers": true
+            },
+            "deck": {
+              "material": "wood",
+              "attached_to_house": true,
+              "approx_dimensions": "20 by 15 feet"
+            },
+            "shed": {
+              "present": true,
+              "approx_dimensions": "10 by 12"
+            },
+            "garage": "two-car attached",
+            "dog": {
+              "present": true,
+              "breed": "golden retriever",
+              "temperament": "very friendly",
+              "breed_restriction": "none for golden retrievers"
+            },
+            "trampoline": "none",
+            "swing_set": "considering getting one for the kids; swing sets are fine"
+          }
+        },
+        {
+          "category": "claims_history",
+          "card_key": "claims_2847_maple_drive_2017_wind",
+          "backstory": "The seller disclosed one prior claim on the property for wind damage to the roof in 2017. The roof was replaced in 2019, which is related to that claim.",
+          "person": "Seller of 2847 Maple Drive",
+          "relationship": "prior_owner",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "disclosed",
+          "facts": {
+            "claim_year": 2017,
+            "claim_type": "wind damage to roof",
+            "disclosed_by": "seller",
+            "related_roof_replacement_year": 2019,
+            "property": "2847 Maple Drive, Naperville, IL 60540"
+          }
+        },
+        {
+          "category": "insurance_policy",
+          "card_key": "policy_HO-558847291",
+          "backstory": "Allstate homeowners policy for the new home has policy number HO-558847291 and is effective at 12:01 AM on September 20, 2024. A binder is being emailed to danielpark85@email.com for closing. First National Bank is listed as mortgagee with loan number 445872291. Annual premium is $2,042, paid in full.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "bound_pending_effective",
+          "facts": {
+            "insurer": "Allstate Insurance",
+            "department": "Homeowners Insurance",
+            "policy_number": "HO-558847291",
+            "effective_date": "2024-09-20",
+            "effective_time": "12:01 AM",
+            "property_address": "2847 Maple Drive, Naperville, IL 60540",
+            "binder_delivery": "email to danielpark85@email.com",
+            "mortgagee": "First National Bank",
+            "mortgagee_loan_number": "445872291",
+            "annual_premium": 2042,
+            "payment_method": "paid_in_full",
+            "agent": "Tom"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "coverage_HO-558847291",
+          "backstory": "Selected coverage includes dwelling coverage of $380,000, personal property coverage of $285,000, liability coverage of $500,000, and a $1,000 deductible. A jewelry rider was added for a $12,000 engagement ring at about $120 per year. Water backup coverage was added for $10,000 at $75 per year. Flood insurance was skipped; a $1 million umbrella policy was considered but deferred. The seller offered a one-year American Home Shield home warranty, which is separate from insurance.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "insured",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "selected",
+          "facts": {
+            "dwelling_coverage": 380000,
+            "personal_property_coverage": 285000,
+            "personal_property_percent_of_dwelling": 75,
+            "liability_coverage": 500000,
+            "deductible": 1000,
+            "jewelry_rider": {
+              "item": "engagement ring",
+              "insured_value": 12000,
+              "annual_premium_approx": 120,
+              "standard_policy_jewelry_limit": 2500
+            },
+            "water_backup": {
+              "coverage": 10000,
+              "annual_premium": 75
+            },
+            "flood_insurance": {
+              "decision": "skipped",
+              "flood_zone": "X",
+              "annual_estimate": 450,
+              "lender_required": false
+            },
+            "umbrella": {
+              "decision": "deferred_can_add_later",
+              "limit": 1000000,
+              "annual_estimate": 200
+            },
+            "home_warranty": {
+              "provider": "American Home Shield",
+              "paid_by": "seller",
+              "term": "one year",
+              "note": "separate from insurance; covers appliance and system repairs and wear-and-tear issues"
+            }
+          }
+        },
+        {
+          "category": "billing",
+          "card_key": "premium_HO-558847291",
+          "backstory": "The policy annual premium is $2,042 when paid in full. The monthly option is $178 for 12 months, totaling $2,136; paying in full saves $84. Deductible pricing shown was $1,847 annual premium with a $1,000 deductible and $1,592 with a $2,500 deductible. The customer chose the $1,000 deductible.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "selected",
+          "facts": {
+            "annual_premium": 2042,
+            "payment_choice": "paid_in_full",
+            "monthly_premium": 178,
+            "monthly_months": 12,
+            "monthly_total": 2136,
+            "annual_savings_paid_in_full": 84,
+            "deductible_1000_annual_premium": 1847,
+            "deductible_2500_annual_premium": 1592,
+            "selected_deductible": 1000
+          }
+        },
+        {
+          "category": "mortgage",
+          "card_key": "mortgagee_first_national_bank",
+          "backstory": "First National Bank is the mortgagee for the new home purchase and is listed on the Allstate policy. The loan number is 445872291.",
+          "person": "First National Bank",
+          "relationship": "mortgagee",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "listed_on_policy",
+          "facts": {
+            "name": "First National Bank",
+            "loan_number": "445872291",
+            "role": "mortgagee",
+            "policy_number": "HO-558847291"
+          }
+        },
+        {
+          "category": "insurance_transition",
+          "card_key": "condo_state_farm_cancellation_plan",
+          "backstory": "The current Chicago condo is insured with State Farm. The agent advised canceling the condo policy only after complete move-out and key handover, likely at the end of September, so there is overlap and no coverage gap.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "current_policyholders",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "planned",
+          "facts": {
+            "current_insurer": "State Farm",
+            "insured_property": "condo in Chicago",
+            "cancellation_timing": "after complete move-out and key handover; possibly end of September",
+            "goal": "overlap, no coverage gap"
+          }
+        },
+        {
+          "category": "interaction",
+          "card_key": "call_allstate_tom_2024-09-12",
+          "backstory": "A 62-minute homeowners insurance call took place with Tom from Allstate on September 12, 2024.",
+          "person": "Tom",
+          "relationship": "Allstate agent",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "completed",
+          "facts": {
+            "agent_name": "Tom",
+            "company": "Allstate Insurance",
+            "department": "Homeowners Insurance",
+            "call_duration_minutes": 62,
+            "conversation_id": "primary_home_insurance_001",
+            "call_date": "2024-09-12 11:00:00"
+          }
+        },
+        {
+          "category": "advisory",
+          "card_key": "roof_depreciation_guidance",
+          "backstory": "Tom explained that normal roof aging is not covered, but storm damage would be covered minus depreciation. Roofs depreciate about 5% per year after 10 years old. The current roof is 5 years old, so it would receive full replacement value now.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "customer",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "advice_recorded",
+          "facts": {
+            "normal_aging_covered": false,
+            "storm_damage_covered": "yes, minus depreciation",
+            "roof_depreciation_rule": "about 5% per year after 10 years old",
+            "roof_age_at_call_years": 5,
+            "roof_replacement_year": 2019,
+            "roof_full_replacement_value_now": true
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "primary_home_insurance_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "rental_property_insurance_002",
+      "memory": [
+        {
+          "category": "customer_profile",
+          "card_key": "customer_daniel_sarah_park",
+          "backstory": "Daniel and Sarah Park own and live in 2847 Maple Drive, Naperville, Illinois, which they purchased in September 2024. Daniel has now bought 1156 Oak Street, Chicago, a three-flat where he will occupy the first-floor unit and rent the other two; this is his first rental property. They plan to move into the Chicago property in a year or two and may then rent out Naperville. Daniel's email is danielpark85@email.com.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "active",
+          "facts": {
+            "full_name": "Daniel and Sarah Park",
+            "email": "danielpark85@email.com",
+            "current_residence": "2847 Maple Drive, Naperville, Illinois",
+            "current_primary_residence_confirmed": "2024-10-28",
+            "prior_residence": "condo in Chicago",
+            "prior_condo_insurer": "State Farm",
+            "new_primary_residence": "2847 Maple Drive, Naperville, Illinois 60540",
+            "purchase_price": 485000,
+            "closing_date": "2024-09-20",
+            "second_property": "1156 Oak Street, Chicago, IL 60614",
+            "second_property_role": "owner-occupied three-flat rental/investment",
+            "first_time_landlord": true,
+            "occupies_unit": "first-floor unit at 1156 Oak Street",
+            "future_plan": "move into 1156 Oak Street in 1–2 years; may rent out Naperville then",
+            "source": "Allstate homeowners call 2024-09-12; Allstate landlord insurance call 2024-10-28"
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "property_2847_maple_drive",
+          "backstory": "Primary residence at 2847 Maple Drive, Naperville, Illinois: a two-story colonial built in 1998, about 3,200 square feet, four bedrooms and three and a half baths. Purchase price was $485,000 and closing was September 20, 2024. Daniel confirmed on October 28, 2024 that this remains his Naperville home/primary residence.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "owners",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "owned_primary_residence",
+          "facts": {
+            "address": "2847 Maple Drive",
+            "city": "Naperville",
+            "state": "Illinois",
+            "zip": "60540",
+            "year_built": 1998,
+            "style": "two-story colonial",
+            "square_feet": 3200,
+            "bedrooms": 4,
+            "bathrooms": 3.5,
+            "purchase_price": 485000,
+            "closing_date": "2024-09-20",
+            "occupancy": "primary_residence",
+            "previous_residence": "condo in Chicago",
+            "status_confirmed": "owned/primary residence as of 2024-10-28"
+          }
+        },
+        {
+          "category": "property_features",
+          "card_key": "property_features_2847_maple_drive",
+          "backstory": "Home features and risk items recorded for underwriting: relatively new roof and HVAC systems, gas fireplace, full finished non-walkout basement, attached wood deck with hot tub, backyard shed, attached two-car garage, and a friendly golden retriever. No pool or trampoline; swing set is being considered for the children.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "property_owners",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "recorded",
+          "facts": {
+            "roof_type": "architectural shingles",
+            "roof_replaced_year": 2019,
+            "roof_age_at_call_years": 5,
+            "heating": "forced air",
+            "furnace_year": 2018,
+            "cooling": "central AC",
+            "ac_year": 2020,
+            "fireplace": "gas fireplace in family room",
+            "basement": "full finished basement with rec room and office",
+            "basement_walkout": false,
+            "basement_windows": "small windows",
+            "pool": "none",
+            "hot_tub": {
+              "present": true,
+              "age_years": 3,
+              "capacity_persons": 6,
+              "location": "back deck",
+              "kept_by_buyers": true
+            },
+            "deck": {
+              "material": "wood",
+              "attached_to_house": true,
+              "approx_dimensions": "20 by 15 feet"
+            },
+            "shed": {
+              "present": true,
+              "approx_dimensions": "10 by 12"
+            },
+            "garage": "two-car attached",
+            "dog": {
+              "present": true,
+              "breed": "golden retriever",
+              "temperament": "very friendly",
+              "breed_restriction": "none for golden retrievers"
+            },
+            "trampoline": "none",
+            "swing_set": "considering getting one for the kids; swing sets are fine"
+          }
+        },
+        {
+          "category": "claims_history",
+          "card_key": "claims_2847_maple_drive_2017_wind",
+          "backstory": "The seller disclosed one prior claim on the property for wind damage to the roof in 2017. The roof was replaced in 2019, which is related to that claim.",
+          "person": "Seller of 2847 Maple Drive",
+          "relationship": "prior_owner",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "disclosed",
+          "facts": {
+            "claim_year": 2017,
+            "claim_type": "wind damage to roof",
+            "disclosed_by": "seller",
+            "related_roof_replacement_year": 2019,
+            "property": "2847 Maple Drive, Naperville, IL 60540"
+          }
+        },
+        {
+          "category": "insurance_policy",
+          "card_key": "policy_HO-558847291",
+          "backstory": "Allstate homeowners policy for the Naperville home: policy number HO-558847291, effective at 12:01 AM on September 20, 2024. Confirmed active during the October 28, 2024 call and bundled with new Chicago policy HO-558897435 for a multi-policy discount. Binder was emailed to danielpark85@email.com for closing. First National Bank is listed as mortgagee with loan number 445872291. Annual premium is $2,042, paid in full. Tom handled the original September 12 call; Jim Patterson is the current local agent.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "active",
+          "facts": {
+            "insurer": "Allstate Insurance",
+            "department": "Homeowners Insurance",
+            "policy_number": "HO-558847291",
+            "effective_date": "2024-09-20",
+            "effective_time": "12:01 AM",
+            "property_address": "2847 Maple Drive, Naperville, IL 60540",
+            "binder_delivery": "email to danielpark85@email.com",
+            "mortgagee": "First National Bank",
+            "mortgagee_loan_number": "445872291",
+            "annual_premium": 2042,
+            "payment_method": "paid_in_full",
+            "agent_at_binding": "Tom",
+            "current_local_agent": "Jim Patterson",
+            "confirmed_active_on": "2024-10-28",
+            "bundled_with": "HO-558897435"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "coverage_HO-558847291",
+          "backstory": "Selected coverage includes dwelling coverage of $380,000, personal property coverage of $285,000, liability coverage of $500,000, and a $1,000 deductible. A jewelry rider was added for a $12,000 engagement ring at about $120 per year. Water backup coverage was added for $10,000 at $75 per year. Flood insurance was skipped; a $1 million umbrella policy was considered but deferred. The seller offered a one-year American Home Shield home warranty, which is separate from insurance.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "insured",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "selected",
+          "facts": {
+            "dwelling_coverage": 380000,
+            "personal_property_coverage": 285000,
+            "personal_property_percent_of_dwelling": 75,
+            "liability_coverage": 500000,
+            "deductible": 1000,
+            "jewelry_rider": {
+              "item": "engagement ring",
+              "insured_value": 12000,
+              "annual_premium_approx": 120,
+              "standard_policy_jewelry_limit": 2500
+            },
+            "water_backup": {
+              "coverage": 10000,
+              "annual_premium": 75
+            },
+            "flood_insurance": {
+              "decision": "skipped",
+              "flood_zone": "X",
+              "annual_estimate": 450,
+              "lender_required": false
+            },
+            "umbrella": {
+              "decision": "deferred_can_add_later",
+              "limit": 1000000,
+              "annual_estimate": 200
+            },
+            "home_warranty": {
+              "provider": "American Home Shield",
+              "paid_by": "seller",
+              "term": "one year",
+              "note": "separate from insurance; covers appliance and system repairs and wear-and-tear issues"
+            }
+          }
+        },
+        {
+          "category": "billing",
+          "card_key": "premium_HO-558847291",
+          "backstory": "The policy annual premium is $2,042 when paid in full. The monthly option is $178 for 12 months, totaling $2,136; paying in full saves $84. Deductible pricing shown was $1,847 annual premium with a $1,000 deductible and $1,592 with a $2,500 deductible. The customer chose the $1,000 deductible.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "selected",
+          "facts": {
+            "annual_premium": 2042,
+            "payment_choice": "paid_in_full",
+            "monthly_premium": 178,
+            "monthly_months": 12,
+            "monthly_total": 2136,
+            "annual_savings_paid_in_full": 84,
+            "deductible_1000_annual_premium": 1847,
+            "deductible_2500_annual_premium": 1592,
+            "selected_deductible": 1000
+          }
+        },
+        {
+          "category": "mortgage",
+          "card_key": "mortgagee_first_national_bank",
+          "backstory": "First National Bank is the mortgagee for the new home purchase and is listed on the Allstate policy. The loan number is 445872291.",
+          "person": "First National Bank",
+          "relationship": "mortgagee",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "listed_on_policy",
+          "facts": {
+            "name": "First National Bank",
+            "loan_number": "445872291",
+            "role": "mortgagee",
+            "policy_number": "HO-558847291"
+          }
+        },
+        {
+          "category": "insurance_transition",
+          "card_key": "condo_state_farm_cancellation_plan",
+          "backstory": "The current Chicago condo is insured with State Farm. The agent advised canceling the condo policy only after complete move-out and key handover, likely at the end of September, so there is overlap and no coverage gap.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "current_policyholders",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "planned",
+          "facts": {
+            "current_insurer": "State Farm",
+            "insured_property": "condo in Chicago",
+            "cancellation_timing": "after complete move-out and key handover; possibly end of September",
+            "goal": "overlap, no coverage gap"
+          }
+        },
+        {
+          "category": "interaction",
+          "card_key": "call_allstate_tom_2024-09-12",
+          "backstory": "A 62-minute homeowners insurance call took place with Tom from Allstate on September 12, 2024.",
+          "person": "Tom",
+          "relationship": "Allstate agent",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "completed",
+          "facts": {
+            "agent_name": "Tom",
+            "company": "Allstate Insurance",
+            "department": "Homeowners Insurance",
+            "call_duration_minutes": 62,
+            "conversation_id": "primary_home_insurance_001",
+            "call_date": "2024-09-12 11:00:00"
+          }
+        },
+        {
+          "category": "advisory",
+          "card_key": "roof_depreciation_guidance",
+          "backstory": "Tom explained that normal roof aging is not covered, but storm damage would be covered minus depreciation. Roofs depreciate about 5% per year after 10 years old. The current roof is 5 years old, so it would receive full replacement value now.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "customer",
+          "timestamp": "2024-09-12 11:00:00",
+          "status": "advice_recorded",
+          "facts": {
+            "normal_aging_covered": false,
+            "storm_damage_covered": "yes, minus depreciation",
+            "roof_depreciation_rule": "about 5% per year after 10 years old",
+            "roof_age_at_call_years": 5,
+            "roof_replacement_year": 2019,
+            "roof_full_replacement_value_now": true
+          }
+        },
+        {
+          "category": "property",
+          "card_key": "property_1156_oak_street",
+          "backstory": "New investment/owner-occupied property at 1156 Oak Street, Chicago, IL 60614 (Lincoln Park): a three-flat built in 1925, purchased for $675,000 with closing scheduled for October 29, 2024. Daniel will occupy the first-floor unit and rent the second and third floors.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "owners_pending_closing",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "pending_closing",
+          "facts": {
+            "address": "1156 Oak Street",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60614",
+            "neighborhood": "Lincoln Park",
+            "property_type": "three-flat multi-family",
+            "year_built": 1925,
+            "units": 3,
+            "unit_square_feet": 1100,
+            "total_square_feet": 3300,
+            "purchase_price": 675000,
+            "closing_date": "2024-10-29",
+            "occupancy": "owner-occupied multi-family; Daniel occupies first-floor unit; second and third units rental",
+            "owner_occupied": true,
+            "property_use": "investment/rental with owner-occupied unit"
+          }
+        },
+        {
+          "category": "rental_profile",
+          "card_key": "rental_profile_1156_oak_street",
+          "backstory": "Rental and occupancy details for 1156 Oak Street: Daniel will occupy the first-floor unit; the second floor is rented at $1,850 per month with 8 months remaining on the lease; the third floor is vacant and under renovation, expected to rent for about $2,000 per month after completion in about two months. Each unit has a separate entrance and separate utilities.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "landlord/owner-occupant",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "recorded",
+          "facts": {
+            "owner_unit": "first floor",
+            "second_floor": {
+              "status": "rented",
+              "rent_per_month": 1850,
+              "lease_remaining_months": 8
+            },
+            "third_floor": {
+              "status": "vacant_under_renovation",
+              "expected_rent_per_month": 2000,
+              "renovation_expected_completion": "about two months from 2024-10-28"
+            },
+            "separate_entrances": true,
+            "separate_utilities": true,
+            "parking_allocation": "each unit gets one spot",
+            "tenant_renters_insurance": "Daniel will require tenants to carry renters insurance"
+          }
+        },
+        {
+          "category": "property_features",
+          "card_key": "property_features_1156_oak_street",
+          "backstory": "Risk and construction details for 1156 Oak Street: flat rubber roof replaced in 2018; electric updated in 2020; plumbing updated in 2021; kitchens being updated; third-floor renovation underway. Shared unfinished basement with concrete floors and walls for laundry and storage. Two-car garage in back plus one driveway spot, one spot per unit. No central air; window units currently, with central air planned later. Seller reported no flooding history; property is not in a flood zone but is near the lake.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "property_owners_pending_closing",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "recorded",
+          "facts": {
+            "roof": "flat rubber roof",
+            "roof_replaced_year": 2018,
+            "electric_updated_year": 2020,
+            "plumbing_updated_year": 2021,
+            "kitchens": "being updated",
+            "third_floor_renovation": "underway; expected complete in about two months",
+            "basement": "shared unfinished basement for laundry and storage; concrete floors and walls",
+            "parking": "two-car garage in back plus one driveway spot; each unit gets one spot",
+            "central_air": "none currently; window units; planned future addition",
+            "flooding_history": "seller reported no issues",
+            "flood_zone": "not in a flood zone",
+            "flood_concern": "near the lake"
+          }
+        },
+        {
+          "category": "insurance_policy",
+          "card_key": "policy_HO-558897435",
+          "backstory": "Allstate landlord/owner-occupied multi-family policy for 1156 Oak Street: policy number HO-558897435. Binder is being emailed to danielpark85@email.com for the October 29, 2024 closing. Annual premium is $3,247 before multi-policy discount and $2,922 after the discount; Daniel chose to pay annually using the card on file. The policy is bundled with Naperville policy HO-558847291. Michelle handled the call; Jim Patterson is the local agent.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "bound_pending_effective",
+          "facts": {
+            "insurer": "Allstate Insurance",
+            "department": "Landlord Insurance",
+            "policy_number": "HO-558897435",
+            "property_address": "1156 Oak Street, Chicago, IL 60614",
+            "effective_date": "2024-10-29",
+            "binder_delivery": "email to danielpark85@email.com",
+            "annual_premium": 3247,
+            "multi_policy_discounted_premium": 2922,
+            "multi_policy_discount_amount": 325,
+            "payment_method": "paid_annually",
+            "payment_card": "same card on file",
+            "bundled_with": "HO-558847291",
+            "call_agent": "Michelle",
+            "local_agent": "Jim Patterson",
+            "exterior_inspection": "may occur within first 60 days; Allstate will notify first"
+          }
+        },
+        {
+          "category": "coverage",
+          "card_key": "coverage_HO-558897435",
+          "backstory": "Coverage guidance and selections for the Chicago three-flat: dwelling coverage recommended at $520,000, liability coverage at $1 million minimum, and loss-of-rent coverage of $30,000 (about 12 months of income). Daniel's personal property in his own unit is covered; tenants need their own renters insurance, which Daniel plans to require in leases. Water backup coverage was recommended but acceptance was not explicitly confirmed. Property is not in a flood zone but is near the lake.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "insured",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "selected",
+          "facts": {
+            "dwelling_coverage": 520000,
+            "liability_coverage": 1000000,
+            "loss_of_rent_coverage": 30000,
+            "loss_of_rent_approx_months": 12,
+            "personal_property": "owner's unit personal property covered",
+            "tenant_belongings": "tenants need their own renters insurance",
+            "tenant_renters_insurance_requirement": "recommended; Daniel will add to lease",
+            "water_backup": "recommended by agent; acceptance not explicitly confirmed",
+            "flood_zone": "not in a flood zone",
+            "flood_concern": "near the lake"
+          }
+        },
+        {
+          "category": "billing",
+          "card_key": "premium_HO-558897435",
+          "backstory": "The Chicago property policy annual premium is $3,247; with the multi-policy discount it is $2,922. Daniel chose annual payment, saving 8%, about $234 compared with monthly. He authorized use of the same credit card on file.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "policyholders",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "selected",
+          "facts": {
+            "annual_premium": 3247,
+            "discounted_annual_premium": 2922,
+            "multi_policy_discount_amount": 325,
+            "payment_choice": "paid_annually",
+            "annual_savings_vs_monthly": 234,
+            "annual_savings_percent": 8,
+            "card_on_file": true
+          }
+        },
+        {
+          "category": "interaction",
+          "card_key": "call_allstate_michelle_2024-10-28",
+          "backstory": "A 56-minute Allstate Landlord Insurance call with Michelle on October 28, 2024. Daniel Park arranged coverage for 1156 Oak Street, confirmed he already had Naperville policy HO-558847291, and received the new policy number HO-558897435 with binder delivery by email.",
+          "person": "Michelle",
+          "relationship": "Allstate agent",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "completed",
+          "facts": {
+            "agent_name": "Michelle",
+            "company": "Allstate Insurance",
+            "department": "Landlord Insurance",
+            "call_duration_minutes": 56,
+            "conversation_id": "rental_property_insurance_002",
+            "call_date": "2024-10-28 15:30:00",
+            "caller": "Daniel Park",
+            "existing_policy_referenced": "HO-558847291",
+            "new_policy_number": "HO-558897435"
+          }
+        },
+        {
+          "category": "agent_relationship",
+          "card_key": "agent_assignment_jim_patterson",
+          "backstory": "Jim Patterson is Daniel Park's local Allstate agent, with an office in downtown Naperville. Michelle said she would copy him on the new Chicago policy HO-558897435. Tom had handled the September 12, 2024 homeowners call for Naperville policy HO-558847291.",
+          "person": "Jim Patterson",
+          "relationship": "Allstate local agent",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "current",
+          "facts": {
+            "name": "Jim Patterson",
+            "company": "Allstate Insurance",
+            "role": "local agent",
+            "office_location": "downtown Naperville",
+            "assigned_policy": "HO-558897435",
+            "previous_agent_for_sept_call": "Tom",
+            "contact": "available during business hours; claims via 24/7 line or mobile app"
+          }
+        },
+        {
+          "category": "advisory",
+          "card_key": "landlord_insurance_guidance_1156_oak_street",
+          "backstory": "Michelle advised Daniel to require tenant renters insurance, carry at least $1 million liability for the rental, consider grip strips on the old wood stairs, notify Allstate when the third-floor renovation is complete, and consider adding central air because window units can cause water damage. Allstate may perform an exterior inspection within the first 60 days with prior notice to Daniel.",
+          "person": "Daniel and Sarah Park",
+          "relationship": "customer",
+          "timestamp": "2024-10-28 15:30:00",
+          "status": "advice_recorded",
+          "facts": {
+            "require_tenant_renters_insurance": true,
+            "recommended_liability_minimum": 1000000,
+            "stair_safety": "consider grip strips on old wood stairs",
+            "renovation_notification": "notify Allstate when third-floor renovation is complete",
+            "central_air": "would add value and reduce window-unit water risk",
+            "inspection": "exterior inspection possible within first 60 days; Allstate will notify first"
+          }
+        }
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "rental_property_insurance_002"
+      }
+    }
+  ]
+}

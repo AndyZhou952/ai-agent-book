@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="880" height="430" fill="#ffffff" rx="10" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0f172a">Experiment 3-2 · Four Memory Formats: Token Anatomy, Latency, and Hallucination Veto</text>
+  <text x="28" y="54" font-size="12" fill="#64748b">DeepSeek V4 Live Campaign (6 diagnostic cases × 4 modes = 24 evaluations; Writer: deepseek-flash, Judge: deepseek-v4-pro)</text>
+
+  <!-- Left Panel: Writer Token Breakdown -->
+  <rect x="24" y="72" width="510" height="334" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="42" y="98" font-size="13.5" font-weight="700" fill="#1e293b">Writer &amp; Answer Token Breakdown (22 API calls per mode)</text>
+
+  <!-- Legend -->
+  <rect x="42" y="110" width="11" height="11" rx="2" fill="#3b82f6"/>
+  <text x="58" y="120" font-size="11.5" fill="#475569">Prompt Input</text>
+  <rect x="148" y="110" width="11" height="11" rx="2" fill="#f59e0b"/>
+  <text x="164" y="120" font-size="11.5" fill="#475569">Hidden Reasoning</text>
+  <rect x="282" y="110" width="11" height="11" rx="2" fill="#10b981"/>
+  <text x="298" y="120" font-size="11.5" fill="#475569">Visible Output (JSON + Answer)</text>
+
+  <!-- Scale: max 240k tokens -> 340px => 1k = 1.4167px -->
+  <!-- Row 1: Simple Notes (46.3k + 49.7k + 24.9k = 120.9k) -->
+  <text x="42" y="156" font-size="12.5" font-weight="600" fill="#0f172a">Simple Notes</text>
+  <text x="42" y="172" font-size="11" fill="#64748b">25.3s/call · 0 JSON retries</text>
+  <rect x="180" y="146" width="65.6" height="24" fill="#3b82f6" rx="2"/>
+  <rect x="245.6" y="146" width="70.4" height="24" fill="#f59e0b"/>
+  <rect x="316.0" y="146" width="35.3" height="24" fill="#10b981" rx="2"/>
+  <text x="358" y="162" font-size="11.5" font-weight="600" fill="#334155">120.9k (49.7k think)</text>
+
+  <!-- Row 2: Enhanced Notes (44.6k + 37.6k + 24.5k = 106.8k) -->
+  <text x="42" y="218" font-size="12.5" font-weight="600" fill="#0f172a">Enhanced Notes</text>
+  <text x="42" y="234" font-size="11" fill="#059669">21.9s/call · Lowest cost</text>
+  <rect x="180" y="208" width="63.2" height="24" fill="#3b82f6" rx="2"/>
+  <rect x="243.2" y="208" width="53.3" height="24" fill="#f59e0b"/>
+  <rect x="296.5" y="208" width="34.7" height="24" fill="#10b981" rx="2"/>
+  <text x="338" y="224" font-size="11.5" font-weight="600" fill="#334155">106.8k (1.00×)</text>
+
+  <!-- Row 3: JSON Cards (57.8k + 48.4k + 42.3k = 148.5k) -->
+  <text x="42" y="280" font-size="12.5" font-weight="600" fill="#0f172a">JSON Cards</text>
+  <text x="42" y="296" font-size="11" fill="#64748b">28.4s/call · 1 schema retry</text>
+  <rect x="180" y="270" width="81.9" height="24" fill="#3b82f6" rx="2"/>
+  <rect x="261.9" y="270" width="68.6" height="24" fill="#f59e0b"/>
+  <rect x="330.5" y="270" width="59.9" height="24" fill="#10b981" rx="2"/>
+  <text x="397" y="286" font-size="11.5" font-weight="600" fill="#334155">148.5k (1.39×)</text>
+
+  <!-- Row 4: Advanced JSON Cards (89.7k + 67.0k + 69.6k = 226.2k) -->
+  <text x="42" y="342" font-size="12.5" font-weight="600" fill="#0f172a">Advanced JSON</text>
+  <text x="42" y="358" font-size="11" fill="#d97706">33.1s/call · 3 schema retries</text>
+  <rect x="180" y="332" width="127.1" height="24" fill="#3b82f6" rx="2"/>
+  <rect x="307.1" y="332" width="94.9" height="24" fill="#f59e0b"/>
+  <rect x="402.0" y="332" width="98.6" height="24" fill="#10b981" rx="2"/>
+  <text x="420" y="376" font-size="11.5" font-weight="700" fill="#b45309">226.2k (2.12× cost)</text>
+
+  <!-- Right Panel: Mean Reward & Hallucination Veto -->
+  <rect x="550" y="72" width="306" height="334" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="568" y="98" font-size="13.5" font-weight="700" fill="#1e293b">Judge Score &amp; Hallucination Rate</text>
+  <text x="568" y="116" font-size="11.5" fill="#64748b">Mean Reward (0–1) &amp; Veto Frequency</text>
+
+  <!-- Simple Notes Score -->
+  <text x="568" y="154" font-size="12" font-weight="600" fill="#0f172a">Simple Notes</text>
+  <text x="720" y="154" font-size="11.5" font-weight="600" fill="#dc2626">Veto: 1/6 (16.7%)</text>
+  <rect x="568" y="162" width="220" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="568" y="162" width="169.6" height="14" rx="7" fill="#64748b"/>
+  <text x="796" y="173" font-size="12" font-weight="700" fill="#334155">0.771</text>
+
+  <!-- Enhanced Notes Score -->
+  <text x="568" y="216" font-size="12" font-weight="600" fill="#0f172a">Enhanced Notes</text>
+  <text x="720" y="216" font-size="11.5" font-weight="600" fill="#dc2626">Veto: 1/6 (16.7%)</text>
+  <rect x="568" y="224" width="220" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="568" y="224" width="176.4" height="14" rx="7" fill="#3b82f6"/>
+  <text x="796" y="235" font-size="12" font-weight="700" fill="#334155">0.802</text>
+
+  <!-- JSON Cards Score -->
+  <text x="568" y="278" font-size="12" font-weight="600" fill="#0f172a">JSON Cards</text>
+  <text x="720" y="278" font-size="11.5" font-weight="600" fill="#dc2626">Veto: 1/6 (16.7%)</text>
+  <rect x="568" y="286" width="220" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="568" y="286" width="174.2" height="14" rx="7" fill="#6366f1"/>
+  <text x="796" y="297" font-size="12" font-weight="700" fill="#334155">0.792</text>
+
+  <!-- Advanced JSON Score -->
+  <text x="568" y="340" font-size="12" font-weight="600" fill="#0f172a">Advanced JSON</text>
+  <text x="716" y="340" font-size="11.5" font-weight="700" fill="#059669">Veto: 0/6 (0.0%)</text>
+  <rect x="568" y="348" width="220" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="568" y="348" width="192.5" height="14" rx="7" fill="#10b981"/>
+  <text x="796" y="359" font-size="12.5" font-weight="700" fill="#059669">0.875</text>
+
+  <text x="568" y="388" font-size="11" fill="#475569">Precision = 4/4 across all 6 cases only in Advanced JSON</text>
+</svg>

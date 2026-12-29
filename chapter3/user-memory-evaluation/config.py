@@ -1,10 +1,15 @@
 """Configuration module for User Memory Evaluation Framework."""
 
 import os
+from pathlib import Path
 from typing import Optional
 from dotenv import load_dotenv
 
-# Load environment variables
+# Load environment variables (check local, sibling user-memory, repo root, and cwd)
+_HERE = Path(__file__).resolve().parent
+load_dotenv(_HERE / ".env")
+load_dotenv(_HERE.parent / "user-memory" / ".env")
+load_dotenv(_HERE.parents[1] / ".env")
 load_dotenv()
 
 
@@ -27,6 +32,8 @@ def _openrouter_model_id(model) -> str:
     if ml.startswith("kimi"):
         # kimi-k3 is not on OpenRouter; moonshotai/kimi-k2.6 is the closest hosted id.
         return "moonshotai/kimi-k2.6"
+    if ml.startswith("deepseek"):
+        return "deepseek/" + m
     return "openai/gpt-5.6-luna"
 
 
@@ -43,12 +50,24 @@ class Config:
     OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
     OPENAI_MODEL: str = os.getenv("OPENAI_MODEL", "gpt-5.6-luna")
 
+    # DeepSeek API Settings (OpenAI-compatible)
+    DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
+    DEEPSEEK_BASE_URL: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+    DEEPSEEK_MODEL: str = (
+        os.getenv("DEEPSEEK_MODEL")
+        or os.getenv("MODEL_NAME")
+        or "deepseek-v4-pro"
+    )
+
     # OpenRouter fallback settings (used when the primary judge key is missing)
     OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
     
     # Evaluation Settings
-    DEFAULT_EVALUATOR: str = os.getenv("DEFAULT_EVALUATOR", "kimi")
+    DEFAULT_EVALUATOR: str = os.getenv(
+        "DEFAULT_EVALUATOR",
+        "deepseek" if (os.getenv("DEEPSEEK_API_KEY") and not (os.getenv("KIMI_API_KEY") or os.getenv("MOONSHOT_API_KEY"))) else "kimi",
+    )
     MAX_RETRIES: int = int(os.getenv("MAX_RETRIES", "3"))
     REQUEST_TIMEOUT: int = int(os.getenv("REQUEST_TIMEOUT", "60"))
     
@@ -75,9 +94,35 @@ class Config:
                     "model": _openrouter_model_id(cls.KIMI_MODEL),
                     "type": "openrouter"
                 }
+            if cls.DEEPSEEK_API_KEY:
+                return {
+                    "api_key": cls.DEEPSEEK_API_KEY,
+                    "base_url": cls.DEEPSEEK_BASE_URL,
+                    "model": cls.DEEPSEEK_MODEL,
+                    "type": "deepseek"
+                }
             raise ValueError(
-                "KIMI_API_KEY not configured. Set KIMI_API_KEY/MOONSHOT_API_KEY "
-                "or OPENROUTER_API_KEY (fallback) in .env file."
+                "KIMI_API_KEY not configured. Set KIMI_API_KEY/MOONSHOT_API_KEY, "
+                "DEEPSEEK_API_KEY, or OPENROUTER_API_KEY (fallback) in .env file."
+            )
+        elif evaluator == "deepseek":
+            if cls.DEEPSEEK_API_KEY:
+                return {
+                    "api_key": cls.DEEPSEEK_API_KEY,
+                    "base_url": cls.DEEPSEEK_BASE_URL,
+                    "model": cls.DEEPSEEK_MODEL,
+                    "type": "deepseek"
+                }
+            if cls.OPENROUTER_API_KEY:
+                return {
+                    "api_key": cls.OPENROUTER_API_KEY,
+                    "base_url": cls.OPENROUTER_BASE_URL,
+                    "model": _openrouter_model_id(cls.DEEPSEEK_MODEL),
+                    "type": "openrouter"
+                }
+            raise ValueError(
+                "DEEPSEEK_API_KEY not configured. Set DEEPSEEK_API_KEY or "
+                "OPENROUTER_API_KEY (fallback) in .env file."
             )
         elif evaluator == "openai":
             # gpt-5.x (incl. gpt-5.6*) needs OpenAI org-verification on the direct
@@ -103,4 +148,4 @@ class Config:
                 "OPENROUTER_API_KEY (fallback) in .env file."
             )
         else:
-            raise ValueError(f"Unknown evaluator: {evaluator}. Supported: kimi, openai")
+            raise ValueError(f"Unknown evaluator: {evaluator}. Supported: kimi, openai, deepseek")

@@ -3,11 +3,15 @@ Configuration module for User Memory System
 """
 
 import os
+from pathlib import Path
 from typing import Optional, Dict, Any
 from dotenv import load_dotenv
 from enum import Enum
 
-# Load environment variables
+# Load environment variables (check local project .env, repo root .env, and cwd)
+_HERE = Path(__file__).resolve().parent
+load_dotenv(_HERE / ".env")
+load_dotenv(_HERE.parents[1] / ".env")
 load_dotenv()
 
 
@@ -38,6 +42,8 @@ def openrouter_model_id(model) -> str:
     if ml.startswith("kimi"):
         # kimi-k3 is not on OpenRouter; moonshotai/kimi-k2.6 is the closest hosted id.
         return "moonshotai/kimi-k2.6"
+    if ml.startswith("deepseek"):
+        return "deepseek/" + m
     # Provider-native ids (kimi-*/doubao-*/qwen/deepseek-*) not hosted on
     # OpenRouter under the same name -> a widely-available OpenAI chat model.
     return "openai/gpt-5.6-luna"
@@ -51,6 +57,7 @@ PROVIDER_DEFAULT_MODELS = {
     "doubao": os.getenv("ARK_MODEL", "doubao-seed-1-6-250615"),
     "kimi": "kimi-k3",
     "moonshot": "kimi-k3",
+    "deepseek": os.getenv("DEEPSEEK_MODEL") or os.getenv("MODEL_NAME") or "deepseek-flash",
 }
 
 
@@ -66,7 +73,10 @@ class Config:
     """Configuration settings for the user memory system"""
     
     # Provider Configuration
-    PROVIDER: str = os.getenv("PROVIDER", "kimi").lower()  # Default to kimi
+    PROVIDER: str = (
+        os.getenv("PROVIDER")
+        or ("deepseek" if (os.getenv("DEEPSEEK_API_KEY") and not os.getenv("MOONSHOT_API_KEY")) else "kimi")
+    ).lower()
     
     # API Keys for different providers
     MOONSHOT_API_KEY: str = os.getenv("MOONSHOT_API_KEY", "")  # For kimi/moonshot
@@ -75,6 +85,7 @@ class Config:
     # Ark is the provider's canonical product name; older companion docs used
     # DOUBAO_API_KEY. Accept both without copying credentials into local files.
     DOUBAO_API_KEY: str = os.getenv("DOUBAO_API_KEY") or os.getenv("ARK_API_KEY", "")
+    DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
     OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
     
     # Base URLs for different providers
@@ -84,12 +95,13 @@ class Config:
         "DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"
     )
     DOUBAO_BASE_URL: str = "https://ark.cn-beijing.volces.com/api/v3"
+    DEEPSEEK_BASE_URL: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
     
     # Model Configuration
     MODEL_NAME: str = os.getenv("MODEL_NAME", "")  # Can override default model for provider
     MODEL_TEMPERATURE: float = float(os.getenv("MODEL_TEMPERATURE", "0.3"))
-    MODEL_MAX_TOKENS: int = int(os.getenv("MODEL_MAX_TOKENS", "4096"))
+    MODEL_MAX_TOKENS: int = int(os.getenv("MODEL_MAX_TOKENS", "8192"))
     
     # Memory Configuration
     MEMORY_MODE: MemoryMode = MemoryMode(os.getenv("MEMORY_MODE", "notes").lower())
@@ -141,6 +153,8 @@ class Config:
             return cls.SILICONFLOW_API_KEY
         elif provider == "doubao":
             return cls.DOUBAO_API_KEY
+        elif provider == "deepseek":
+            return cls.DEEPSEEK_API_KEY
         elif provider == "openrouter":
             return cls.OPENROUTER_API_KEY
         else:
@@ -171,6 +185,8 @@ class Config:
                 print("Please set DASHSCOPE_API_KEY in .env file or as environment variable")
             elif provider == "doubao":
                 print("Please set DOUBAO_API_KEY in .env file or as environment variable")
+            elif provider == "deepseek":
+                print("Please set DEEPSEEK_API_KEY in .env file or as environment variable")
             elif provider == "openrouter":
                 print("Please set OPENROUTER_API_KEY in .env file or as environment variable")
             else:
@@ -224,6 +240,7 @@ class Config:
         print(f"  DashScope/Bailian: {'✓ Set' if cls.DASHSCOPE_API_KEY else '✗ Not set'}")
         print(f"  SiliconFlow: {'✓ Set' if cls.SILICONFLOW_API_KEY else '✗ Not set'}")
         print(f"  Doubao: {'✓ Set' if cls.DOUBAO_API_KEY else '✗ Not set'}")
+        print(f"  DeepSeek: {'✓ Set' if cls.DEEPSEEK_API_KEY else '✗ Not set'}")
         print(f"  OpenRouter: {'✓ Set' if cls.OPENROUTER_API_KEY else '✗ Not set'}")
         print(f"  Dify: {'✓ Set' if cls.DIFY_API_KEY else '✗ Not set'}")
         

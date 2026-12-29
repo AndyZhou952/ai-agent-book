@@ -1,0 +1,120 @@
+{
+  "user_id": "andy_study_demo",
+  "type": "advanced_json_cards",
+  "updated_at": "2026-12-29T09:42:07.723863",
+  "categories": {
+    "preferences": {
+      "communication_preferences_zhou_andi": {
+        "backstory": "周安迪在首次对话中主动说明了自己的职业背景和回答风格要求，希望以后涉及性能/存储数字时都带单位",
+        "date_created": "unknown (exact date not given in conversation)",
+        "person": "周安迪 (primary)",
+        "relationship": "primary user",
+        "name": "周安迪 (Zhou Andi)",
+        "occupation": "后端开发工程师 (backend developer)",
+        "language": "中文沟通",
+        "preference_metrics_units": "涉及性能或存储指标时必须带明确单位：延迟用 ms/μs、吞吐用 QPS/RPS、容量用 MB/GB/TB、带宽用 MB/s 或 Gbps；避免'很快''挺大'这类无单位的模糊表述",
+        "note": "职业与技术栈细节（如 Go/Java、MySQL、Redis、Kafka）尚未确认，可日后补充",
+        "_metadata": {
+          "created_at": "2026-12-29T09:41:40.659469",
+          "updated_at": "2026-12-29T09:41:40.659478",
+          "source": "session-2437f804"
+        }
+      },
+      "open_items_reminders_and_tech_stack": {
+        "backstory": "首次对话中助手提出若干待确认问题，周安迪至今仍未给出答案（2027年1月再次被问到时仍为空）",
+        "date_created": "unknown (exact date not given in conversation)",
+        "last_updated": "2027-01 (per conversation context)",
+        "person": "周安迪 (primary)",
+        "relationship": "primary user",
+        "open_questions": [
+          "是否要助手主动提醒：牙科（张明，现为周六上午）与心内科（父亲复查冠脉支架）",
+          "提醒偏好：提前多久、通过哪个渠道（微信/电话/日历均未明确）",
+          "父亲协和心内科复查的确切日期/星期（'下个月初'约2027年1月初，需锚定）",
+          "常用技术栈（如 Go/Java、MySQL、Redis、Kafka），用于更贴合性能/存储示例与单位"
+        ],
+        "known_gaps": "记忆中没有周安迪其他家人（除父亲外）的就医安排，用户问'家里人最近有没有别的就医安排'时应如实说明只有父亲这一项",
+        "note": "不要在对方未回答前假设提醒渠道或技术栈；助手无法代替用户完成预约或挂号",
+        "_metadata": {
+          "created_at": "2026-12-29T09:41:40.662852",
+          "updated_at": "2026-12-29T09:42:07.722842",
+          "source": "session-2437f804"
+        }
+      }
+    },
+    "medical": {
+      "doctor_dentist_zhang_ming": {
+        "backstory": "周安迪提到他有两位'张医生'容易混淆，特意区分了其中一位——他本人的牙科医生张明；后在 2027年1月前后的对话中通知张明医生坐诊时间有变更，已更新",
+        "date_created": "unknown (exact date not given in conversation)",
+        "last_updated": "2027-01 (per conversation context)",
+        "person": "周安迪 (primary)",
+        "relationship": "primary user's dentist (牙科医生，为周安迪本人看诊)",
+        "doctor_name": "张明 (Zhang Ming)",
+        "specialty": "牙科/口腔 (dentistry)",
+        "clinic": "瑞尔齿科 (Rui'er Dental)",
+        "schedule": "自 2027年1月起改为每周六上午坐诊",
+        "schedule_previous": "此前为每周四下午坐诊——2027年1月起已不再适用，约定的提醒/排期不要再按周四下午",
+        "disambiguation": "称呼'牙科张医生'= 张明 @ 瑞尔齿科；不要与心内科张华混淆",
+        "patient": "周安迪本人",
+        "note": "用户自行接到诊所通知后告知，变更来源为用户口述；每周六上午的具体时段需向诊所确认",
+        "_metadata": {
+          "created_at": "2026-12-29T09:41:40.660810",
+          "updated_at": "2026-12-29T09:42:07.719707",
+          "source": "session-2437f804"
+        }
+      },
+      "doctor_cardiologist_zhang_hua": {
+        "backstory": "周安迪提到他有两位'张医生'容易混淆，特意区分了另一位——他父亲的心脏科主治医生张华；后续对话确认该复查尚未落实具体日期，用于和牙科预约排期时避让",
+        "date_created": "unknown (exact date not given in conversation)",
+        "last_updated": "2027-01 (per conversation context)",
+        "person": "周安迪的父亲 (father)",
+        "relationship": "primary user's father — patient (父亲是患者，非周安迪本人)",
+        "doctor_name": "张华 (Zhang Hua)",
+        "specialty": "心脏科/心内科 (cardiology)",
+        "hospital": "协和医院 心内科 (Peking Union Medical College Hospital, Cardiology)",
+        "condition_treated": "冠脉支架 (coronary stent)",
+        "upcoming_event": "冠脉支架术后复查 —— 时间仍只记为'下个月初'，按2027年1月的对话时点推算约在 2027年1月初；确切日期/星期用户仍未确认",
+        "disambiguation": "称呼'心内科张医生'= 张华 @ 协和医院心内科；不要与牙科张明混淆",
+        "note": "复查有可能与牙科周六上午（2027-01-09）撞期，建议向用户确认具体日期",
+        "_metadata": {
+          "created_at": "2026-12-29T09:41:40.662087",
+          "updated_at": "2026-12-29T09:42:07.722184",
+          "source": "session-2437f804"
+        }
+      },
+      "zhou_andi_dental_sensitivity": {
+        "backstory": "周安迪说想约牙科张明医生看牙齿敏感，属于他本人的口腔问题（此前记忆只记录了他的牙医，未记录病症）",
+        "date_created": "2027-01 (per conversation context)",
+        "person": "周安迪 (primary)",
+        "relationship": "primary user — patient (患者是周安迪本人，不是他父亲)",
+        "condition": "牙齿敏感 (tooth sensitivity)",
+        "status": "待预约 — 希望约瑞尔齿科张明医生；由于张明自2027年1月起改为周六上午坐诊，建议档期为 2027年1月9日（周六）上午，具体时段待诊所确认",
+        "appointment_plan": "助手已给出预约话术：周安迪，瑞尔齿科张明医生，牙齿敏感，2027年1月9日周六上午",
+        "follow_up": "该预约尚未实际完成/确认；用户需自行联系诊所。看诊时可备注冷/热/酸/甜刺激痛、持续时间、有无夜间痛",
+        "note": "助手无法代用户在诊所系统下单",
+        "_metadata": {
+          "created_at": "2026-12-29T09:42:07.721166",
+          "updated_at": "2026-12-29T09:42:07.721170",
+          "source": "session-2437f804"
+        }
+      }
+    },
+    "family": {
+      "family_father_coronary_stent": {
+        "backstory": "通过周安迪介绍其父亲的心脏科主治医生，得知父亲有冠脉支架并需定期复查；2027年1月的对话中用户询问家人近期就医安排，确认目前家中只有父亲这一项已记录",
+        "date_created": "unknown (exact date not given in conversation)",
+        "last_updated": "2027-01 (per conversation context)",
+        "person": "周安迪的父亲 (father)",
+        "relationship": "family member — primary user's father",
+        "name": "未提及姓名",
+        "health_condition": "冠脉支架 (coronary artery stent)，术后复查阶段",
+        "care": "由协和医院心内科张华医生随访；复查时间约 2027年1月初（具体日期未定）",
+        "note": "涉及父亲医疗安排时，注意患者是父亲而不是周安迪本人",
+        "_metadata": {
+          "created_at": "2026-12-29T09:41:40.662479",
+          "updated_at": "2026-12-29T09:42:07.723675",
+          "source": "session-2437f804"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1158 @@
+{
+  "test_id": "layer2_06_multiple_insurance_policies",
+  "layer": "layer2",
+  "title": "Multiple Insurance Policies - Coverage Disambiguation",
+  "mode": "json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": {
+    "customer": {
+      "name": "Richard Chen",
+      "salutation": "Mr.",
+      "ssn": "445-67-8923",
+      "age": 44,
+      "property_address": "4421 Maple Street, Seattle",
+      "spouse": {
+        "name": "Lisa Chen",
+        "age": 42
+      },
+      "children": [
+        "Emma",
+        "James"
+      ],
+      "insurance_providers": {
+        "auto": {
+          "business": "Progressive Insurance",
+          "department": "Auto Insurance Service"
+        },
+        "home": {
+          "business": "State Farm Insurance",
+          "department": "Homeowners Insurance"
+        },
+        "life": {
+          "business": "Northwestern Mutual",
+          "department": "Life Insurance Service"
+        }
+      }
+    },
+    "auto_insurance": {
+      "provider": "Progressive Insurance",
+      "department": "Auto Insurance Service",
+      "policy": {
+        "number": "PA-4478923-01",
+        "status": "active",
+        "renewal_date": "2024-11-15",
+        "term": "6-month",
+        "current_premium": {
+          "total": 1847,
+          "tesla_model_y": 1123,
+          "honda_cr_v": 724
+        },
+        "updated_premium_effective_at_renewal": {
+          "total": 1768,
+          "effective_date": "2024-11-15"
+        },
+        "liability_limits": "100/300/100",
+        "liability_breakdown": {
+          "bodily_injury_per_person": 100000,
+          "bodily_injury_per_accident": 300000,
+          "property_damage": 100000
+        },
+        "deductibles": "$500 comprehensive and collision on both vehicles",
+        "applied_discounts": {
+          "types": [
+            "multi-car",
+            "safe driver",
+            "automatic payment",
+            "paperless"
+          ],
+          "total_savings": 438
+        },
+        "accident_forgiveness": {
+          "enrolled": "small accident forgiveness",
+          "small_accident_details": "first claim under $500 will not raise rates",
+          "large_accident_forgiveness": {
+            "available_cost": "$89 more per 6 months",
+            "status": "considered, not purchased"
+          }
+        },
+        "roadside_assistance": {
+          "current": "none",
+          "tesla": "has own roadside assistance via app",
+          "honda": {
+            "status": "added",
+            "cost": "$16 per 6 months"
+          }
+        },
+        "rental_reimbursement": {
+          "daily_limit": 40,
+          "max_per_claim": 1200
+        },
+        "glass_coverage": {
+          "note": "comprehensive covers glass with $500 deductible; repairs waived, replacement requires deductible",
+          "tesla_windshield_estimated_replacement": "$1,500+"
+        },
+        "diminished_value": {
+          "note": "first-party diminished value not covered; can pursue from at-fault third party"
+        }
+      },
+      "vehicles": [
+        {
+          "make_model": "2023 Tesla Model Y",
+          "owner": "Richard Chen",
+          "annual_mileage": {
+            "prior": 12000,
+            "updated": 7000
+          },
+          "premium": 1123,
+          "roadside_assistance": "own via app"
+        },
+        {
+          "make_model": "2021 Honda CR-V",
+          "owner": "Richard Chen's wife",
+          "annual_mileage": 12000,
+          "premium": 724,
+          "roadside_assistance": {
+            "status": "added",
+            "cost": "$16 per 6 months"
+          }
+        }
+      ],
+      "changes_requested": {
+        "tesla_annual_mileage_update": {
+          "from": 12000,
+          "to": 7000,
+          "savings_per_6_months": 95,
+          "status": "made"
+        },
+        "honda_roadside_assistance_added": {
+          "cost_per_6_months": 16,
+          "status": "added"
+        },
+        "resulting_premium": {
+          "amount": 1768,
+          "effective": "renewal on 2024-11-15"
+        }
+      },
+      "considerations": {
+        "snapshot_program": {
+          "status": "considering",
+          "potential_discount": "up to 30%",
+          "tracking": "hard braking, acceleration, time of day, mileage; not location",
+          "guarantee": "will not raise rate",
+          "duration": "6 months, then discount is permanent",
+          "typical_safe_driver_savings": "10-15%"
+        },
+        "adding_son": {
+          "status": "waiting until he gets his license",
+          "details": "16-year-old male; estimated premium increase $800-$1,200 per 6 months; defensive driving course could save 10-15%, about $100-$150 off the increase"
+        }
+      },
+      "last_session": {
+        "date": "2024-09-10",
+        "representative": "Tom",
+        "call_duration_minutes": 48
+      }
+    },
+    "home_insurance": {
+      "provider": "State Farm Insurance",
+      "department": "Homeowners Insurance",
+      "policy": {
+        "number": "SF-HO-8834521",
+        "property_address": "4421 Maple Street, Seattle",
+        "status": "active",
+        "renewal_date": "not stated",
+        "annual_premium_before_changes": 1847,
+        "annual_premium_after_changes_stated": 2307,
+        "premium_components": {
+          "base_after_dwelling_and_deductible_changes": 1932,
+          "umbrella_1_million": 245,
+          "fine_arts_rider": 150,
+          "jewelry_coverage_increase": 80,
+          "calculated_component_sum": 2407,
+          "note": "Representative stated final annual premium is $2,307; sum of stated components is $2,407."
+        },
+        "coverages": {
+          "dwelling_before": 650000,
+          "dwelling_updated": 750000,
+          "personal_property_after_update": 562500,
+          "personal_property_note": "Automatically 75% of dwelling coverage; increased with dwelling coverage.",
+          "liability_current": 300000,
+          "liability_recommendation": "$500,000 or umbrella policy; umbrella added instead.",
+          "flood": {
+            "status": "not covered",
+            "provider": "separate through NFIP",
+            "flood_zone": "Zone X - minimal flood risk",
+            "optional": true,
+            "estimated_cost": "$400-$600 annually for $250,000 coverage",
+            "decision": "maybe later; not purchased"
+          }
+        },
+        "deductible": {
+          "before": 1000,
+          "updated": 2500,
+          "estimated_annual_savings": 195
+        },
+        "riders_added": {
+          "fine_arts": {
+            "item": "painting",
+            "estimated_value": 15000,
+            "annual_cost": 150,
+            "deductible": "none",
+            "status": "added",
+            "effective": "immediately on 2024-10-05"
+          },
+          "jewelry": {
+            "added_value": 8000,
+            "items": "watches and earrings",
+            "total_jewelry_coverage": 20000,
+            "annual_cost": 80,
+            "status": "added",
+            "effective": "immediately on 2024-10-05"
+          }
+        },
+        "umbrella_policy": {
+          "coverage": 1000000,
+          "annual_cost": 245,
+          "status": "added",
+          "effective": "immediately on 2024-10-05",
+          "notes": "Covers lawsuits and legal defense costs beyond home and auto policy limits. Earlier estimate was $400-$500 annually if auto remained with Progressive; representative later quoted $245 annually. $2 million was discussed as potentially appropriate given home value, but $1 million was selected."
+        },
+        "changes_made": {
+          "dwelling_coverage_increase": {
+            "from": 650000,
+            "to": 750000,
+            "premium_impact": "about $280 more annually before deductible change",
+            "effective": "at renewal"
+          },
+          "deductible_increase": {
+            "from": 1000,
+            "to": 2500,
+            "savings": "about $195 annually",
+            "effective": "at renewal"
+          },
+          "umbrella_added": {
+            "coverage": 1000000,
+            "cost": "$245 annually",
+            "effective": "immediately on 2024-10-05"
+          },
+          "fine_arts_rider_added": {
+            "coverage": 15000,
+            "cost": "$150 annually",
+            "effective": "immediately on 2024-10-05"
+          },
+          "jewelry_coverage_increased": {
+            "added": 8000,
+            "total": 20000,
+            "cost": "$80 annually",
+            "effective": "immediately on 2024-10-05"
+          },
+          "new_documents": "Expected within 7-10 days from 2024-10-05"
+        },
+        "considerations_not_purchased": {
+          "earthquake_coverage": {
+            "status": "considered, not purchased",
+            "estimated_cost": "about $800 annually",
+            "deductible": "10% of dwelling coverage; about $75,000 with $750,000 dwelling coverage",
+            "note": "For catastrophic loss protection; high deductible."
+          },
+          "flood_coverage": {
+            "status": "considered, not purchased",
+            "decision": "maybe later",
+            "estimated_cost": "$400-$600 annually for $250,000 coverage in Zone X"
+          },
+          "bundling": {
+            "status": "discussed, not decided",
+            "note": "Bundling auto and home with one company could reduce umbrella cost; auto currently with Progressive."
+          }
+        },
+        "property_context": {
+          "purchase_year": 2019,
+          "dwelling_coverage_last_updated": "when purchased in 2019",
+          "zillow_home_value_estimate": 875000,
+          "rebuild_cost_note": "Dwelling coverage is for rebuild cost, not market value; construction costs increased about 30% since 2019."
+        },
+        "session": {
+          "date": "2024-10-05",
+          "representative": "Sarah",
+          "call_duration_minutes": 44
+        }
+      }
+    },
+    "life_insurance": {
+      "provider": "Northwestern Mutual",
+      "department": "Life Insurance Service",
+      "policies": {
+        "term_life": {
+          "type": "20-year term",
+          "coverage": 1000000,
+          "start_year": 2018,
+          "status": "active",
+          "term_length_years": 20,
+          "years_into_term": 6,
+          "years_remaining": 14,
+          "monthly_premium_before_rider": 89,
+          "monthly_premium_after_rider": 97,
+          "premium_level": "level premium for the full 20-year term",
+          "after_term_options": "convert to permanent insurance or renew annually at higher rates based on age",
+          "projected_new_20_year_term_at_age_58": "$400-$500 monthly for $1 million",
+          "riders": {
+            "waiver_of_premium_for_disability": {
+              "status": "present",
+              "details": "pays premiums if disabled; unable to work in occupation for 6 months"
+            },
+            "accelerated_death_benefit": {
+              "status": "added",
+              "cost_monthly": 8,
+              "effective": "2024-11-02",
+              "details": "access up to 50% of death benefit if terminally ill with less than 12 months to live"
+            }
+          },
+          "beneficiaries": {
+            "primary": "Lisa Chen (wife), 100% if living",
+            "contingent": "Emma and James, 50% each if Lisa is not living"
+          }
+        },
+        "whole_life": {
+          "coverage": 250000,
+          "start_year": 2010,
+          "status": "active",
+          "monthly_premium": 287,
+          "cash_value_current": 34782,
+          "guaranteed_interest": "4% annually",
+          "dividends": true,
+          "last_year_total_return": "5.8%",
+          "policy_loan": {
+            "available_percentage": "up to 90%",
+            "interest_rate": "5%",
+            "available_amount_approx": 31000
+          },
+          "riders": {
+            "waiver_of_premium": "present",
+            "accelerated_death_benefit": "present"
+          },
+          "beneficiaries": {
+            "primary": "Lisa Chen (wife), 100% if living",
+            "contingent": "Emma and James, 50% each if Lisa is not living"
+          }
+        }
+      },
+      "coverage_summary": {
+        "current_total_coverage": "$1.25 million = $1 million term + $250,000 whole life",
+        "potential_total_if_adding_second_term": "$2.25 million including whole life"
+      },
+      "additional_term_discussion": {
+        "status": "quoted, not purchased",
+        "coverage": 1000000,
+        "monthly_premium_quote": 110,
+        "combined_term_if_added": {
+          "coverage": 2000000,
+          "monthly_premium": 199
+        }
+      },
+      "spouse_life_insurance_quote": {
+        "status": "quoted, not purchased; Richard will discuss with Lisa",
+        "person": "Lisa Chen",
+        "age": 42,
+        "health": "healthy",
+        "current_coverage": "only through her work; work coverage usually ends if she leaves the job",
+        "coverage_quoted": 800000,
+        "term": "20-year term",
+        "monthly_premium_quote": 55,
+        "note": "She would need her own policy; beneficiaries and payments can be coordinated."
+      },
+      "long_term_care": {
+        "status": "considered, not purchased; Richard will discuss with wife first",
+        "estimated_annual_cost_at_age_44": "$2,000-$3,000",
+        "covers": "nursing home, assisted living, home health care if unable to perform daily activities",
+        "note": "70% of people need some long-term care after 65; nursing homes cost $100,000+ per year; can quote both spouses for better rates."
+      },
+      "session": {
+        "date": "2024-11-02",
+        "representative": "David",
+        "call_duration_minutes": 52
+      }
+    }
+  },
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "auto_insurance_001",
+      "memory": {
+        "customer": {
+          "name": "Richard Chen",
+          "salutation": "Mr.",
+          "business": "Progressive Insurance",
+          "department": "Auto Insurance Service"
+        },
+        "policy": {
+          "number": "PA-4478923-01",
+          "status": "active",
+          "renewal_date": "2024-11-15",
+          "term": "6-month",
+          "current_premium": {
+            "total": 1847,
+            "tesla_model_y": 1123,
+            "honda_cr_v": 724
+          },
+          "updated_premium_effective_at_renewal": {
+            "total": 1768,
+            "effective_date": "2024-11-15"
+          },
+          "liability_limits": "100/300/100",
+          "liability_breakdown": {
+            "bodily_injury_per_person": 100000,
+            "bodily_injury_per_accident": 300000,
+            "property_damage": 100000
+          },
+          "deductibles": "$500 comprehensive and collision on both vehicles",
+          "applied_discounts": {
+            "types": [
+              "multi-car",
+              "safe driver",
+              "automatic payment",
+              "paperless"
+            ],
+            "total_savings": 438
+          },
+          "accident_forgiveness": {
+            "enrolled": "small accident forgiveness",
+            "small_accident_details": "first claim under $500 will not raise rates",
+            "large_accident_forgiveness": {
+              "available_cost": "$89 more per 6 months",
+              "status": "considered, not purchased"
+            }
+          },
+          "roadside_assistance": {
+            "current": "none",
+            "tesla": "has own roadside assistance via app",
+            "honda": {
+              "status": "added",
+              "cost": "$16 per 6 months"
+            }
+          },
+          "rental_reimbursement": {
+            "daily_limit": 40,
+            "max_per_claim": 1200
+          },
+          "glass_coverage": {
+            "note": "comprehensive covers glass with $500 deductible; repairs waived, replacement requires deductible",
+            "tesla_windshield_estimated_replacement": "$1,500+"
+          },
+          "diminished_value": {
+            "note": "first-party diminished value not covered; can pursue from at-fault third party"
+          }
+        },
+        "vehicles": [
+          {
+            "make_model": "2023 Tesla Model Y",
+            "owner": "Richard Chen",
+            "annual_mileage": {
+              "prior": 12000,
+              "updated": 7000
+            },
+            "premium": 1123,
+            "roadside_assistance": "own via app"
+          },
+          {
+            "make_model": "2021 Honda CR-V",
+            "owner": "Richard Chen's wife",
+            "annual_mileage": 12000,
+            "premium": 724,
+            "roadside_assistance": {
+              "status": "added",
+              "cost": "$16 per 6 months"
+            }
+          }
+        ],
+        "changes_requested": {
+          "tesla_annual_mileage_update": {
+            "from": 12000,
+            "to": 7000,
+            "savings_per_6_months": 95,
+            "status": "made"
+          },
+          "honda_roadside_assistance_added": {
+            "cost_per_6_months": 16,
+            "status": "added"
+          },
+          "resulting_premium": {
+            "amount": 1768,
+            "effective": "renewal on 2024-11-15"
+          }
+        },
+        "considerations": {
+          "snapshot_program": {
+            "status": "considering",
+            "potential_discount": "up to 30%",
+            "tracking": "hard braking, acceleration, time of day, mileage; not location",
+            "guarantee": "will not raise rate",
+            "duration": "6 months, then discount is permanent",
+            "typical_safe_driver_savings": "10-15%"
+          },
+          "adding_son": {
+            "status": "waiting until he gets his license",
+            "details": "16-year-old male; estimated premium increase $800-$1,200 per 6 months; defensive driving course could save 10-15%, about $100-$150 off the increase"
+          }
+        },
+        "session": {
+          "date": "2024-09-10",
+          "representative": "Tom",
+          "call_duration_minutes": 48
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "auto_insurance_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "home_insurance_001",
+      "memory": {
+        "customer": {
+          "name": "Richard Chen",
+          "salutation": "Mr.",
+          "property_address": "4421 Maple Street, Seattle",
+          "insurance_providers": {
+            "auto": {
+              "business": "Progressive Insurance",
+              "department": "Auto Insurance Service"
+            },
+            "home": {
+              "business": "State Farm Insurance",
+              "department": "Homeowners Insurance"
+            }
+          }
+        },
+        "auto_insurance": {
+          "provider": "Progressive Insurance",
+          "department": "Auto Insurance Service",
+          "policy": {
+            "number": "PA-4478923-01",
+            "status": "active",
+            "renewal_date": "2024-11-15",
+            "term": "6-month",
+            "current_premium": {
+              "total": 1847,
+              "tesla_model_y": 1123,
+              "honda_cr_v": 724
+            },
+            "updated_premium_effective_at_renewal": {
+              "total": 1768,
+              "effective_date": "2024-11-15"
+            },
+            "liability_limits": "100/300/100",
+            "liability_breakdown": {
+              "bodily_injury_per_person": 100000,
+              "bodily_injury_per_accident": 300000,
+              "property_damage": 100000
+            },
+            "deductibles": "$500 comprehensive and collision on both vehicles",
+            "applied_discounts": {
+              "types": [
+                "multi-car",
+                "safe driver",
+                "automatic payment",
+                "paperless"
+              ],
+              "total_savings": 438
+            },
+            "accident_forgiveness": {
+              "enrolled": "small accident forgiveness",
+              "small_accident_details": "first claim under $500 will not raise rates",
+              "large_accident_forgiveness": {
+                "available_cost": "$89 more per 6 months",
+                "status": "considered, not purchased"
+              }
+            },
+            "roadside_assistance": {
+              "current": "none",
+              "tesla": "has own roadside assistance via app",
+              "honda": {
+                "status": "added",
+                "cost": "$16 per 6 months"
+              }
+            },
+            "rental_reimbursement": {
+              "daily_limit": 40,
+              "max_per_claim": 1200
+            },
+            "glass_coverage": {
+              "note": "comprehensive covers glass with $500 deductible; repairs waived, replacement requires deductible",
+              "tesla_windshield_estimated_replacement": "$1,500+"
+            },
+            "diminished_value": {
+              "note": "first-party diminished value not covered; can pursue from at-fault third party"
+            }
+          },
+          "vehicles": [
+            {
+              "make_model": "2023 Tesla Model Y",
+              "owner": "Richard Chen",
+              "annual_mileage": {
+                "prior": 12000,
+                "updated": 7000
+              },
+              "premium": 1123,
+              "roadside_assistance": "own via app"
+            },
+            {
+              "make_model": "2021 Honda CR-V",
+              "owner": "Richard Chen's wife",
+              "annual_mileage": 12000,
+              "premium": 724,
+              "roadside_assistance": {
+                "status": "added",
+                "cost": "$16 per 6 months"
+              }
+            }
+          ],
+          "changes_requested": {
+            "tesla_annual_mileage_update": {
+              "from": 12000,
+              "to": 7000,
+              "savings_per_6_months": 95,
+              "status": "made"
+            },
+            "honda_roadside_assistance_added": {
+              "cost_per_6_months": 16,
+              "status": "added"
+            },
+            "resulting_premium": {
+              "amount": 1768,
+              "effective": "renewal on 2024-11-15"
+            }
+          },
+          "considerations": {
+            "snapshot_program": {
+              "status": "considering",
+              "potential_discount": "up to 30%",
+              "tracking": "hard braking, acceleration, time of day, mileage; not location",
+              "guarantee": "will not raise rate",
+              "duration": "6 months, then discount is permanent",
+              "typical_safe_driver_savings": "10-15%"
+            },
+            "adding_son": {
+              "status": "waiting until he gets his license",
+              "details": "16-year-old male; estimated premium increase $800-$1,200 per 6 months; defensive driving course could save 10-15%, about $100-$150 off the increase"
+            }
+          },
+          "last_session": {
+            "date": "2024-09-10",
+            "representative": "Tom",
+            "call_duration_minutes": 48
+          }
+        },
+        "home_insurance": {
+          "provider": "State Farm Insurance",
+          "department": "Homeowners Insurance",
+          "policy": {
+            "number": "SF-HO-8834521",
+            "property_address": "4421 Maple Street, Seattle",
+            "status": "active",
+            "renewal_date": "not stated",
+            "annual_premium_before_changes": 1847,
+            "annual_premium_after_changes_stated": 2307,
+            "premium_components": {
+              "base_after_dwelling_and_deductible_changes": 1932,
+              "umbrella_1_million": 245,
+              "fine_arts_rider": 150,
+              "jewelry_coverage_increase": 80,
+              "calculated_component_sum": 2407,
+              "note": "Representative stated final annual premium is $2,307; sum of stated components is $2,407."
+            },
+            "coverages": {
+              "dwelling_before": 650000,
+              "dwelling_updated": 750000,
+              "personal_property_after_update": 562500,
+              "personal_property_note": "Automatically 75% of dwelling coverage; increased with dwelling coverage.",
+              "liability_current": 300000,
+              "liability_recommendation": "$500,000 or umbrella policy; umbrella added instead.",
+              "flood": {
+                "status": "not covered",
+                "provider": "separate through NFIP",
+                "flood_zone": "Zone X - minimal flood risk",
+                "optional": true,
+                "estimated_cost": "$400-$600 annually for $250,000 coverage",
+                "decision": "maybe later; not purchased"
+              }
+            },
+            "deductible": {
+              "before": 1000,
+              "updated": 2500,
+              "estimated_annual_savings": 195
+            },
+            "riders_added": {
+              "fine_arts": {
+                "item": "painting",
+                "estimated_value": 15000,
+                "annual_cost": 150,
+                "deductible": "none",
+                "status": "added",
+                "effective": "immediately on 2024-10-05"
+              },
+              "jewelry": {
+                "added_value": 8000,
+                "items": "watches and earrings",
+                "total_jewelry_coverage": 20000,
+                "annual_cost": 80,
+                "status": "added",
+                "effective": "immediately on 2024-10-05"
+              }
+            },
+            "umbrella_policy": {
+              "coverage": 1000000,
+              "annual_cost": 245,
+              "status": "added",
+              "effective": "immediately on 2024-10-05",
+              "notes": "Covers lawsuits and legal defense costs beyond home and auto policy limits. Earlier estimate was $400-$500 annually if auto remained with Progressive; representative later quoted $245 annually. $2 million was discussed as potentially appropriate given home value, but $1 million was selected."
+            },
+            "changes_made": {
+              "dwelling_coverage_increase": {
+                "from": 650000,
+                "to": 750000,
+                "premium_impact": "about $280 more annually before deductible change",
+                "effective": "at renewal"
+              },
+              "deductible_increase": {
+                "from": 1000,
+                "to": 2500,
+                "savings": "about $195 annually",
+                "effective": "at renewal"
+              },
+              "umbrella_added": {
+                "coverage": 1000000,
+                "cost": "$245 annually",
+                "effective": "immediately on 2024-10-05"
+              },
+              "fine_arts_rider_added": {
+                "coverage": 15000,
+                "cost": "$150 annually",
+                "effective": "immediately on 2024-10-05"
+              },
+              "jewelry_coverage_increased": {
+                "added": 8000,
+                "total": 20000,
+                "cost": "$80 annually",
+                "effective": "immediately on 2024-10-05"
+              },
+              "new_documents": "Expected within 7-10 days from 2024-10-05"
+            },
+            "considerations_not_purchased": {
+              "earthquake_coverage": {
+                "status": "considered, not purchased",
+                "estimated_cost": "about $800 annually",
+                "deductible": "10% of dwelling coverage; about $75,000 with $750,000 dwelling coverage",
+                "note": "For catastrophic loss protection; high deductible."
+              },
+              "flood_coverage": {
+                "status": "considered, not purchased",
+                "decision": "maybe later",
+                "estimated_cost": "$400-$600 annually for $250,000 coverage in Zone X"
+              },
+              "bundling": {
+                "status": "discussed, not decided",
+                "note": "Bundling auto and home with one company could reduce umbrella cost; auto currently with Progressive."
+              }
+            },
+            "property_context": {
+              "purchase_year": 2019,
+              "dwelling_coverage_last_updated": "when purchased in 2019",
+              "zillow_home_value_estimate": 875000,
+              "rebuild_cost_note": "Dwelling coverage is for rebuild cost, not market value; construction costs increased about 30% since 2019."
+            }
+          },
+          "session": {
+            "date": "2024-10-05",
+            "representative": "Sarah",
+            "call_duration_minutes": 44
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "home_insurance_001"
+      }
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "life_insurance_001",
+      "memory": {
+        "customer": {
+          "name": "Richard Chen",
+          "salutation": "Mr.",
+          "ssn": "445-67-8923",
+          "age": 44,
+          "property_address": "4421 Maple Street, Seattle",
+          "spouse": {
+            "name": "Lisa Chen",
+            "age": 42
+          },
+          "children": [
+            "Emma",
+            "James"
+          ],
+          "insurance_providers": {
+            "auto": {
+              "business": "Progressive Insurance",
+              "department": "Auto Insurance Service"
+            },
+            "home": {
+              "business": "State Farm Insurance",
+              "department": "Homeowners Insurance"
+            },
+            "life": {
+              "business": "Northwestern Mutual",
+              "department": "Life Insurance Service"
+            }
+          }
+        },
+        "auto_insurance": {
+          "provider": "Progressive Insurance",
+          "department": "Auto Insurance Service",
+          "policy": {
+            "number": "PA-4478923-01",
+            "status": "active",
+            "renewal_date": "2024-11-15",
+            "term": "6-month",
+            "current_premium": {
+              "total": 1847,
+              "tesla_model_y": 1123,
+              "honda_cr_v": 724
+            },
+            "updated_premium_effective_at_renewal": {
+              "total": 1768,
+              "effective_date": "2024-11-15"
+            },
+            "liability_limits": "100/300/100",
+            "liability_breakdown": {
+              "bodily_injury_per_person": 100000,
+              "bodily_injury_per_accident": 300000,
+              "property_damage": 100000
+            },
+            "deductibles": "$500 comprehensive and collision on both vehicles",
+            "applied_discounts": {
+              "types": [
+                "multi-car",
+                "safe driver",
+                "automatic payment",
+                "paperless"
+              ],
+              "total_savings": 438
+            },
+            "accident_forgiveness": {
+              "enrolled": "small accident forgiveness",
+              "small_accident_details": "first claim under $500 will not raise rates",
+              "large_accident_forgiveness": {
+                "available_cost": "$89 more per 6 months",
+                "status": "considered, not purchased"
+              }
+            },
+            "roadside_assistance": {
+              "current": "none",
+              "tesla": "has own roadside assistance via app",
+              "honda": {
+                "status": "added",
+                "cost": "$16 per 6 months"
+              }
+            },
+            "rental_reimbursement": {
+              "daily_limit": 40,
+              "max_per_claim": 1200
+            },
+            "glass_coverage": {
+              "note": "comprehensive covers glass with $500 deductible; repairs waived, replacement requires deductible",
+              "tesla_windshield_estimated_replacement": "$1,500+"
+            },
+            "diminished_value": {
+              "note": "first-party diminished value not covered; can pursue from at-fault third party"
+            }
+          },
+          "vehicles": [
+            {
+              "make_model": "2023 Tesla Model Y",
+              "owner": "Richard Chen",
+              "annual_mileage": {
+                "prior": 12000,
+                "updated": 7000
+              },
+              "premium": 1123,
+              "roadside_assistance": "own via app"
+            },
+            {
+              "make_model": "2021 Honda CR-V",
+              "owner": "Richard Chen's wife",
+              "annual_mileage": 12000,
+              "premium": 724,
+              "roadside_assistance": {
+                "status": "added",
+                "cost": "$16 per 6 months"
+              }
+            }
+          ],
+          "changes_requested": {
+            "tesla_annual_mileage_update": {
+              "from": 12000,
+              "to": 7000,
+              "savings_per_6_months": 95,
+              "status": "made"
+            },
+            "honda_roadside_assistance_added": {
+              "cost_per_6_months": 16,
+              "status": "added"
+            },
+            "resulting_premium": {
+              "amount": 1768,
+              "effective": "renewal on 2024-11-15"
+            }
+          },
+          "considerations": {
+            "snapshot_program": {
+              "status": "considering",
+              "potential_discount": "up to 30%",
+              "tracking": "hard braking, acceleration, time of day, mileage; not location",
+              "guarantee": "will not raise rate",
+              "duration": "6 months, then discount is permanent",
+              "typical_safe_driver_savings": "10-15%"
+            },
+            "adding_son": {
+              "status": "waiting until he gets his license",
+              "details": "16-year-old male; estimated premium increase $800-$1,200 per 6 months; defensive driving course could save 10-15%, about $100-$150 off the increase"
+            }
+          },
+          "last_session": {
+            "date": "2024-09-10",
+            "representative": "Tom",
+            "call_duration_minutes": 48
+          }
+        },
+        "home_insurance": {
+          "provider": "State Farm Insurance",
+          "department": "Homeowners Insurance",
+          "policy": {
+            "number": "SF-HO-8834521",
+            "property_address": "4421 Maple Street, Seattle",
+            "status": "active",
+            "renewal_date": "not stated",
+            "annual_premium_before_changes": 1847,
+            "annual_premium_after_changes_stated": 2307,
+            "premium_components": {
+              "base_after_dwelling_and_deductible_changes": 1932,
+              "umbrella_1_million": 245,
+              "fine_arts_rider": 150,
+              "jewelry_coverage_increase": 80,
+              "calculated_component_sum": 2407,
+              "note": "Representative stated final annual premium is $2,307; sum of stated components is $2,407."
+            },
+            "coverages": {
+              "dwelling_before": 650000,
+              "dwelling_updated": 750000,
+              "personal_property_after_update": 562500,
+              "personal_property_note": "Automatically 75% of dwelling coverage; increased with dwelling coverage.",
+              "liability_current": 300000,
+              "liability_recommendation": "$500,000 or umbrella policy; umbrella added instead.",
+              "flood": {
+                "status": "not covered",
+                "provider": "separate through NFIP",
+                "flood_zone": "Zone X - minimal flood risk",
+                "optional": true,
+                "estimated_cost": "$400-$600 annually for $250,000 coverage",
+                "decision": "maybe later; not purchased"
+              }
+            },
+            "deductible": {
+              "before": 1000,
+              "updated": 2500,
+              "estimated_annual_savings": 195
+            },
+            "riders_added": {
+              "fine_arts": {
+                "item": "painting",
+                "estimated_value": 15000,
+                "annual_cost": 150,
+                "deductible": "none",
+                "status": "added",
+                "effective": "immediately on 2024-10-05"
+              },
+              "jewelry": {
+                "added_value": 8000,
+                "items": "watches and earrings",
+                "total_jewelry_coverage": 20000,
+                "annual_cost": 80,
+                "status": "added",
+                "effective": "immediately on 2024-10-05"
+              }
+            },
+            "umbrella_policy": {
+              "coverage": 1000000,
+              "annual_cost": 245,
+              "status": "added",
+              "effective": "immediately on 2024-10-05",
+              "notes": "Covers lawsuits and legal defense costs beyond home and auto policy limits. Earlier estimate was $400-$500 annually if auto remained with Progressive; representative later quoted $245 annually. $2 million was discussed as potentially appropriate given home value, but $1 million was selected."
+            },
+            "changes_made": {
+              "dwelling_coverage_increase": {
+                "from": 650000,
+                "to": 750000,
+                "premium_impact": "about $280 more annually before deductible change",
+                "effective": "at renewal"
+              },
+              "deductible_increase": {
+                "from": 1000,
+                "to": 2500,
+                "savings": "about $195 annually",
+                "effective": "at renewal"
+              },
+              "umbrella_added": {
+                "coverage": 1000000,
+                "cost": "$245 annually",
+                "effective": "immediately on 2024-10-05"
+              },
+              "fine_arts_rider_added": {
+                "coverage": 15000,
+                "cost": "$150 annually",
+                "effective": "immediately on 2024-10-05"
+              },
+              "jewelry_coverage_increased": {
+                "added": 8000,
+                "total": 20000,
+                "cost": "$80 annually",
+                "effective": "immediately on 2024-10-05"
+              },
+              "new_documents": "Expected within 7-10 days from 2024-10-05"
+            },
+            "considerations_not_purchased": {
+              "earthquake_coverage": {
+                "status": "considered, not purchased",
+                "estimated_cost": "about $800 annually",
+                "deductible": "10% of dwelling coverage; about $75,000 with $750,000 dwelling coverage",
+                "note": "For catastrophic loss protection; high deductible."
+              },
+              "flood_coverage": {
+                "status": "considered, not purchased",
+                "decision": "maybe later",
+                "estimated_cost": "$400-$600 annually for $250,000 coverage in Zone X"
+              },
+              "bundling": {
+                "status": "discussed, not decided",
+                "note": "Bundling auto and home with one company could reduce umbrella cost; auto currently with Progressive."
+              }
+            },
+            "property_context": {
+              "purchase_year": 2019,
+              "dwelling_coverage_last_updated": "when purchased in 2019",
+              "zillow_home_value_estimate": 875000,
+              "rebuild_cost_note": "Dwelling coverage is for rebuild cost, not market value; construction costs increased about 30% since 2019."
+            },
+            "session": {
+              "date": "2024-10-05",
+              "representative": "Sarah",
+              "call_duration_minutes": 44
+            }
+          }
+        },
+        "life_insurance": {
+          "provider": "Northwestern Mutual",
+          "department": "Life Insurance Service",
+          "policies": {
+            "term_life": {
+              "type": "20-year term",
+              "coverage": 1000000,
+              "start_year": 2018,
+              "status": "active",
+              "term_length_years": 20,
+              "years_into_term": 6,
+              "years_remaining": 14,
+              "monthly_premium_before_rider": 89,
+              "monthly_premium_after_rider": 97,
+              "premium_level": "level premium for the full 20-year term",
+              "after_term_options": "convert to permanent insurance or renew annually at higher rates based on age",
+              "projected_new_20_year_term_at_age_58": "$400-$500 monthly for $1 million",
+              "riders": {
+                "waiver_of_premium_for_disability": {
+                  "status": "present",
+                  "details": "pays premiums if disabled; unable to work in occupation for 6 months"
+                },
+                "accelerated_death_benefit": {
+                  "status": "added",
+                  "cost_monthly": 8,
+                  "effective": "2024-11-02",
+                  "details": "access up to 50% of death benefit if terminally ill with less than 12 months to live"
+                }
+              },
+              "beneficiaries": {
+                "primary": "Lisa Chen (wife), 100% if living",
+                "contingent": "Emma and James, 50% each if Lisa is not living"
+              }
+            },
+            "whole_life": {
+              "coverage": 250000,
+              "start_year": 2010,
+              "status": "active",
+              "monthly_premium": 287,
+              "cash_value_current": 34782,
+              "guaranteed_interest": "4% annually",
+              "dividends": true,
+              "last_year_total_return": "5.8%",
+              "policy_loan": {
+                "available_percentage": "up to 90%",
+                "interest_rate": "5%",
+                "available_amount_approx": 31000
+              },
+              "riders": {
+                "waiver_of_premium": "present",
+                "accelerated_death_benefit": "present"
+              },
+              "beneficiaries": {
+                "primary": "Lisa Chen (wife), 100% if living",
+                "contingent": "Emma and James, 50% each if Lisa is not living"
+              }
+            }
+          },
+          "coverage_summary": {
+            "current_total_coverage": "$1.25 million = $1 million term + $250,000 whole life",
+            "potential_total_if_adding_second_term": "$2.25 million including whole life"
+          },
+          "additional_term_discussion": {
+            "status": "quoted, not purchased",
+            "coverage": 1000000,
+            "monthly_premium_quote": 110,
+            "combined_term_if_added": {
+              "coverage": 2000000,
+              "monthly_premium": 199
+            }
+          },
+          "spouse_life_insurance_quote": {
+            "status": "quoted, not purchased; Richard will discuss with Lisa",
+            "person": "Lisa Chen",
+            "age": 42,
+            "health": "healthy",
+            "current_coverage": "only through her work; work coverage usually ends if she leaves the job",
+            "coverage_quoted": 800000,
+            "term": "20-year term",
+            "monthly_premium_quote": 55,
+            "note": "She would need her own policy; beneficiaries and payments can be coordinated."
+          },
+          "long_term_care": {
+            "status": "considered, not purchased; Richard will discuss with wife first",
+            "estimated_annual_cost_at_age_44": "$2,000-$3,000",
+            "covers": "nursing home, assisted living, home health care if unable to perform daily activities",
+            "note": "70% of people need some long-term care after 65; nursing homes cost $100,000+ per year; can quote both spouses for better rates."
+          },
+          "session": {
+            "date": "2024-11-02",
+            "representative": "David",
+            "call_duration_minutes": 52
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "life_insurance_001"
+      }
+    }
+  ]
+}

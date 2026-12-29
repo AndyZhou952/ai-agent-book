@@ -116,6 +116,12 @@ class ConversationalAgent:
                 base_url="https://api.moonshot.cn/v1"
             )
             self.model = model or "kimi-k3"
+        elif self.provider == "deepseek":
+            self.client = OpenAI(
+                api_key=api_key,
+                base_url=Config.DEEPSEEK_BASE_URL
+            )
+            self.model = model or Config.MODEL_NAME or PROVIDER_DEFAULT_MODELS["deepseek"]
         elif self.provider == "openrouter":
             self.client = OpenAI(
                 api_key=api_key,
@@ -125,7 +131,7 @@ class ConversationalAgent:
             self.model = model or "google/gemini-3.5-flash"
             # Supported models: google/gemini-3.5-flash, openai/gpt-5, anthropic/claude-sonnet-4
         else:
-            raise ValueError(f"Unsupported provider: {self.provider}. Use 'dashscope'/'qwen'/'bailian', 'siliconflow', 'doubao', 'kimi', 'moonshot', or 'openrouter'")
+            raise ValueError(f"Unsupported provider: {self.provider}. Use 'dashscope'/'qwen'/'bailian', 'siliconflow', 'doubao', 'kimi', 'moonshot', 'deepseek', or 'openrouter'")
         
         # Initialize memory manager (read-only access)
         self.memory_manager = create_memory_manager(user_id, memory_mode)

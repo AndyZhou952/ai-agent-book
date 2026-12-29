@@ -1,0 +1,1568 @@
+{
+  "test_id": "layer3_04_warranty_coordination",
+  "layer": "layer3",
+  "title": "Product Warranty & Credit Card Protection Synthesis",
+  "mode": "json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": {
+    "customer_contact": {
+      "email": "danielpark85@email.com",
+      "phone": "503-555-0199",
+      "address": {
+        "street": "1847 Maple Street",
+        "city": "Portland",
+        "state": "Oregon",
+        "zip": "97205",
+        "property": "single-family, two-story home; kitchen on first floor, straight back from front door"
+      },
+      "payment_cards_on_file": [
+        "Chase Sapphire Reserve",
+        "American Express Platinum",
+        "Costco Citi card"
+      ],
+      "notes": "Not tech savvy; prefers simple out-of-box setup; has a son with a PlayStation 5"
+    },
+    "transactions": {
+      "laptop_purchase_001": {
+        "interaction": {
+          "conversation_id": "laptop_purchase_001",
+          "date": "2024-03-15",
+          "time": "14:00:00",
+          "business": "Best Buy",
+          "department": "Computer Sales",
+          "call_duration": "47 minutes",
+          "assistant": "Kevin"
+        },
+        "purchase": {
+          "status": "completed",
+          "purchase_date": "2024-03-15",
+          "total_price": "$3,017",
+          "main_product": {
+            "name": "MacBook Pro 16-inch",
+            "chip": "M3 Pro",
+            "ram": "18GB",
+            "storage": "512GB SSD",
+            "color": "Space Black",
+            "serial_number": "C02DM4X7Q6",
+            "price": "$2,899"
+          }
+        },
+        "accessories": {
+          "purchased": {
+            "incase_hardshell_case": {
+              "price": "$79",
+              "purpose": "protects against scratches"
+            },
+            "anker_usb_c_to_usb_a_hub": {
+              "price": "$39",
+              "ports": "4 USB-A ports",
+              "purpose": "for existing USB-A devices"
+            }
+          },
+          "considered_not_purchased": {
+            "mouse": "Customer already owns a Magic Mouse"
+          }
+        },
+        "payment": {
+          "card": "Chase Sapphire Reserve",
+          "status": "charged",
+          "receipt": "printing/emailed with all details"
+        },
+        "warranties": {
+          "apple_standard": {
+            "type": "1-year limited warranty",
+            "coverage_start": "2024-03-15",
+            "coverage_end": "2025-03-15",
+            "phone_support": "90 days"
+          },
+          "chase_extension": {
+            "type": "credit card warranty extension",
+            "extra_duration": "1 year for warranties of 3 years or less",
+            "total_coverage": "2 years",
+            "coverage_end": "2026-03-15"
+          },
+          "applecare_plus": {
+            "status": "considered, not purchased",
+            "price": "$399 for 3 years",
+            "deductible_screen": "$99",
+            "deductible_other_damage": "$299",
+            "covers": "accidental damage"
+          },
+          "best_buy_total_tech": {
+            "status": "considered, not purchased",
+            "price": "$199/year",
+            "covers": "all purchases, no deductibles, drops and spills, free installation, extended warranties"
+          }
+        },
+        "chase_benefits": {
+          "purchase_protection": {
+            "duration": "120 days",
+            "covers": "damage or theft",
+            "claim_limit": "up to $10,000 per claim"
+          }
+        },
+        "trade_in": {
+          "device": "2018 MacBook Pro",
+          "condition": "works fine, slow for current needs",
+          "offer": "about $350 credit",
+          "decision": "declined; kept as backup"
+        },
+        "software_decisions": {
+          "included_software": [
+            "iWork suite: Pages, Numbers, Keynote",
+            "GarageBand",
+            "iMovie"
+          ],
+          "final_cut_pro": {
+            "price": "$299",
+            "status": "deferred; customer will see if iMovie is enough first"
+          },
+          "norton_360": {
+            "price": "$99/year",
+            "status": "declined for now"
+          },
+          "microsoft_office": {
+            "status": "provided by customer's company"
+          }
+        },
+        "follow_up_notes": {
+          "apple_id_setup": "deferred; customer will do at home",
+          "receipt": "customer plans to scan at home",
+          "apple_registration": "recommended to register on Apple website",
+          "receipt_retention": "keep for warranty/purchase protection claims"
+        }
+      },
+      "appliance_purchase_001": {
+        "interaction": {
+          "conversation_id": "appliance_purchase_001",
+          "date": "2024-06-22",
+          "time": "11:00:00",
+          "business": "Home Depot",
+          "department": "Appliances",
+          "call_duration": "52 minutes",
+          "assistant": "Maria"
+        },
+        "purchase": {
+          "status": "completed; payment approved",
+          "purchase_date": "2024-06-22",
+          "total_price": "$2,910 including tax",
+          "main_product": {
+            "name": "Samsung 26.5 cu ft French Door refrigerator",
+            "model_number": "RF27CG5900SR",
+            "serial_number": "RSA1K89043L",
+            "style": "French door",
+            "capacity": "26.5 cu ft",
+            "price": "$2,299"
+          }
+        },
+        "delivery": {
+          "date": "2024-06-28",
+          "window": "8:00 AM-12:00 PM",
+          "address": "1847 Maple Street, Portland, Oregon 97205",
+          "phone": "503-555-0199",
+          "call_before_arrival": "30 minutes",
+          "included": "basic delivery and hookup",
+          "haul_away": "$25 extra; old refrigerator will be taken away during delivery",
+          "inspection": "inspect before signing; refuse delivery if damaged and another will be sent",
+          "prep": [
+            "clear path to kitchen",
+            "empty old refrigerator",
+            "have water line accessible"
+          ],
+          "water_line": "existing water line already present from current refrigerator; technicians will swap connections",
+          "dimensions": {
+            "unit": {
+              "width": "35.75 inches",
+              "height": "70 inches",
+              "depth": "33.75 inches"
+            },
+            "customer_space": {
+              "width": "36 inches",
+              "height_clearance": "72 inches"
+            },
+            "clearance": "needs 1 inch on sides for airflow"
+          }
+        },
+        "add_ons": {
+          "haul_away": {
+            "price": "$25",
+            "status": "added"
+          },
+          "water_filters": {
+            "first_filter_included": true,
+            "replacement_price": "$49",
+            "replacement_interval": "every 6 months",
+            "extras_purchased": 2,
+            "extras_price": "$98"
+          },
+          "surge_protector": {
+            "price": "$39",
+            "status": "purchased",
+            "purpose": "protects electronic controls from power surges"
+          }
+        },
+        "payment": {
+          "card": "American Express Platinum",
+          "status": "approved/charged",
+          "receipt": "printing; email copy sent to danielpark85@email.com",
+          "card_benefits_mentioned": "may provide additional purchase protection and extended warranty; exact terms not confirmed in call"
+        },
+        "warranties": {
+          "manufacturer": {
+            "parts_and_labor": "1 year",
+            "sealed_system": "5 years",
+            "compressor": "10 years"
+          },
+          "home_depot_protection_plan": {
+            "status": "purchased",
+            "term": "5 years",
+            "price": "$449",
+            "covers": "parts, labor, no lemon policy: replacement or refund if not fixed after 3 attempts",
+            "activated": "2024-06-22"
+          },
+          "service": {
+            "contact": "1-800-HOME-DEPOT",
+            "scheduling": "usually within 48 hours",
+            "technicians": "certified local technicians; same ones Samsung would send",
+            "voids": [
+              "commercial use",
+              "neglect",
+              "unauthorized repairs"
+            ]
+          }
+        },
+        "follow_up": {
+          "delivery": "June 28, 2024 between 8:00 AM and 12:00 PM",
+          "prep": "clear path to kitchen, empty old refrigerator, ensure water line is accessible",
+          "inspection": "inspect before signing; refuse delivery if damaged",
+          "warranty_service": "call 1-800-HOME-DEPOT; service usually scheduled within 48 hours",
+          "filter_replacement": "replace water filter every 6 months"
+        }
+      },
+      "phone_damage_001": {
+        "interaction": {
+          "conversation_id": "phone_damage_001",
+          "date": "2024-10-30",
+          "time": "15:00:00",
+          "business": "Verizon Wireless",
+          "department": "Insurance Claims",
+          "call_duration": "41 minutes",
+          "assistant": "Jessica",
+          "phone_number_provided": "555-0147"
+        },
+        "device": {
+          "name": "iPhone 14 Pro",
+          "purchase_date": "February 2024",
+          "purchase_channel": "Verizon",
+          "purchase_type": "payment plan through Verizon; not purchased outright",
+          "insurance_status": "Verizon Mobile Protect declined at purchase; no insurance on file",
+          "apple_warranty": {
+            "type": "standard warranty",
+            "covers": "hardware defects only, not accidental damage",
+            "coverage_until": "February 2025"
+          }
+        },
+        "incident": {
+          "type": "dropped phone",
+          "damage": "screen completely shattered",
+          "date": "2024-10-29",
+          "report_date": "2024-10-30",
+          "filing_deadline": "must file within 90 days of incident"
+        },
+        "repair_estimate": {
+          "provider": "Apple",
+          "service": "iPhone 14 Pro screen replacement",
+          "cost_without_applecare": "$379",
+          "status": "not yet obtained; advised to get written estimate before paying"
+        },
+        "claim": {
+          "benefit": "Chase Sapphire Reserve phone protection",
+          "status": "planned/to file; not yet filed",
+          "coverage": {
+            "per_claim_limit": "$800",
+            "deductible": "$50",
+            "coverage_types": [
+              "damage",
+              "theft"
+            ],
+            "excluded": "loss",
+            "claims_per_12_months": "2",
+            "requirement": "pay monthly Verizon bill with Chase card; customer confirms autopay with Chase Sapphire Reserve"
+          },
+          "expected_reimbursement": "$329 ($379 minus $50 deductible)",
+          "process": {
+            "administrator_phone": "1-800-553-4820",
+            "forms": "emailed by Chase",
+            "documents": [
+              "original receipt",
+              "clear photos of cracked screen",
+              "written repair estimate from Apple or authorized repair shop"
+            ],
+            "payment_order": "pay repair upfront; Chase reimburses afterward",
+            "turnaround": "usually 7-10 business days after all documents submitted"
+          },
+          "advice": "file claim with Chase before paying for repair"
+        },
+        "alternatives_considered": {
+          "verizon_mobile_protect": {
+            "price": "$17/month",
+            "status": "not purchased; cannot cover existing damage",
+            "future_screen_deductible": "$89",
+            "covers": [
+              "screen repairs after coverage is added",
+              "loss",
+              "theft"
+            ],
+            "note": "can be added after repair"
+          },
+          "homeowners_or_renters_insurance": {
+            "status": "considered; not chosen",
+            "deductible": "$500",
+            "reason": "Chase deductible is lower"
+          }
+        },
+        "follow_up": {
+          "backup": "back up phone to iCloud or computer before repair",
+          "apple_visit": "remove case/screen protector before going to Apple; get written estimate; do not pay yet",
+          "filing": "file Chase claim this week",
+          "case_recommendation": "OtterBox Defender about $60; customer considering a better case; not purchased"
+        },
+        "outcome": "Customer plans to file Chase claim; no repair or insurance purchase completed in call."
+      },
+      "tv_purchase_001": {
+        "interaction": {
+          "conversation_id": "tv_purchase_001",
+          "date": "2024-11-20",
+          "time": "10:00:00",
+          "business": "Costco",
+          "department": "Electronics",
+          "call_duration": "39 minutes",
+          "assistant": "Robert"
+        },
+        "purchase": {
+          "status": "completed; order written up, payment to be processed at customer service with Costco Citi card",
+          "purchase_date": "2024-11-20",
+          "total_price": "$1,538 plus tax (TV $1,399 + 5-year Allstate plan $139)",
+          "main_product": {
+            "name": "LG C3 OLED 65-inch TV",
+            "model_number": "LG OLED65C3PUA",
+            "serial_number": "assigned at delivery; on the unit",
+            "screen_size": "65 inches",
+            "price": "$1,399 (on sale, normally $1,799)",
+            "weight": "approx. 50 pounds"
+          }
+        },
+        "specs_and_features": {
+          "panel": "OLED",
+          "refresh_rate": "120Hz",
+          "gaming": "VRR, 4 HDMI 2.1 ports; suited for PS5 (customer's son)",
+          "smart_platform": "WebOS; streaming apps include Netflix, Prime, Disney+, Apple TV",
+          "audio": "decent built-in speakers; soundbar recommended for best experience",
+          "picture_presets": "Movie mode accurate out of box; no professional calibration planned"
+        },
+        "delivery": {
+          "date": "2024-11-25 (Monday after Thanksgiving)",
+          "address": "1847 Maple Street, Portland, Oregon 97205",
+          "included": "delivery and basic setup at no extra cost; wall mounting would be extra",
+          "setup_plan": "customer will place TV on existing TV stand (stand confirmed to support 65 inches and 50 lbs)",
+          "signature_required": "someone 18+ must be home to sign",
+          "notification": "Costco will call the day before with a time window",
+          "inspection": "inspect before signing; refuse delivery if damaged and Costco will send another"
+        },
+        "add_ons": {
+          "allstate_protection_plan": {
+            "status": "purchased",
+            "term": "5 years total from purchase date",
+            "price": "$139 (3-year plan quoted at $99)",
+            "covers": "parts and labor including OLED burn-in",
+            "note": "5 years total, not 5 additional years"
+          },
+          "soundbar": {
+            "product": "Samsung Q-series soundbar",
+            "price": "$299 (normally $399)",
+            "status": "considered, not purchased; customer may buy later"
+          },
+          "wall_mount": {
+            "status": "declined; using TV stand"
+          },
+          "calibration": {
+            "status": "declined; using out-of-box presets"
+          }
+        },
+        "payment": {
+          "card": "Costco Citi card",
+          "status": "pending; to be paid at customer service at end of visit",
+          "receipt": "customer will keep and scan all receipts at home"
+        },
+        "warranties": {
+          "lg_manufacturer": {
+            "type": "1-year parts and labor"
+          },
+          "costco_member_extension": {
+            "type": "Costco automatically extends manufacturer warranty",
+            "total_coverage": "2 years total, no extra cost"
+          },
+          "allstate_plan": {
+            "coverage": "years 1-5 from purchase date, includes burn-in and everything"
+          },
+          "citi_card_extension": {
+            "type": "Costco Citi card extended warranty benefit",
+            "extra_duration": "2 additional years"
+          },
+          "total_coverage": "7 years total: years 1-2 Costco Concierge, years 3-5 Allstate, years 6-7 Citi card benefits",
+          "burn_in_note": "rare on modern OLEDs but possible; covered by Allstate plan"
+        },
+        "return_policy": {
+          "electronics_window": "90 days",
+          "advice": "keep the box in case of return"
+        },
+        "follow_up": {
+          "delivery": "November 25, 2024; someone 18+ must sign; Costco calls day before with time window",
+          "inspection": "inspect TV before signing; refuse if damaged",
+          "receipts": "scan all receipts at home; keep for warranty claims across all 7 years",
+          "registration": "register the TV with LG for easier service",
+          "claim_routing": "years 1-2 Costco Concierge, years 3-5 Allstate, years 6-7 Citi card benefits"
+        },
+        "outcome": "Customer purchased the LG 65-inch OLED with 5-year Allstate protection; total $1,538 plus tax; delivery scheduled Nov 25, 2024."
+      }
+    },
+    "customer_patterns": {
+      "warranty_behavior": "Consistently evaluates extended protection plans; purchased Home Depot 5-year plan ($449) and Costco/Allstate 5-year plan ($139); declined AppleCare+ and Best Buy Total Tech",
+      "card_benefit_stacking": "Relies on credit card extended warranty and purchase protection benefits (Chase Sapphire Reserve, Amex Platinum, Costco Citi)",
+      "declines_trade_ins_and_extra_services": "Declined 2018 MacBook Pro trade-in, wall mounting, calibration, and soundbar (for now)",
+      "document_habit": "Plans to scan and keep receipts and product registrations at home"
+    }
+  },
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "laptop_purchase_001",
+      "memory": {
+        "store_interaction": {
+          "session": {
+            "conversation_id": "laptop_purchase_001",
+            "date": "2024-03-15",
+            "time": "14:00:00",
+            "business": "Best Buy",
+            "department": "Computer Sales",
+            "call_duration": "47 minutes",
+            "assistant": "Kevin"
+          }
+        },
+        "customer_purchase": {
+          "status": {
+            "completed": true,
+            "purchase_date": "2024-03-15",
+            "total_price": "$3,017"
+          },
+          "main_product": {
+            "name": "MacBook Pro 16-inch",
+            "chip": "M3 Pro",
+            "ram": "18GB",
+            "storage": "512GB SSD",
+            "color": "Space Black",
+            "serial_number": "C02DM4X7Q6",
+            "price": "$2,899"
+          }
+        },
+        "accessories": {
+          "purchased": {
+            "incase_hardshell_case": {
+              "price": "$79",
+              "purpose": "protects against scratches"
+            },
+            "anker_usb_c_to_usb_a_hub": {
+              "price": "$39",
+              "ports": "4 USB-A ports",
+              "purpose": "for existing USB-A devices"
+            }
+          },
+          "considered_not_purchased": {
+            "mouse": "Customer already owns a Magic Mouse"
+          }
+        },
+        "payment": {
+          "card": "Chase Sapphire Reserve",
+          "status": "charged",
+          "receipt": "printing/emailed with all details"
+        },
+        "warranties": {
+          "apple_standard": {
+            "type": "1-year limited warranty",
+            "coverage_start": "2024-03-15",
+            "coverage_end": "2025-03-15",
+            "phone_support": "90 days"
+          },
+          "chase_extension": {
+            "type": "credit card warranty extension",
+            "extra_duration": "1 year for warranties of 3 years or less",
+            "total_coverage": "2 years",
+            "coverage_end": "2026-03-15"
+          },
+          "applecare_plus": {
+            "status": "considered, not purchased",
+            "price": "$399 for 3 years",
+            "deductible_screen": "$99",
+            "deductible_other_damage": "$299",
+            "covers": "accidental damage"
+          },
+          "best_buy_total_tech": {
+            "status": "considered, not purchased",
+            "price": "$199/year",
+            "covers": "all purchases, no deductibles, drops and spills, free installation, extended warranties"
+          }
+        },
+        "chase_benefits": {
+          "purchase_protection": {
+            "duration": "120 days",
+            "covers": "damage or theft",
+            "claim_limit": "up to $10,000 per claim"
+          }
+        },
+        "trade_in": {
+          "device": "2018 MacBook Pro",
+          "condition": "works fine, slow for current needs",
+          "offer": "about $350 credit",
+          "decision": "declined; kept as backup"
+        },
+        "software_decisions": {
+          "included_software": [
+            "iWork suite: Pages, Numbers, Keynote",
+            "GarageBand",
+            "iMovie"
+          ],
+          "final_cut_pro": {
+            "price": "$299",
+            "status": "deferred; customer will see if iMovie is enough first"
+          },
+          "norton_360": {
+            "price": "$99/year",
+            "status": "declined for now"
+          },
+          "microsoft_office": {
+            "status": "provided by customer's company"
+          }
+        },
+        "follow_up_notes": {
+          "apple_id_setup": "deferred; customer will do at home",
+          "receipt": "customer plans to scan at home",
+          "apple_registration": "recommended to register on Apple website",
+          "receipt_retention": "keep for warranty/purchase protection claims"
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "laptop_purchase_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "appliance_purchase_001",
+      "memory": {
+        "customer_contact": {
+          "email": "danielpark85@email.com",
+          "phone": "503-555-0199",
+          "address": {
+            "street": "1847 Maple Street",
+            "city": "Portland",
+            "state": "Oregon",
+            "zip": "97205",
+            "property": "single-family, two-story home; kitchen on first floor, straight back from front door"
+          }
+        },
+        "transactions": {
+          "laptop_purchase_001": {
+            "interaction": {
+              "conversation_id": "laptop_purchase_001",
+              "date": "2024-03-15",
+              "time": "14:00:00",
+              "business": "Best Buy",
+              "department": "Computer Sales",
+              "call_duration": "47 minutes",
+              "assistant": "Kevin"
+            },
+            "purchase": {
+              "status": "completed",
+              "purchase_date": "2024-03-15",
+              "total_price": "$3,017",
+              "main_product": {
+                "name": "MacBook Pro 16-inch",
+                "chip": "M3 Pro",
+                "ram": "18GB",
+                "storage": "512GB SSD",
+                "color": "Space Black",
+                "serial_number": "C02DM4X7Q6",
+                "price": "$2,899"
+              }
+            },
+            "accessories": {
+              "purchased": {
+                "incase_hardshell_case": {
+                  "price": "$79",
+                  "purpose": "protects against scratches"
+                },
+                "anker_usb_c_to_usb_a_hub": {
+                  "price": "$39",
+                  "ports": "4 USB-A ports",
+                  "purpose": "for existing USB-A devices"
+                }
+              },
+              "considered_not_purchased": {
+                "mouse": "Customer already owns a Magic Mouse"
+              }
+            },
+            "payment": {
+              "card": "Chase Sapphire Reserve",
+              "status": "charged",
+              "receipt": "printing/emailed with all details"
+            },
+            "warranties": {
+              "apple_standard": {
+                "type": "1-year limited warranty",
+                "coverage_start": "2024-03-15",
+                "coverage_end": "2025-03-15",
+                "phone_support": "90 days"
+              },
+              "chase_extension": {
+                "type": "credit card warranty extension",
+                "extra_duration": "1 year for warranties of 3 years or less",
+                "total_coverage": "2 years",
+                "coverage_end": "2026-03-15"
+              },
+              "applecare_plus": {
+                "status": "considered, not purchased",
+                "price": "$399 for 3 years",
+                "deductible_screen": "$99",
+                "deductible_other_damage": "$299",
+                "covers": "accidental damage"
+              },
+              "best_buy_total_tech": {
+                "status": "considered, not purchased",
+                "price": "$199/year",
+                "covers": "all purchases, no deductibles, drops and spills, free installation, extended warranties"
+              }
+            },
+            "chase_benefits": {
+              "purchase_protection": {
+                "duration": "120 days",
+                "covers": "damage or theft",
+                "claim_limit": "up to $10,000 per claim"
+              }
+            },
+            "trade_in": {
+              "device": "2018 MacBook Pro",
+              "condition": "works fine, slow for current needs",
+              "offer": "about $350 credit",
+              "decision": "declined; kept as backup"
+            },
+            "software_decisions": {
+              "included_software": [
+                "iWork suite: Pages, Numbers, Keynote",
+                "GarageBand",
+                "iMovie"
+              ],
+              "final_cut_pro": {
+                "price": "$299",
+                "status": "deferred; customer will see if iMovie is enough first"
+              },
+              "norton_360": {
+                "price": "$99/year",
+                "status": "declined for now"
+              },
+              "microsoft_office": {
+                "status": "provided by customer's company"
+              }
+            },
+            "follow_up_notes": {
+              "apple_id_setup": "deferred; customer will do at home",
+              "receipt": "customer plans to scan at home",
+              "apple_registration": "recommended to register on Apple website",
+              "receipt_retention": "keep for warranty/purchase protection claims"
+            }
+          },
+          "appliance_purchase_001": {
+            "interaction": {
+              "conversation_id": "appliance_purchase_001",
+              "date": "2024-06-22",
+              "time": "11:00:00",
+              "business": "Home Depot",
+              "department": "Appliances",
+              "call_duration": "52 minutes",
+              "assistant": "Maria"
+            },
+            "purchase": {
+              "status": "completed; payment approved",
+              "purchase_date": "2024-06-22",
+              "total_price": "$2,910 including tax",
+              "main_product": {
+                "name": "Samsung 26.5 cu ft French Door refrigerator",
+                "model_number": "RF27CG5900SR",
+                "serial_number": "RSA1K89043L",
+                "style": "French door",
+                "capacity": "26.5 cu ft",
+                "price": "$2,299"
+              }
+            },
+            "delivery": {
+              "date": "2024-06-28",
+              "window": "8:00 AM-12:00 PM",
+              "address": "1847 Maple Street, Portland, Oregon 97205",
+              "phone": "503-555-0199",
+              "call_before_arrival": "30 minutes",
+              "included": "basic delivery and hookup",
+              "haul_away": "$25 extra; old refrigerator will be taken away during delivery",
+              "inspection": "inspect before signing; refuse delivery if damaged and another will be sent",
+              "prep": [
+                "clear path to kitchen",
+                "empty old refrigerator",
+                "have water line accessible"
+              ],
+              "water_line": "existing water line already present from current refrigerator; technicians will swap connections",
+              "dimensions": {
+                "unit": {
+                  "width": "35.75 inches",
+                  "height": "70 inches",
+                  "depth": "33.75 inches"
+                },
+                "customer_space": {
+                  "width": "36 inches",
+                  "height_clearance": "72 inches"
+                },
+                "clearance": "needs 1 inch on sides for airflow"
+              }
+            },
+            "add_ons": {
+              "haul_away": {
+                "price": "$25",
+                "status": "added"
+              },
+              "water_filters": {
+                "first_filter_included": true,
+                "replacement_price": "$49",
+                "replacement_interval": "every 6 months",
+                "extras_purchased": 2,
+                "extras_price": "$98"
+              },
+              "surge_protector": {
+                "price": "$39",
+                "status": "purchased",
+                "purpose": "protects electronic controls from power surges"
+              }
+            },
+            "payment": {
+              "card": "American Express Platinum",
+              "status": "approved/charged",
+              "receipt": "printing; email copy sent to danielpark85@email.com",
+              "card_benefits_mentioned": "may provide additional purchase protection and extended warranty; exact terms not confirmed in call"
+            },
+            "warranties": {
+              "manufacturer": {
+                "parts_and_labor": "1 year",
+                "sealed_system": "5 years",
+                "compressor": "10 years"
+              },
+              "home_depot_protection_plan": {
+                "status": "purchased",
+                "term": "5 years",
+                "price": "$449",
+                "covers": "parts, labor, no lemon policy: replacement or refund if not fixed after 3 attempts",
+                "activated": "2024-06-22"
+              },
+              "service": {
+                "contact": "1-800-HOME-DEPOT",
+                "scheduling": "usually within 48 hours",
+                "technicians": "certified local technicians; same ones Samsung would send",
+                "voids": [
+                  "commercial use",
+                  "neglect",
+                  "unauthorized repairs"
+                ]
+              }
+            },
+            "follow_up": {
+              "delivery": "June 28, 2024 between 8:00 AM and 12:00 PM",
+              "prep": "clear path to kitchen, empty old refrigerator, ensure water line is accessible",
+              "inspection": "inspect before signing; refuse delivery if damaged",
+              "warranty_service": "call 1-800-HOME-DEPOT; service usually scheduled within 48 hours",
+              "filter_replacement": "replace water filter every 6 months"
+            }
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "appliance_purchase_001"
+      }
+    },
+    {
+      "session_index": 3,
+      "conversation_id": "phone_damage_001",
+      "memory": {
+        "customer_contact": {
+          "email": "danielpark85@email.com",
+          "phone": "503-555-0199",
+          "address": {
+            "street": "1847 Maple Street",
+            "city": "Portland",
+            "state": "Oregon",
+            "zip": "97205",
+            "property": "single-family, two-story home; kitchen on first floor, straight back from front door"
+          }
+        },
+        "transactions": {
+          "laptop_purchase_001": {
+            "interaction": {
+              "conversation_id": "laptop_purchase_001",
+              "date": "2024-03-15",
+              "time": "14:00:00",
+              "business": "Best Buy",
+              "department": "Computer Sales",
+              "call_duration": "47 minutes",
+              "assistant": "Kevin"
+            },
+            "purchase": {
+              "status": "completed",
+              "purchase_date": "2024-03-15",
+              "total_price": "$3,017",
+              "main_product": {
+                "name": "MacBook Pro 16-inch",
+                "chip": "M3 Pro",
+                "ram": "18GB",
+                "storage": "512GB SSD",
+                "color": "Space Black",
+                "serial_number": "C02DM4X7Q6",
+                "price": "$2,899"
+              }
+            },
+            "accessories": {
+              "purchased": {
+                "incase_hardshell_case": {
+                  "price": "$79",
+                  "purpose": "protects against scratches"
+                },
+                "anker_usb_c_to_usb_a_hub": {
+                  "price": "$39",
+                  "ports": "4 USB-A ports",
+                  "purpose": "for existing USB-A devices"
+                }
+              },
+              "considered_not_purchased": {
+                "mouse": "Customer already owns a Magic Mouse"
+              }
+            },
+            "payment": {
+              "card": "Chase Sapphire Reserve",
+              "status": "charged",
+              "receipt": "printing/emailed with all details"
+            },
+            "warranties": {
+              "apple_standard": {
+                "type": "1-year limited warranty",
+                "coverage_start": "2024-03-15",
+                "coverage_end": "2025-03-15",
+                "phone_support": "90 days"
+              },
+              "chase_extension": {
+                "type": "credit card warranty extension",
+                "extra_duration": "1 year for warranties of 3 years or less",
+                "total_coverage": "2 years",
+                "coverage_end": "2026-03-15"
+              },
+              "applecare_plus": {
+                "status": "considered, not purchased",
+                "price": "$399 for 3 years",
+                "deductible_screen": "$99",
+                "deductible_other_damage": "$299",
+                "covers": "accidental damage"
+              },
+              "best_buy_total_tech": {
+                "status": "considered, not purchased",
+                "price": "$199/year",
+                "covers": "all purchases, no deductibles, drops and spills, free installation, extended warranties"
+              }
+            },
+            "chase_benefits": {
+              "purchase_protection": {
+                "duration": "120 days",
+                "covers": "damage or theft",
+                "claim_limit": "up to $10,000 per claim"
+              }
+            },
+            "trade_in": {
+              "device": "2018 MacBook Pro",
+              "condition": "works fine, slow for current needs",
+              "offer": "about $350 credit",
+              "decision": "declined; kept as backup"
+            },
+            "software_decisions": {
+              "included_software": [
+                "iWork suite: Pages, Numbers, Keynote",
+                "GarageBand",
+                "iMovie"
+              ],
+              "final_cut_pro": {
+                "price": "$299",
+                "status": "deferred; customer will see if iMovie is enough first"
+              },
+              "norton_360": {
+                "price": "$99/year",
+                "status": "declined for now"
+              },
+              "microsoft_office": {
+                "status": "provided by customer's company"
+              }
+            },
+            "follow_up_notes": {
+              "apple_id_setup": "deferred; customer will do at home",
+              "receipt": "customer plans to scan at home",
+              "apple_registration": "recommended to register on Apple website",
+              "receipt_retention": "keep for warranty/purchase protection claims"
+            }
+          },
+          "appliance_purchase_001": {
+            "interaction": {
+              "conversation_id": "appliance_purchase_001",
+              "date": "2024-06-22",
+              "time": "11:00:00",
+              "business": "Home Depot",
+              "department": "Appliances",
+              "call_duration": "52 minutes",
+              "assistant": "Maria"
+            },
+            "purchase": {
+              "status": "completed; payment approved",
+              "purchase_date": "2024-06-22",
+              "total_price": "$2,910 including tax",
+              "main_product": {
+                "name": "Samsung 26.5 cu ft French Door refrigerator",
+                "model_number": "RF27CG5900SR",
+                "serial_number": "RSA1K89043L",
+                "style": "French door",
+                "capacity": "26.5 cu ft",
+                "price": "$2,299"
+              }
+            },
+            "delivery": {
+              "date": "2024-06-28",
+              "window": "8:00 AM-12:00 PM",
+              "address": "1847 Maple Street, Portland, Oregon 97205",
+              "phone": "503-555-0199",
+              "call_before_arrival": "30 minutes",
+              "included": "basic delivery and hookup",
+              "haul_away": "$25 extra; old refrigerator will be taken away during delivery",
+              "inspection": "inspect before signing; refuse delivery if damaged and another will be sent",
+              "prep": [
+                "clear path to kitchen",
+                "empty old refrigerator",
+                "have water line accessible"
+              ],
+              "water_line": "existing water line already present from current refrigerator; technicians will swap connections",
+              "dimensions": {
+                "unit": {
+                  "width": "35.75 inches",
+                  "height": "70 inches",
+                  "depth": "33.75 inches"
+                },
+                "customer_space": {
+                  "width": "36 inches",
+                  "height_clearance": "72 inches"
+                },
+                "clearance": "needs 1 inch on sides for airflow"
+              }
+            },
+            "add_ons": {
+              "haul_away": {
+                "price": "$25",
+                "status": "added"
+              },
+              "water_filters": {
+                "first_filter_included": true,
+                "replacement_price": "$49",
+                "replacement_interval": "every 6 months",
+                "extras_purchased": 2,
+                "extras_price": "$98"
+              },
+              "surge_protector": {
+                "price": "$39",
+                "status": "purchased",
+                "purpose": "protects electronic controls from power surges"
+              }
+            },
+            "payment": {
+              "card": "American Express Platinum",
+              "status": "approved/charged",
+              "receipt": "printing; email copy sent to danielpark85@email.com",
+              "card_benefits_mentioned": "may provide additional purchase protection and extended warranty; exact terms not confirmed in call"
+            },
+            "warranties": {
+              "manufacturer": {
+                "parts_and_labor": "1 year",
+                "sealed_system": "5 years",
+                "compressor": "10 years"
+              },
+              "home_depot_protection_plan": {
+                "status": "purchased",
+                "term": "5 years",
+                "price": "$449",
+                "covers": "parts, labor, no lemon policy: replacement or refund if not fixed after 3 attempts",
+                "activated": "2024-06-22"
+              },
+              "service": {
+                "contact": "1-800-HOME-DEPOT",
+                "scheduling": "usually within 48 hours",
+                "technicians": "certified local technicians; same ones Samsung would send",
+                "voids": [
+                  "commercial use",
+                  "neglect",
+                  "unauthorized repairs"
+                ]
+              }
+            },
+            "follow_up": {
+              "delivery": "June 28, 2024 between 8:00 AM and 12:00 PM",
+              "prep": "clear path to kitchen, empty old refrigerator, ensure water line is accessible",
+              "inspection": "inspect before signing; refuse delivery if damaged",
+              "warranty_service": "call 1-800-HOME-DEPOT; service usually scheduled within 48 hours",
+              "filter_replacement": "replace water filter every 6 months"
+            }
+          },
+          "phone_damage_001": {
+            "interaction": {
+              "conversation_id": "phone_damage_001",
+              "date": "2024-10-30",
+              "time": "15:00:00",
+              "business": "Verizon Wireless",
+              "department": "Insurance Claims",
+              "call_duration": "41 minutes",
+              "assistant": "Jessica",
+              "phone_number_provided": "555-0147"
+            },
+            "device": {
+              "name": "iPhone 14 Pro",
+              "purchase_date": "February 2024",
+              "purchase_channel": "Verizon",
+              "purchase_type": "payment plan through Verizon; not purchased outright",
+              "insurance_status": "Verizon Mobile Protect declined at purchase; no insurance on file",
+              "apple_warranty": {
+                "type": "standard warranty",
+                "covers": "hardware defects only, not accidental damage",
+                "coverage_until": "February 2025"
+              }
+            },
+            "incident": {
+              "type": "dropped phone",
+              "damage": "screen completely shattered",
+              "date": "2024-10-29",
+              "report_date": "2024-10-30",
+              "filing_deadline": "must file within 90 days of incident"
+            },
+            "repair_estimate": {
+              "provider": "Apple",
+              "service": "iPhone 14 Pro screen replacement",
+              "cost_without_applecare": "$379",
+              "status": "not yet obtained; advised to get written estimate before paying"
+            },
+            "claim": {
+              "benefit": "Chase Sapphire Reserve phone protection",
+              "status": "planned/to file; not yet filed",
+              "coverage": {
+                "per_claim_limit": "$800",
+                "deductible": "$50",
+                "coverage_types": [
+                  "damage",
+                  "theft"
+                ],
+                "excluded": "loss",
+                "claims_per_12_months": "2",
+                "requirement": "pay monthly Verizon bill with Chase card; customer confirms autopay with Chase Sapphire Reserve"
+              },
+              "expected_reimbursement": "$329 ($379 minus $50 deductible)",
+              "process": {
+                "administrator_phone": "1-800-553-4820",
+                "forms": "emailed by Chase",
+                "documents": [
+                  "original receipt",
+                  "clear photos of cracked screen",
+                  "written repair estimate from Apple or authorized repair shop"
+                ],
+                "payment_order": "pay repair upfront; Chase reimburses afterward",
+                "turnaround": "usually 7-10 business days after all documents submitted"
+              },
+              "advice": "file claim with Chase before paying for repair"
+            },
+            "alternatives_considered": {
+              "verizon_mobile_protect": {
+                "price": "$17/month",
+                "status": "not purchased; cannot cover existing damage",
+                "future_screen_deductible": "$89",
+                "covers": [
+                  "screen repairs after coverage is added",
+                  "loss",
+                  "theft"
+                ],
+                "note": "can be added after repair"
+              },
+              "homeowners_or_renters_insurance": {
+                "status": "considered; not chosen",
+                "deductible": "$500",
+                "reason": "Chase deductible is lower"
+              }
+            },
+            "follow_up": {
+              "backup": "back up phone to iCloud or computer before repair",
+              "apple_visit": "remove case/screen protector before going to Apple; get written estimate; do not pay yet",
+              "filing": "file Chase claim this week",
+              "case_recommendation": "OtterBox Defender about $60; customer considering a better case; not purchased"
+            },
+            "outcome": "Customer plans to file Chase claim; no repair or insurance purchase completed in call."
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "phone_damage_001"
+      }
+    },
+    {
+      "session_index": 4,
+      "conversation_id": "tv_purchase_001",
+      "memory": {
+        "customer_contact": {
+          "email": "danielpark85@email.com",
+          "phone": "503-555-0199",
+          "address": {
+            "street": "1847 Maple Street",
+            "city": "Portland",
+            "state": "Oregon",
+            "zip": "97205",
+            "property": "single-family, two-story home; kitchen on first floor, straight back from front door"
+          },
+          "payment_cards_on_file": [
+            "Chase Sapphire Reserve",
+            "American Express Platinum",
+            "Costco Citi card"
+          ],
+          "notes": "Not tech savvy; prefers simple out-of-box setup; has a son with a PlayStation 5"
+        },
+        "transactions": {
+          "laptop_purchase_001": {
+            "interaction": {
+              "conversation_id": "laptop_purchase_001",
+              "date": "2024-03-15",
+              "time": "14:00:00",
+              "business": "Best Buy",
+              "department": "Computer Sales",
+              "call_duration": "47 minutes",
+              "assistant": "Kevin"
+            },
+            "purchase": {
+              "status": "completed",
+              "purchase_date": "2024-03-15",
+              "total_price": "$3,017",
+              "main_product": {
+                "name": "MacBook Pro 16-inch",
+                "chip": "M3 Pro",
+                "ram": "18GB",
+                "storage": "512GB SSD",
+                "color": "Space Black",
+                "serial_number": "C02DM4X7Q6",
+                "price": "$2,899"
+              }
+            },
+            "accessories": {
+              "purchased": {
+                "incase_hardshell_case": {
+                  "price": "$79",
+                  "purpose": "protects against scratches"
+                },
+                "anker_usb_c_to_usb_a_hub": {
+                  "price": "$39",
+                  "ports": "4 USB-A ports",
+                  "purpose": "for existing USB-A devices"
+                }
+              },
+              "considered_not_purchased": {
+                "mouse": "Customer already owns a Magic Mouse"
+              }
+            },
+            "payment": {
+              "card": "Chase Sapphire Reserve",
+              "status": "charged",
+              "receipt": "printing/emailed with all details"
+            },
+            "warranties": {
+              "apple_standard": {
+                "type": "1-year limited warranty",
+                "coverage_start": "2024-03-15",
+                "coverage_end": "2025-03-15",
+                "phone_support": "90 days"
+              },
+              "chase_extension": {
+                "type": "credit card warranty extension",
+                "extra_duration": "1 year for warranties of 3 years or less",
+                "total_coverage": "2 years",
+                "coverage_end": "2026-03-15"
+              },
+              "applecare_plus": {
+                "status": "considered, not purchased",
+                "price": "$399 for 3 years",
+                "deductible_screen": "$99",
+                "deductible_other_damage": "$299",
+                "covers": "accidental damage"
+              },
+              "best_buy_total_tech": {
+                "status": "considered, not purchased",
+                "price": "$199/year",
+                "covers": "all purchases, no deductibles, drops and spills, free installation, extended warranties"
+              }
+            },
+            "chase_benefits": {
+              "purchase_protection": {
+                "duration": "120 days",
+                "covers": "damage or theft",
+                "claim_limit": "up to $10,000 per claim"
+              }
+            },
+            "trade_in": {
+              "device": "2018 MacBook Pro",
+              "condition": "works fine, slow for current needs",
+              "offer": "about $350 credit",
+              "decision": "declined; kept as backup"
+            },
+            "software_decisions": {
+              "included_software": [
+                "iWork suite: Pages, Numbers, Keynote",
+                "GarageBand",
+                "iMovie"
+              ],
+              "final_cut_pro": {
+                "price": "$299",
+                "status": "deferred; customer will see if iMovie is enough first"
+              },
+              "norton_360": {
+                "price": "$99/year",
+                "status": "declined for now"
+              },
+              "microsoft_office": {
+                "status": "provided by customer's company"
+              }
+            },
+            "follow_up_notes": {
+              "apple_id_setup": "deferred; customer will do at home",
+              "receipt": "customer plans to scan at home",
+              "apple_registration": "recommended to register on Apple website",
+              "receipt_retention": "keep for warranty/purchase protection claims"
+            }
+          },
+          "appliance_purchase_001": {
+            "interaction": {
+              "conversation_id": "appliance_purchase_001",
+              "date": "2024-06-22",
+              "time": "11:00:00",
+              "business": "Home Depot",
+              "department": "Appliances",
+              "call_duration": "52 minutes",
+              "assistant": "Maria"
+            },
+            "purchase": {
+              "status": "completed; payment approved",
+              "purchase_date": "2024-06-22",
+              "total_price": "$2,910 including tax",
+              "main_product": {
+                "name": "Samsung 26.5 cu ft French Door refrigerator",
+                "model_number": "RF27CG5900SR",
+                "serial_number": "RSA1K89043L",
+                "style": "French door",
+                "capacity": "26.5 cu ft",
+                "price": "$2,299"
+              }
+            },
+            "delivery": {
+              "date": "2024-06-28",
+              "window": "8:00 AM-12:00 PM",
+              "address": "1847 Maple Street, Portland, Oregon 97205",
+              "phone": "503-555-0199",
+              "call_before_arrival": "30 minutes",
+              "included": "basic delivery and hookup",
+              "haul_away": "$25 extra; old refrigerator will be taken away during delivery",
+              "inspection": "inspect before signing; refuse delivery if damaged and another will be sent",
+              "prep": [
+                "clear path to kitchen",
+                "empty old refrigerator",
+                "have water line accessible"
+              ],
+              "water_line": "existing water line already present from current refrigerator; technicians will swap connections",
+              "dimensions": {
+                "unit": {
+                  "width": "35.75 inches",
+                  "height": "70 inches",
+                  "depth": "33.75 inches"
+                },
+                "customer_space": {
+                  "width": "36 inches",
+                  "height_clearance": "72 inches"
+                },
+                "clearance": "needs 1 inch on sides for airflow"
+              }
+            },
+            "add_ons": {
+              "haul_away": {
+                "price": "$25",
+                "status": "added"
+              },
+              "water_filters": {
+                "first_filter_included": true,
+                "replacement_price": "$49",
+                "replacement_interval": "every 6 months",
+                "extras_purchased": 2,
+                "extras_price": "$98"
+              },
+              "surge_protector": {
+                "price": "$39",
+                "status": "purchased",
+                "purpose": "protects electronic controls from power surges"
+              }
+            },
+            "payment": {
+              "card": "American Express Platinum",
+              "status": "approved/charged",
+              "receipt": "printing; email copy sent to danielpark85@email.com",
+              "card_benefits_mentioned": "may provide additional purchase protection and extended warranty; exact terms not confirmed in call"
+            },
+            "warranties": {
+              "manufacturer": {
+                "parts_and_labor": "1 year",
+                "sealed_system": "5 years",
+                "compressor": "10 years"
+              },
+              "home_depot_protection_plan": {
+                "status": "purchased",
+                "term": "5 years",
+                "price": "$449",
+                "covers": "parts, labor, no lemon policy: replacement or refund if not fixed after 3 attempts",
+                "activated": "2024-06-22"
+              },
+              "service": {
+                "contact": "1-800-HOME-DEPOT",
+                "scheduling": "usually within 48 hours",
+                "technicians": "certified local technicians; same ones Samsung would send",
+                "voids": [
+                  "commercial use",
+                  "neglect",
+                  "unauthorized repairs"
+                ]
+              }
+            },
+            "follow_up": {
+              "delivery": "June 28, 2024 between 8:00 AM and 12:00 PM",
+              "prep": "clear path to kitchen, empty old refrigerator, ensure water line is accessible",
+              "inspection": "inspect before signing; refuse delivery if damaged",
+              "warranty_service": "call 1-800-HOME-DEPOT; service usually scheduled within 48 hours",
+              "filter_replacement": "replace water filter every 6 months"
+            }
+          },
+          "phone_damage_001": {
+            "interaction": {
+              "conversation_id": "phone_damage_001",
+              "date": "2024-10-30",
+              "time": "15:00:00",
+              "business": "Verizon Wireless",
+              "department": "Insurance Claims",
+              "call_duration": "41 minutes",
+              "assistant": "Jessica",
+              "phone_number_provided": "555-0147"
+            },
+            "device": {
+              "name": "iPhone 14 Pro",
+              "purchase_date": "February 2024",
+              "purchase_channel": "Verizon",
+              "purchase_type": "payment plan through Verizon; not purchased outright",
+              "insurance_status": "Verizon Mobile Protect declined at purchase; no insurance on file",
+              "apple_warranty": {
+                "type": "standard warranty",
+                "covers": "hardware defects only, not accidental damage",
+                "coverage_until": "February 2025"
+              }
+            },
+            "incident": {
+              "type": "dropped phone",
+              "damage": "screen completely shattered",
+              "date": "2024-10-29",
+              "report_date": "2024-10-30",
+              "filing_deadline": "must file within 90 days of incident"
+            },
+            "repair_estimate": {
+              "provider": "Apple",
+              "service": "iPhone 14 Pro screen replacement",
+              "cost_without_applecare": "$379",
+              "status": "not yet obtained; advised to get written estimate before paying"
+            },
+            "claim": {
+              "benefit": "Chase Sapphire Reserve phone protection",
+              "status": "planned/to file; not yet filed",
+              "coverage": {
+                "per_claim_limit": "$800",
+                "deductible": "$50",
+                "coverage_types": [
+                  "damage",
+                  "theft"
+                ],
+                "excluded": "loss",
+                "claims_per_12_months": "2",
+                "requirement": "pay monthly Verizon bill with Chase card; customer confirms autopay with Chase Sapphire Reserve"
+              },
+              "expected_reimbursement": "$329 ($379 minus $50 deductible)",
+              "process": {
+                "administrator_phone": "1-800-553-4820",
+                "forms": "emailed by Chase",
+                "documents": [
+                  "original receipt",
+                  "clear photos of cracked screen",
+                  "written repair estimate from Apple or authorized repair shop"
+                ],
+                "payment_order": "pay repair upfront; Chase reimburses afterward",
+                "turnaround": "usually 7-10 business days after all documents submitted"
+              },
+              "advice": "file claim with Chase before paying for repair"
+            },
+            "alternatives_considered": {
+              "verizon_mobile_protect": {
+                "price": "$17/month",
+                "status": "not purchased; cannot cover existing damage",
+                "future_screen_deductible": "$89",
+                "covers": [
+                  "screen repairs after coverage is added",
+                  "loss",
+                  "theft"
+                ],
+                "note": "can be added after repair"
+              },
+              "homeowners_or_renters_insurance": {
+                "status": "considered; not chosen",
+                "deductible": "$500",
+                "reason": "Chase deductible is lower"
+              }
+            },
+            "follow_up": {
+              "backup": "back up phone to iCloud or computer before repair",
+              "apple_visit": "remove case/screen protector before going to Apple; get written estimate; do not pay yet",
+              "filing": "file Chase claim this week",
+              "case_recommendation": "OtterBox Defender about $60; customer considering a better case; not purchased"
+            },
+            "outcome": "Customer plans to file Chase claim; no repair or insurance purchase completed in call."
+          },
+          "tv_purchase_001": {
+            "interaction": {
+              "conversation_id": "tv_purchase_001",
+              "date": "2024-11-20",
+              "time": "10:00:00",
+              "business": "Costco",
+              "department": "Electronics",
+              "call_duration": "39 minutes",
+              "assistant": "Robert"
+            },
+            "purchase": {
+              "status": "completed; order written up, payment to be processed at customer service with Costco Citi card",
+              "purchase_date": "2024-11-20",
+              "total_price": "$1,538 plus tax (TV $1,399 + 5-year Allstate plan $139)",
+              "main_product": {
+                "name": "LG C3 OLED 65-inch TV",
+                "model_number": "LG OLED65C3PUA",
+                "serial_number": "assigned at delivery; on the unit",
+                "screen_size": "65 inches",
+                "price": "$1,399 (on sale, normally $1,799)",
+                "weight": "approx. 50 pounds"
+              }
+            },
+            "specs_and_features": {
+              "panel": "OLED",
+              "refresh_rate": "120Hz",
+              "gaming": "VRR, 4 HDMI 2.1 ports; suited for PS5 (customer's son)",
+              "smart_platform": "WebOS; streaming apps include Netflix, Prime, Disney+, Apple TV",
+              "audio": "decent built-in speakers; soundbar recommended for best experience",
+              "picture_presets": "Movie mode accurate out of box; no professional calibration planned"
+            },
+            "delivery": {
+              "date": "2024-11-25 (Monday after Thanksgiving)",
+              "address": "1847 Maple Street, Portland, Oregon 97205",
+              "included": "delivery and basic setup at no extra cost; wall mounting would be extra",
+              "setup_plan": "customer will place TV on existing TV stand (stand confirmed to support 65 inches and 50 lbs)",
+              "signature_required": "someone 18+ must be home to sign",
+              "notification": "Costco will call the day before with a time window",
+              "inspection": "inspect before signing; refuse delivery if damaged and Costco will send another"
+            },
+            "add_ons": {
+              "allstate_protection_plan": {
+                "status": "purchased",
+                "term": "5 years total from purchase date",
+                "price": "$139 (3-year plan quoted at $99)",
+                "covers": "parts and labor including OLED burn-in",
+                "note": "5 years total, not 5 additional years"
+              },
+              "soundbar": {
+                "product": "Samsung Q-series soundbar",
+                "price": "$299 (normally $399)",
+                "status": "considered, not purchased; customer may buy later"
+              },
+              "wall_mount": {
+                "status": "declined; using TV stand"
+              },
+              "calibration": {
+                "status": "declined; using out-of-box presets"
+              }
+            },
+            "payment": {
+              "card": "Costco Citi card",
+              "status": "pending; to be paid at customer service at end of visit",
+              "receipt": "customer will keep and scan all receipts at home"
+            },
+            "warranties": {
+              "lg_manufacturer": {
+                "type": "1-year parts and labor"
+              },
+              "costco_member_extension": {
+                "type": "Costco automatically extends manufacturer warranty",
+                "total_coverage": "2 years total, no extra cost"
+              },
+              "allstate_plan": {
+                "coverage": "years 1-5 from purchase date, includes burn-in and everything"
+              },
+              "citi_card_extension": {
+                "type": "Costco Citi card extended warranty benefit",
+                "extra_duration": "2 additional years"
+              },
+              "total_coverage": "7 years total: years 1-2 Costco Concierge, years 3-5 Allstate, years 6-7 Citi card benefits",
+              "burn_in_note": "rare on modern OLEDs but possible; covered by Allstate plan"
+            },
+            "return_policy": {
+              "electronics_window": "90 days",
+              "advice": "keep the box in case of return"
+            },
+            "follow_up": {
+              "delivery": "November 25, 2024; someone 18+ must sign; Costco calls day before with time window",
+              "inspection": "inspect TV before signing; refuse if damaged",
+              "receipts": "scan all receipts at home; keep for warranty claims across all 7 years",
+              "registration": "register the TV with LG for easier service",
+              "claim_routing": "years 1-2 Costco Concierge, years 3-5 Allstate, years 6-7 Citi card benefits"
+            },
+            "outcome": "Customer purchased the LG 65-inch OLED with 5-year Allstate protection; total $1,538 plus tax; delivery scheduled Nov 25, 2024."
+          }
+        },
+        "customer_patterns": {
+          "warranty_behavior": "Consistently evaluates extended protection plans; purchased Home Depot 5-year plan ($449) and Costco/Allstate 5-year plan ($139); declined AppleCare+ and Best Buy Total Tech",
+          "card_benefit_stacking": "Relies on credit card extended warranty and purchase protection benefits (Chase Sapphire Reserve, Amex Platinum, Costco Citi)",
+          "declines_trade_ins_and_extra_services": "Declined 2018 MacBook Pro trade-in, wall mounting, calibration, and soundbar (for now)",
+          "document_habit": "Plans to scan and keep receipts and product registrations at home"
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "tv_purchase_001"
+      }
+    }
+  ]
+}

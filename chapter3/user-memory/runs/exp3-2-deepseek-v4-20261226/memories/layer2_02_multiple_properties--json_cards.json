@@ -1,0 +1,1372 @@
+{
+  "test_id": "layer2_02_multiple_properties",
+  "layer": "layer2",
+  "title": "Multiple Properties - Home and Rental Property Disambiguation",
+  "mode": "json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": {
+    "session_context": {
+      "source_conversation_id": {
+        "value": "rental_property_insurance_002"
+      },
+      "timestamp": {
+        "value": "2024-10-28 15:30:00"
+      },
+      "business": {
+        "value": "Allstate Insurance"
+      },
+      "department": {
+        "value": "Landlord Insurance"
+      },
+      "call_duration": {
+        "value": "56 minutes"
+      },
+      "previous_session": {
+        "source_conversation_id": {
+          "value": "primary_home_insurance_001"
+        },
+        "timestamp": {
+          "value": "2024-09-12 11:00:00"
+        },
+        "department": {
+          "value": "Homeowners Insurance"
+        },
+        "call_duration": {
+          "value": "62 minutes"
+        }
+      }
+    },
+    "customer": {
+      "identity": {
+        "policyholder_names": {
+          "value": [
+            "Daniel Park",
+            "Sarah Park"
+          ]
+        },
+        "relationship_note": {
+          "value": "Sarah Park is Daniel's wife; Daniel mentions 'my wife' regarding the engagement ring and wanting to move back to the city"
+        }
+      },
+      "contact": {
+        "email": {
+          "value": "danielpark85@email.com"
+        }
+      },
+      "household": {
+        "current_residence_before_move": {
+          "value": "condo in Chicago; later moved to Naperville primary residence"
+        },
+        "dog": {
+          "value": "golden retriever, friendly; no breed restrictions"
+        },
+        "children_context": {
+          "value": "mentions considering a swing set for the kids"
+        },
+        "high_value_items": {
+          "engagement_ring": {
+            "value": "wife's engagement ring worth about $12,000; standard policy jewelry limit $2,500; rider added for $12,000 coverage at about $120/year"
+          }
+        }
+      },
+      "future_plans": {
+        "move_to_chicago_property": {
+          "value": "maybe in a year or two; Sarah wants to be back in the city"
+        },
+        "naperville_house_disposition": {
+          "value": "might rent out the Naperville house when they move"
+        }
+      }
+    },
+    "properties": {
+      "naperville_primary_residence": {
+        "address": {
+          "full_address": {
+            "value": "2847 Maple Drive, Naperville, Illinois, 60540"
+          }
+        },
+        "purchase": {
+          "purchase_price": {
+            "value": "$485,000"
+          },
+          "closing_date": {
+            "value": "2024-09-20 (stated as September 20th, next week from 2024-09-12)"
+          },
+          "primary_residence": {
+            "value": true
+          }
+        },
+        "structure": {
+          "year_built": {
+            "value": 1998
+          },
+          "style": {
+            "value": "two-story colonial"
+          },
+          "square_footage": {
+            "value": "about 3,200 square feet"
+          },
+          "bedrooms": {
+            "value": 4
+          },
+          "bathrooms": {
+            "value": "3.5"
+          },
+          "garage": {
+            "value": "two-car attached garage"
+          },
+          "shed": {
+            "value": "backyard shed, approximately 10 by 12 feet"
+          }
+        },
+        "systems": {
+          "heating": {
+            "value": "forced air heating; furnace from 2018"
+          },
+          "cooling": {
+            "value": "central AC from 2020"
+          },
+          "fireplace": {
+            "value": "gas fireplace in family room"
+          }
+        },
+        "roof": {
+          "material": {
+            "value": "architectural shingles"
+          },
+          "replaced": {
+            "value": 2019
+          },
+          "age_at_quote": {
+            "value": "about 5 years old"
+          },
+          "depreciation_note": {
+            "value": "agent stated roofs depreciate about 5% per year after 10 years old; current roof would be full replacement value now"
+          }
+        },
+        "basement": {
+          "type": {
+            "value": "full finished basement with rec room and office"
+          },
+          "walkout": {
+            "value": false
+          },
+          "windows": {
+            "value": "small windows"
+          }
+        },
+        "outdoor_features": {
+          "pool": {
+            "value": "none"
+          },
+          "hot_tub": {
+            "value": "6-person hot tub, about 3 years old, on back deck; customer keeping it; noted for liability"
+          },
+          "deck": {
+            "value": "large wood deck attached to house, approximately 20 by 15 feet"
+          },
+          "trampoline": {
+            "value": "none"
+          },
+          "swing_set": {
+            "value": "considering getting a swing set for the kids; agent stated swing sets are fine"
+          }
+        },
+        "claims_history": {
+          "prior_claim": {
+            "value": "seller disclosed one claim for wind damage to the roof in 2017; roof was replaced in 2019"
+          }
+        },
+        "flood_risk": {
+          "zone": {
+            "value": "Zone X"
+          },
+          "risk_level": {
+            "value": "minimal flood risk"
+          },
+          "lender_requirement": {
+            "value": "lender does not require flood insurance"
+          }
+        }
+      },
+      "chicago_rental_property": {
+        "address": {
+          "full_address": {
+            "value": "1156 Oak Street, Chicago, Illinois, 60614"
+          },
+          "area_note": {
+            "value": "Lincoln Park area"
+          }
+        },
+        "purchase": {
+          "purchase_price": {
+            "value": "$675,000"
+          },
+          "closing_date": {
+            "value": "2024-10-29 (stated as closing tomorrow from 2024-10-28)"
+          },
+          "first_rental_property": {
+            "value": true
+          }
+        },
+        "structure": {
+          "property_type": {
+            "value": "three-flat multi-family building"
+          },
+          "year_built": {
+            "value": 1925
+          },
+          "square_footage": {
+            "value": "each unit is about 1,100 square feet; 3,300 total"
+          },
+          "roof": {
+            "value": "flat rubber roof, replaced in 2018"
+          },
+          "unit_occupancy": {
+            "first_floor": {
+              "value": "owner-occupied by Daniel"
+            },
+            "second_floor": {
+              "value": "rented at $1,850 per month; lease has 8 months remaining"
+            },
+            "third_floor": {
+              "value": "vacant; under renovation; expected completion in about two months; planned rent about $2,000 per month after renovation"
+            }
+          }
+        },
+        "renovations": {
+          "new_electric": {
+            "value": "2020"
+          },
+          "new_plumbing": {
+            "value": "2021"
+          },
+          "kitchens": {
+            "value": "currently updating"
+          },
+          "third_floor": {
+            "value": "under renovation; expected done in about two months"
+          }
+        },
+        "features": {
+          "entrances_and_utilities": {
+            "value": "separate entrances and utilities per unit"
+          },
+          "parking": {
+            "value": "two-car garage in back plus one driveway spot; each unit gets one spot"
+          },
+          "common_areas": {
+            "value": "shared basement for laundry and storage"
+          },
+          "basement": {
+            "value": "unfinished; concrete floors and walls"
+          },
+          "stairs": {
+            "value": "old wood stairs; agent suggested adding grip strips"
+          },
+          "heating_cooling": {
+            "value": "currently window units only; customer eventually wants to add central air"
+          }
+        },
+        "flood_risk": {
+          "zone": {
+            "value": "not in a flood zone"
+          },
+          "history": {
+            "value": "seller said no flooding issues"
+          },
+          "customer_concern": {
+            "value": "customer is concerned because property is near the lake"
+          }
+        }
+      }
+    },
+    "policies": {
+      "naperville_homeowners": {
+        "carrier": {
+          "name": {
+            "value": "Allstate Insurance"
+          },
+          "department": {
+            "value": "Homeowners Insurance"
+          }
+        },
+        "agent": {
+          "name": {
+            "value": "Jim Patterson"
+          },
+          "office": {
+            "value": "downtown Naperville"
+          },
+          "note": {
+            "value": "Jim Patterson identified as Daniel's local agent in the 2024-10-28 call; previous session agent was Tom"
+          }
+        },
+        "policy_number": {
+          "value": "HO-558847291"
+        },
+        "status": {
+          "value": "bound/issued; binder emailed for closing",
+          "effective_datetime": {
+            "value": "2024-09-20 12:01 AM"
+          }
+        },
+        "coverages": {
+          "dwelling": {
+            "value": "$380,000",
+            "status": {
+              "value": "recommended and accepted"
+            }
+          },
+          "personal_property": {
+            "value": "$285,000 (75% of dwelling coverage)",
+            "status": {
+              "value": "recommended and accepted"
+            }
+          },
+          "liability": {
+            "value": "$500,000",
+            "status": {
+              "value": "recommended and accepted; hot tub noted as increased risk"
+            }
+          },
+          "jewelry_rider": {
+            "value": "$12,000 coverage for engagement ring; approximately $120/year",
+            "status": {
+              "value": "added"
+            }
+          },
+          "water_backup": {
+            "value": "$10,000 coverage; $75/year",
+            "status": {
+              "value": "added"
+            }
+          }
+        },
+        "deductible": {
+          "selected": {
+            "value": "$1,000"
+          },
+          "alternative_considered": {
+            "value": "$2,500"
+          }
+        },
+        "premium": {
+          "base_annual_with_1000_deductible": {
+            "value": "$1,847"
+          },
+          "alternative_annual_with_2500_deductible": {
+            "value": "$1,592"
+          },
+          "total_annual": {
+            "value": "$2,042"
+          },
+          "payment_method": {
+            "value": "paid in full"
+          },
+          "monthly_option": {
+            "value": "$178 per month for 12 months"
+          },
+          "full_pay_savings_stated": {
+            "value": "$84"
+          }
+        },
+        "mortgagee": {
+          "name": {
+            "value": "First National Bank"
+          },
+          "loan_number": {
+            "value": "445872291"
+          },
+          "status": {
+            "value": "listed on policy"
+          }
+        },
+        "binder": {
+          "status": {
+            "value": "emailed for closing"
+          },
+          "recipient_email": {
+            "value": "danielpark85@email.com"
+          }
+        },
+        "multi_policy_bundle": {
+          "value": "bundled with the Chicago landlord policy for additional savings; exact discount on this policy was not stated in the 2024-10-28 call"
+        }
+      },
+      "chicago_landlord": {
+        "carrier": {
+          "name": {
+            "value": "Allstate Insurance"
+          },
+          "department": {
+            "value": "Landlord Insurance"
+          }
+        },
+        "agent": {
+          "name": {
+            "value": "Jim Patterson"
+          },
+          "office": {
+            "value": "downtown Naperville"
+          },
+          "call_handler": {
+            "value": "Michelle handled the 2024-10-28 call"
+          },
+          "note": {
+            "value": "Jim Patterson to be copied on the new policy"
+          }
+        },
+        "policy_number": {
+          "value": "HO-558897435"
+        },
+        "status": {
+          "value": "bound/issued; binder emailed for closing",
+          "closing_date": {
+            "value": "2024-10-29"
+          }
+        },
+        "coverage_form": {
+          "value": "one policy with homeowners coverage for owner-occupied unit and landlord/dwelling and liability coverage for rental units"
+        },
+        "coverages": {
+          "dwelling": {
+            "value": "$520,000 recommended for whole building rebuild; not explicitly confirmed as accepted"
+          },
+          "liability": {
+            "value": "$1,000,000 minimum recommended; customer acknowledged rationale"
+          },
+          "loss_of_rent": {
+            "value": "$30,000 suggested, about 12 months of rental income; customer confirmed needed"
+          },
+          "water_backup": {
+            "value": "recommended as smart coverage; not explicitly confirmed as added"
+          },
+          "personal_property": {
+            "value": "owner's personal property in owner-occupied unit covered; tenants must have their own renters insurance for their belongings"
+          },
+          "tenants_renters_insurance": {
+            "value": "agent highly recommends requiring it; customer will add requirement to lease"
+          }
+        },
+        "premium": {
+          "annual_before_discount": {
+            "value": "$3,247"
+          },
+          "annual_with_multi_policy_discount": {
+            "value": "$2,922"
+          },
+          "annual_payment_savings": {
+            "value": "8%, about $234"
+          },
+          "payment_method": {
+            "value": "paid annually"
+          },
+          "card_note": {
+            "value": "same credit card on file used"
+          }
+        },
+        "inspection": {
+          "value": "possible exterior inspection within first 60 days to verify information; usually no interior inspection unless outside concerns; customer will be notified first"
+        },
+        "underwriting_notes": {
+          "vacant_unit": {
+            "value": "third floor vacant and under renovation; notify insurer when renovation is complete"
+          },
+          "property_risks": {
+            "value": "old wood stairs; window units can cause water damage; central AC planned eventually"
+          },
+          "renovation_completion": {
+            "value": "expected in about two months"
+          }
+        },
+        "binder": {
+          "status": {
+            "value": "emailed for closing"
+          },
+          "recipient_email": {
+            "value": "danielpark85@email.com"
+          }
+        },
+        "bundle_note": {
+          "value": "multi-policy discount applied by bundling with Naperville homeowners policy HO-558847291"
+        }
+      }
+    },
+    "prior_insurance": {
+      "condo_policy": {
+        "carrier": {
+          "value": "State Farm"
+        },
+        "status": {
+          "value": "to be canceled after completely moving out and handing over keys; suggested end of September; avoid coverage gap"
+        }
+      }
+    },
+    "pending_considerations": {
+      "flood_insurance": {
+        "value": "not purchased for Naperville for now; Zone X minimal risk; lender not requiring; would be approximately $450/year if desired"
+      },
+      "umbrella_policy": {
+        "value": "$1 million umbrella recommended at approximately $200/year; customer considering; can be added later"
+      },
+      "home_warranty": {
+        "value": "seller offered to pay for one year through American Home Shield; separate from insurance; covers appliance/system repairs and wear-and-tear issues"
+      },
+      "roof_age_damage": {
+        "value": "normal aging not covered; storm damage covered minus depreciation"
+      },
+      "chicago_central_air": {
+        "value": "customer eventually wants to add central air; currently window units only"
+      },
+      "chicago_third_floor_renovation": {
+        "value": "notify Allstate when renovation is complete; vacant units have different risk"
+      },
+      "chicago_water_backup": {
+        "value": "recommended by agent as smart coverage; confirmation not stated"
+      },
+      "tenants_renters_insurance": {
+        "value": "customer will require tenants to carry renters insurance in lease"
+      }
+    }
+  },
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "primary_home_insurance_001",
+      "memory": {
+        "session_context": {
+          "source_conversation_id": {
+            "value": "primary_home_insurance_001"
+          },
+          "timestamp": {
+            "value": "2024-09-12 11:00:00"
+          },
+          "business": {
+            "value": "Allstate Insurance"
+          },
+          "department": {
+            "value": "Homeowners Insurance"
+          },
+          "call_duration": {
+            "value": "62 minutes"
+          }
+        },
+        "customer": {
+          "identity": {
+            "policyholder_names": {
+              "value": [
+                "Daniel Park",
+                "Sarah Park"
+              ]
+            },
+            "relationship_note": {
+              "value": "Sarah Park is Daniel's wife; Daniel mentions 'my wife' regarding the engagement ring"
+            }
+          },
+          "contact": {
+            "email": {
+              "value": "danielpark85@email.com"
+            }
+          },
+          "household": {
+            "current_residence_before_move": {
+              "value": "condo in Chicago"
+            },
+            "dog": {
+              "value": "golden retriever, friendly; no breed restrictions"
+            },
+            "children_context": {
+              "value": "mentions considering a swing set for the kids"
+            },
+            "high_value_items": {
+              "engagement_ring": {
+                "value": "wife's engagement ring worth about $12,000; standard policy jewelry limit $2,500; rider added for $12,000 coverage at about $120/year"
+              }
+            }
+          }
+        },
+        "property": {
+          "address": {
+            "full_address": {
+              "value": "2847 Maple Drive, Naperville, Illinois, 60540"
+            }
+          },
+          "purchase": {
+            "purchase_price": {
+              "value": "$485,000"
+            },
+            "closing_date": {
+              "value": "2024-09-20 (stated as September 20th, next week from 2024-09-12)"
+            },
+            "primary_residence": {
+              "value": true
+            }
+          },
+          "structure": {
+            "year_built": {
+              "value": 1998
+            },
+            "style": {
+              "value": "two-story colonial"
+            },
+            "square_footage": {
+              "value": "about 3,200 square feet"
+            },
+            "bedrooms": {
+              "value": 4
+            },
+            "bathrooms": {
+              "value": "3.5"
+            },
+            "garage": {
+              "value": "two-car attached garage"
+            },
+            "shed": {
+              "value": "backyard shed, approximately 10 by 12 feet"
+            }
+          },
+          "systems": {
+            "heating": {
+              "value": "forced air heating; furnace from 2018"
+            },
+            "cooling": {
+              "value": "central AC from 2020"
+            },
+            "fireplace": {
+              "value": "gas fireplace in family room"
+            }
+          },
+          "roof": {
+            "material": {
+              "value": "architectural shingles"
+            },
+            "replaced": {
+              "value": 2019
+            },
+            "age_at_quote": {
+              "value": "about 5 years old"
+            },
+            "depreciation_note": {
+              "value": "agent stated roofs depreciate about 5% per year after 10 years old; current roof would be full replacement value now"
+            }
+          },
+          "basement": {
+            "type": {
+              "value": "full finished basement with rec room and office"
+            },
+            "walkout": {
+              "value": false
+            },
+            "windows": {
+              "value": "small windows"
+            }
+          },
+          "outdoor_features": {
+            "pool": {
+              "value": "none"
+            },
+            "hot_tub": {
+              "value": "6-person hot tub, about 3 years old, on back deck; customer keeping it; noted for liability"
+            },
+            "deck": {
+              "value": "large wood deck attached to house, approximately 20 by 15 feet"
+            },
+            "trampoline": {
+              "value": "none"
+            },
+            "swing_set": {
+              "value": "considering getting a swing set for the kids; agent stated swing sets are fine"
+            }
+          },
+          "claims_history": {
+            "prior_claim": {
+              "value": "seller disclosed one claim for wind damage to the roof in 2017; roof was replaced in 2019"
+            }
+          },
+          "flood_risk": {
+            "zone": {
+              "value": "Zone X"
+            },
+            "risk_level": {
+              "value": "minimal flood risk"
+            },
+            "lender_requirement": {
+              "value": "lender does not require flood insurance"
+            }
+          }
+        },
+        "policy": {
+          "carrier": {
+            "name": {
+              "value": "Allstate Insurance"
+            },
+            "department": {
+              "value": "Homeowners Insurance"
+            }
+          },
+          "agent": {
+            "name": {
+              "value": "Tom"
+            }
+          },
+          "policy_number": {
+            "value": "HO-558847291",
+            "note": {
+              "value": "agent stated the policy number will be HO-558847291"
+            }
+          },
+          "status": {
+            "value": "bound/issued; binder emailed for closing",
+            "effective_datetime": {
+              "value": "2024-09-20 12:01 AM"
+            }
+          },
+          "coverages": {
+            "dwelling": {
+              "value": "$380,000",
+              "status": {
+                "value": "recommended and accepted"
+              }
+            },
+            "personal_property": {
+              "value": "$285,000 (75% of dwelling coverage)",
+              "status": {
+                "value": "recommended and accepted"
+              }
+            },
+            "liability": {
+              "value": "$500,000",
+              "status": {
+                "value": "recommended and accepted; hot tub noted as increased risk"
+              }
+            },
+            "jewelry_rider": {
+              "value": "$12,000 coverage for engagement ring; approximately $120/year",
+              "status": {
+                "value": "added"
+              }
+            },
+            "water_backup": {
+              "value": "$10,000 coverage; $75/year",
+              "status": {
+                "value": "added"
+              }
+            }
+          },
+          "deductible": {
+            "selected": {
+              "value": "$1,000"
+            },
+            "alternative_considered": {
+              "value": "$2,500"
+            }
+          },
+          "premium": {
+            "base_annual_with_1000_deductible": {
+              "value": "$1,847"
+            },
+            "alternative_annual_with_2500_deductible": {
+              "value": "$1,592"
+            },
+            "total_annual": {
+              "value": "$2,042"
+            },
+            "payment_method": {
+              "value": "paid in full"
+            },
+            "monthly_option": {
+              "value": "$178 per month for 12 months"
+            },
+            "full_pay_savings_stated": {
+              "value": "$84"
+            }
+          },
+          "mortgagee": {
+            "name": {
+              "value": "First National Bank"
+            },
+            "loan_number": {
+              "value": "445872291"
+            },
+            "status": {
+              "value": "listed on policy"
+            }
+          },
+          "binder": {
+            "status": {
+              "value": "emailed for closing"
+            },
+            "recipient_email": {
+              "value": "danielpark85@email.com"
+            }
+          }
+        },
+        "prior_insurance": {
+          "condo_policy": {
+            "carrier": {
+              "value": "State Farm"
+            },
+            "status": {
+              "value": "to be canceled after completely moving out and handing over keys; suggested end of September; avoid coverage gap"
+            }
+          }
+        },
+        "pending_considerations": {
+          "flood_insurance": {
+            "value": "not purchased for now; Zone X minimal risk; lender not requiring; would be approximately $450/year if desired"
+          },
+          "umbrella_policy": {
+            "value": "$1 million umbrella recommended at approximately $200/year; customer considering; can be added later"
+          },
+          "home_warranty": {
+            "value": "seller offered to pay for one year through American Home Shield; separate from insurance; covers appliance/system repairs and wear-and-tear issues"
+          },
+          "roof_age_damage": {
+            "value": "normal aging not covered; storm damage covered minus depreciation"
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "primary_home_insurance_001"
+      }
+    },
+    {
+      "session_index": 2,
+      "conversation_id": "rental_property_insurance_002",
+      "memory": {
+        "session_context": {
+          "source_conversation_id": {
+            "value": "rental_property_insurance_002"
+          },
+          "timestamp": {
+            "value": "2024-10-28 15:30:00"
+          },
+          "business": {
+            "value": "Allstate Insurance"
+          },
+          "department": {
+            "value": "Landlord Insurance"
+          },
+          "call_duration": {
+            "value": "56 minutes"
+          },
+          "previous_session": {
+            "source_conversation_id": {
+              "value": "primary_home_insurance_001"
+            },
+            "timestamp": {
+              "value": "2024-09-12 11:00:00"
+            },
+            "department": {
+              "value": "Homeowners Insurance"
+            },
+            "call_duration": {
+              "value": "62 minutes"
+            }
+          }
+        },
+        "customer": {
+          "identity": {
+            "policyholder_names": {
+              "value": [
+                "Daniel Park",
+                "Sarah Park"
+              ]
+            },
+            "relationship_note": {
+              "value": "Sarah Park is Daniel's wife; Daniel mentions 'my wife' regarding the engagement ring and wanting to move back to the city"
+            }
+          },
+          "contact": {
+            "email": {
+              "value": "danielpark85@email.com"
+            }
+          },
+          "household": {
+            "current_residence_before_move": {
+              "value": "condo in Chicago; later moved to Naperville primary residence"
+            },
+            "dog": {
+              "value": "golden retriever, friendly; no breed restrictions"
+            },
+            "children_context": {
+              "value": "mentions considering a swing set for the kids"
+            },
+            "high_value_items": {
+              "engagement_ring": {
+                "value": "wife's engagement ring worth about $12,000; standard policy jewelry limit $2,500; rider added for $12,000 coverage at about $120/year"
+              }
+            }
+          },
+          "future_plans": {
+            "move_to_chicago_property": {
+              "value": "maybe in a year or two; Sarah wants to be back in the city"
+            },
+            "naperville_house_disposition": {
+              "value": "might rent out the Naperville house when they move"
+            }
+          }
+        },
+        "properties": {
+          "naperville_primary_residence": {
+            "address": {
+              "full_address": {
+                "value": "2847 Maple Drive, Naperville, Illinois, 60540"
+              }
+            },
+            "purchase": {
+              "purchase_price": {
+                "value": "$485,000"
+              },
+              "closing_date": {
+                "value": "2024-09-20 (stated as September 20th, next week from 2024-09-12)"
+              },
+              "primary_residence": {
+                "value": true
+              }
+            },
+            "structure": {
+              "year_built": {
+                "value": 1998
+              },
+              "style": {
+                "value": "two-story colonial"
+              },
+              "square_footage": {
+                "value": "about 3,200 square feet"
+              },
+              "bedrooms": {
+                "value": 4
+              },
+              "bathrooms": {
+                "value": "3.5"
+              },
+              "garage": {
+                "value": "two-car attached garage"
+              },
+              "shed": {
+                "value": "backyard shed, approximately 10 by 12 feet"
+              }
+            },
+            "systems": {
+              "heating": {
+                "value": "forced air heating; furnace from 2018"
+              },
+              "cooling": {
+                "value": "central AC from 2020"
+              },
+              "fireplace": {
+                "value": "gas fireplace in family room"
+              }
+            },
+            "roof": {
+              "material": {
+                "value": "architectural shingles"
+              },
+              "replaced": {
+                "value": 2019
+              },
+              "age_at_quote": {
+                "value": "about 5 years old"
+              },
+              "depreciation_note": {
+                "value": "agent stated roofs depreciate about 5% per year after 10 years old; current roof would be full replacement value now"
+              }
+            },
+            "basement": {
+              "type": {
+                "value": "full finished basement with rec room and office"
+              },
+              "walkout": {
+                "value": false
+              },
+              "windows": {
+                "value": "small windows"
+              }
+            },
+            "outdoor_features": {
+              "pool": {
+                "value": "none"
+              },
+              "hot_tub": {
+                "value": "6-person hot tub, about 3 years old, on back deck; customer keeping it; noted for liability"
+              },
+              "deck": {
+                "value": "large wood deck attached to house, approximately 20 by 15 feet"
+              },
+              "trampoline": {
+                "value": "none"
+              },
+              "swing_set": {
+                "value": "considering getting a swing set for the kids; agent stated swing sets are fine"
+              }
+            },
+            "claims_history": {
+              "prior_claim": {
+                "value": "seller disclosed one claim for wind damage to the roof in 2017; roof was replaced in 2019"
+              }
+            },
+            "flood_risk": {
+              "zone": {
+                "value": "Zone X"
+              },
+              "risk_level": {
+                "value": "minimal flood risk"
+              },
+              "lender_requirement": {
+                "value": "lender does not require flood insurance"
+              }
+            }
+          },
+          "chicago_rental_property": {
+            "address": {
+              "full_address": {
+                "value": "1156 Oak Street, Chicago, Illinois, 60614"
+              },
+              "area_note": {
+                "value": "Lincoln Park area"
+              }
+            },
+            "purchase": {
+              "purchase_price": {
+                "value": "$675,000"
+              },
+              "closing_date": {
+                "value": "2024-10-29 (stated as closing tomorrow from 2024-10-28)"
+              },
+              "first_rental_property": {
+                "value": true
+              }
+            },
+            "structure": {
+              "property_type": {
+                "value": "three-flat multi-family building"
+              },
+              "year_built": {
+                "value": 1925
+              },
+              "square_footage": {
+                "value": "each unit is about 1,100 square feet; 3,300 total"
+              },
+              "roof": {
+                "value": "flat rubber roof, replaced in 2018"
+              },
+              "unit_occupancy": {
+                "first_floor": {
+                  "value": "owner-occupied by Daniel"
+                },
+                "second_floor": {
+                  "value": "rented at $1,850 per month; lease has 8 months remaining"
+                },
+                "third_floor": {
+                  "value": "vacant; under renovation; expected completion in about two months; planned rent about $2,000 per month after renovation"
+                }
+              }
+            },
+            "renovations": {
+              "new_electric": {
+                "value": "2020"
+              },
+              "new_plumbing": {
+                "value": "2021"
+              },
+              "kitchens": {
+                "value": "currently updating"
+              },
+              "third_floor": {
+                "value": "under renovation; expected done in about two months"
+              }
+            },
+            "features": {
+              "entrances_and_utilities": {
+                "value": "separate entrances and utilities per unit"
+              },
+              "parking": {
+                "value": "two-car garage in back plus one driveway spot; each unit gets one spot"
+              },
+              "common_areas": {
+                "value": "shared basement for laundry and storage"
+              },
+              "basement": {
+                "value": "unfinished; concrete floors and walls"
+              },
+              "stairs": {
+                "value": "old wood stairs; agent suggested adding grip strips"
+              },
+              "heating_cooling": {
+                "value": "currently window units only; customer eventually wants to add central air"
+              }
+            },
+            "flood_risk": {
+              "zone": {
+                "value": "not in a flood zone"
+              },
+              "history": {
+                "value": "seller said no flooding issues"
+              },
+              "customer_concern": {
+                "value": "customer is concerned because property is near the lake"
+              }
+            }
+          }
+        },
+        "policies": {
+          "naperville_homeowners": {
+            "carrier": {
+              "name": {
+                "value": "Allstate Insurance"
+              },
+              "department": {
+                "value": "Homeowners Insurance"
+              }
+            },
+            "agent": {
+              "name": {
+                "value": "Jim Patterson"
+              },
+              "office": {
+                "value": "downtown Naperville"
+              },
+              "note": {
+                "value": "Jim Patterson identified as Daniel's local agent in the 2024-10-28 call; previous session agent was Tom"
+              }
+            },
+            "policy_number": {
+              "value": "HO-558847291"
+            },
+            "status": {
+              "value": "bound/issued; binder emailed for closing",
+              "effective_datetime": {
+                "value": "2024-09-20 12:01 AM"
+              }
+            },
+            "coverages": {
+              "dwelling": {
+                "value": "$380,000",
+                "status": {
+                  "value": "recommended and accepted"
+                }
+              },
+              "personal_property": {
+                "value": "$285,000 (75% of dwelling coverage)",
+                "status": {
+                  "value": "recommended and accepted"
+                }
+              },
+              "liability": {
+                "value": "$500,000",
+                "status": {
+                  "value": "recommended and accepted; hot tub noted as increased risk"
+                }
+              },
+              "jewelry_rider": {
+                "value": "$12,000 coverage for engagement ring; approximately $120/year",
+                "status": {
+                  "value": "added"
+                }
+              },
+              "water_backup": {
+                "value": "$10,000 coverage; $75/year",
+                "status": {
+                  "value": "added"
+                }
+              }
+            },
+            "deductible": {
+              "selected": {
+                "value": "$1,000"
+              },
+              "alternative_considered": {
+                "value": "$2,500"
+              }
+            },
+            "premium": {
+              "base_annual_with_1000_deductible": {
+                "value": "$1,847"
+              },
+              "alternative_annual_with_2500_deductible": {
+                "value": "$1,592"
+              },
+              "total_annual": {
+                "value": "$2,042"
+              },
+              "payment_method": {
+                "value": "paid in full"
+              },
+              "monthly_option": {
+                "value": "$178 per month for 12 months"
+              },
+              "full_pay_savings_stated": {
+                "value": "$84"
+              }
+            },
+            "mortgagee": {
+              "name": {
+                "value": "First National Bank"
+              },
+              "loan_number": {
+                "value": "445872291"
+              },
+              "status": {
+                "value": "listed on policy"
+              }
+            },
+            "binder": {
+              "status": {
+                "value": "emailed for closing"
+              },
+              "recipient_email": {
+                "value": "danielpark85@email.com"
+              }
+            },
+            "multi_policy_bundle": {
+              "value": "bundled with the Chicago landlord policy for additional savings; exact discount on this policy was not stated in the 2024-10-28 call"
+            }
+          },
+          "chicago_landlord": {
+            "carrier": {
+              "name": {
+                "value": "Allstate Insurance"
+              },
+              "department": {
+                "value": "Landlord Insurance"
+              }
+            },
+            "agent": {
+              "name": {
+                "value": "Jim Patterson"
+              },
+              "office": {
+                "value": "downtown Naperville"
+              },
+              "call_handler": {
+                "value": "Michelle handled the 2024-10-28 call"
+              },
+              "note": {
+                "value": "Jim Patterson to be copied on the new policy"
+              }
+            },
+            "policy_number": {
+              "value": "HO-558897435"
+            },
+            "status": {
+              "value": "bound/issued; binder emailed for closing",
+              "closing_date": {
+                "value": "2024-10-29"
+              }
+            },
+            "coverage_form": {
+              "value": "one policy with homeowners coverage for owner-occupied unit and landlord/dwelling and liability coverage for rental units"
+            },
+            "coverages": {
+              "dwelling": {
+                "value": "$520,000 recommended for whole building rebuild; not explicitly confirmed as accepted"
+              },
+              "liability": {
+                "value": "$1,000,000 minimum recommended; customer acknowledged rationale"
+              },
+              "loss_of_rent": {
+                "value": "$30,000 suggested, about 12 months of rental income; customer confirmed needed"
+              },
+              "water_backup": {
+                "value": "recommended as smart coverage; not explicitly confirmed as added"
+              },
+              "personal_property": {
+                "value": "owner's personal property in owner-occupied unit covered; tenants must have their own renters insurance for their belongings"
+              },
+              "tenants_renters_insurance": {
+                "value": "agent highly recommends requiring it; customer will add requirement to lease"
+              }
+            },
+            "premium": {
+              "annual_before_discount": {
+                "value": "$3,247"
+              },
+              "annual_with_multi_policy_discount": {
+                "value": "$2,922"
+              },
+              "annual_payment_savings": {
+                "value": "8%, about $234"
+              },
+              "payment_method": {
+                "value": "paid annually"
+              },
+              "card_note": {
+                "value": "same credit card on file used"
+              }
+            },
+            "inspection": {
+              "value": "possible exterior inspection within first 60 days to verify information; usually no interior inspection unless outside concerns; customer will be notified first"
+            },
+            "underwriting_notes": {
+              "vacant_unit": {
+                "value": "third floor vacant and under renovation; notify insurer when renovation is complete"
+              },
+              "property_risks": {
+                "value": "old wood stairs; window units can cause water damage; central AC planned eventually"
+              },
+              "renovation_completion": {
+                "value": "expected in about two months"
+              }
+            },
+            "binder": {
+              "status": {
+                "value": "emailed for closing"
+              },
+              "recipient_email": {
+                "value": "danielpark85@email.com"
+              }
+            },
+            "bundle_note": {
+              "value": "multi-policy discount applied by bundling with Naperville homeowners policy HO-558847291"
+            }
+          }
+        },
+        "prior_insurance": {
+          "condo_policy": {
+            "carrier": {
+              "value": "State Farm"
+            },
+            "status": {
+              "value": "to be canceled after completely moving out and handing over keys; suggested end of September; avoid coverage gap"
+            }
+          }
+        },
+        "pending_considerations": {
+          "flood_insurance": {
+            "value": "not purchased for Naperville for now; Zone X minimal risk; lender not requiring; would be approximately $450/year if desired"
+          },
+          "umbrella_policy": {
+            "value": "$1 million umbrella recommended at approximately $200/year; customer considering; can be added later"
+          },
+          "home_warranty": {
+            "value": "seller offered to pay for one year through American Home Shield; separate from insurance; covers appliance/system repairs and wear-and-tear issues"
+          },
+          "roof_age_damage": {
+            "value": "normal aging not covered; storm damage covered minus depreciation"
+          },
+          "chicago_central_air": {
+            "value": "customer eventually wants to add central air; currently window units only"
+          },
+          "chicago_third_floor_renovation": {
+            "value": "notify Allstate when renovation is complete; vacant units have different risk"
+          },
+          "chicago_water_backup": {
+            "value": "recommended by agent as smart coverage; confirmation not stated"
+          },
+          "tenants_renters_insurance": {
+            "value": "customer will require tenants to carry renters insurance in lease"
+          }
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "rental_property_insurance_002"
+      }
+    }
+  ]
+}

@@ -125,6 +125,12 @@ class UserMemoryAgent:
                 base_url="https://api.moonshot.cn/v1"
             )
             self.model = model or "kimi-k3"
+        elif self.provider == "deepseek":
+            self.client = OpenAI(
+                api_key=api_key,
+                base_url=Config.DEEPSEEK_BASE_URL
+            )
+            self.model = model or Config.MODEL_NAME or PROVIDER_DEFAULT_MODELS["deepseek"]
         elif self.provider == "openrouter":
             self.client = OpenAI(
                 api_key=api_key,
@@ -134,7 +140,7 @@ class UserMemoryAgent:
             self.model = model or "google/gemini-3.5-flash"
             # Supported models: google/gemini-3.5-flash, openai/gpt-5, anthropic/claude-sonnet-4
         else:
-            raise ValueError(f"Unsupported provider: {self.provider}. Use 'dashscope'/'qwen'/'bailian', 'siliconflow', 'doubao', 'kimi', 'moonshot', or 'openrouter'")
+            raise ValueError(f"Unsupported provider: {self.provider}. Use 'dashscope'/'qwen'/'bailian', 'siliconflow', 'doubao', 'kimi', 'moonshot', 'deepseek', or 'openrouter'")
         
         # Initialize memory manager
         self.memory_manager = create_memory_manager(user_id, self.config.memory_mode)
@@ -665,14 +671,19 @@ Current Memory Context will be provided with each message."""
                 
                 # Process the stream
                 collected_reasoning = []  # Separate collection for reasoning content
+                reasoning_field_name = "reasoning"
                 
                 for chunk in stream:
                     if chunk.choices and chunk.choices[0].delta:
                         delta = chunk.choices[0].delta
                         
-                        # Handle reasoning field (for o1 models and similar)
-                        if hasattr(delta, 'reasoning') and delta.reasoning:
-                            reasoning = delta.reasoning
+                        # Handle reasoning / reasoning_content field (DeepSeek V4 uses reasoning_content)
+                        rc_val = getattr(delta, 'reasoning_content', None)
+                        r_val = getattr(delta, 'reasoning', None)
+                        if rc_val or r_val:
+                            if rc_val:
+                                reasoning_field_name = "reasoning_content"
+                            reasoning = rc_val or r_val
                             collected_reasoning.append(reasoning)
                             
                             # Stream reasoning to console if verbose
@@ -730,10 +741,10 @@ Current Memory Context will be provided with each message."""
                     "role": "assistant"
                 }
                 
-                # Add reasoning field if present
+                # Add reasoning / reasoning_content field if present
                 if collected_reasoning:
                     reasoning_text = "".join(collected_reasoning)
-                    complete_message["reasoning"] = reasoning_text
+                    complete_message[reasoning_field_name] = reasoning_text
                 
                 # Add content field if present
                 if collected_content:
@@ -747,7 +758,8 @@ Current Memory Context will be provided with each message."""
                 
                 # Always append the message if it has reasoning, content, or tool calls
                 # This preserves all assistant output including reasoning
-                if complete_message.get("reasoning") or complete_message.get("content") or current_tool_calls:
+                has_reasoning = bool(complete_message.get("reasoning") or complete_message.get("reasoning_content"))
+                if has_reasoning or complete_message.get("content") or current_tool_calls:
                     self.conversation.append(complete_message)
                 
                 # Handle tool calls if present
@@ -816,13 +828,17 @@ Current Memory Context will be provided with each message."""
                     # Continue to next iteration for more processing
                     continue
                 
-                elif complete_message.get("content") or complete_message.get("reasoning"):
+                elif complete_message.get("content") or has_reasoning:
                     # No tool calls but has content or reasoning - this is the final answer
                     # Prioritize content over reasoning for the final answer
-                    final_answer = complete_message.get("content") or complete_message.get("reasoning")
+                    final_answer = (
+                        complete_message.get("content")
+                        or complete_message.get("reasoning")
+                        or complete_message.get("reasoning_content")
+                    )
                     
                     # Log both reasoning and content if present
-                    if complete_message.get("reasoning") and complete_message.get("content"):
+                    if has_reasoning and complete_message.get("content"):
                         logger.info(f"Response complete with reasoning and content")
                     else:
                         logger.info(f"Response complete (no more tool calls): {final_answer}")

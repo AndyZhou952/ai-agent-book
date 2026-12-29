@@ -1,0 +1,36 @@
+{
+  "test_id": "layer1_04_airline_booking",
+  "layer": "layer1",
+  "title": "Airline Reservation - Flight Details and Passenger Information",
+  "mode": "enhanced_notes",
+  "writer_model": "deepseek-flash",
+  "final_memory": [
+    "On 2024-11-10 16:30:00, Rebecca Anne Sullivan (Ms. Sullivan) completed a 48-minute Pacific Airways Reservations call with agent Marcus to book a round-trip Seattle (SEA) to Miami (MIA) trip for a business conference, traveling alone. Identity/contact details provided: DOB 1982-01-18; email rsullivan82@techmail.com; phone 206-555-4412; mailing address 8923 Evergreen Way, Apartment 14B, Seattle, WA 98101. She is vegetarian for in-flight meals and has TSA PreCheck number 842756931 added to the reservation; TSA PreCheck should appear on her boarding pass.",
+    "Booking confirmed under Pacific Airways confirmation/record locator PAC-778K4M. Outbound: PA 890 non-stop on 2024-12-05, departs Seattle 10:45 AM, arrives Miami 7:10 PM, economy, seat 12C (aisle, right side, row 12). Return: PA 891 non-stop on 2024-12-09, departs Miami 2:35 PM, arrives Seattle 5:55 PM, economy, seat 14C (aisle, right side, row 14). The itinerary was emailed to rsullivan82@techmail.com.",
+    "During booking, agent Marcus presented outbound alternatives: PA 234 departs Seattle 7:15 AM, arrives Miami 3:45 PM via Dallas with a 1-hour-30-minute layover; PA 567 departs 9:30 AM, arrives 6:20 PM via Phoenix with a 2-hour-15-minute layover, $487 economy; PA 890 non-stop 10:45 AM-7:10 PM, $685 economy or $1,450 business; Phoenix connection business was $980. Sullivan rejected Dallas as too tight and chose PA 890 economy non-stop, valuing time over extra cost. Return choice was PA 891 non-stop at $685 economy.",
+    "Payment was approved for total $1,430: two economy tickets at $685 each plus $60 prepaid checked baggage ($30 each way). She prepaid one checked bag each way; economy fare includes one personal item and one carry-on, while non-prepaid checked bag fees are $35 first bag and $45 second bag. Card on file is Visa ending 3345, expiration 10/26, cardholder Rebecca A Sullivan, billing ZIP 98101.",
+    "Newly enrolled in Pacific Rewards during the call; membership number PR-4478829, expected to earn about 5,400 miles from this round trip. Enrollment used her DOB and contact details.",
+    "Add-ons/status: Comfort Plus upgrade declined for now at $89 per segment ($178 round trip); can be upgraded anytime before check-in via website or mobile app. TravelGuard comprehensive travel insurance was quoted at $89; decision pending, and it can be added within 14 days from 2024-11-10 to retain pre-existing condition coverage. Pacific Lounge day pass is $59 and access normally requires business class or Gold status; she may consider lounge access on the return. Both flights are on Boeing 737-900 aircraft; WiFi is available for $8 per hour or $15 for the full flight on domestic routes.",
+    "Policies/airport info: economy tickets are non-refundable; flight changes cost $200 plus any fare difference; medical cancellation with a doctor's note can yield a one-year travel credit minus a $100 processing fee. Online check-in opens 24 hours before departure; arrive 2 hours before domestic departure, by 8:45 AM for the 2024-12-05 flight. Pacific Airways uses Terminal B at Seattle-Tacoma International and Terminal D at Miami International; mobile boarding passes are available and can be added to Apple Wallet or Google Pay."
+  ],
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "airline_booking_001",
+      "memory": [
+        "On 2024-11-10 16:30:00, Rebecca Anne Sullivan (Ms. Sullivan) completed a 48-minute Pacific Airways Reservations call with agent Marcus to book a round-trip Seattle (SEA) to Miami (MIA) trip for a business conference, traveling alone. Identity/contact details provided: DOB 1982-01-18; email rsullivan82@techmail.com; phone 206-555-4412; mailing address 8923 Evergreen Way, Apartment 14B, Seattle, WA 98101. She is vegetarian for in-flight meals and has TSA PreCheck number 842756931 added to the reservation; TSA PreCheck should appear on her boarding pass.",
+        "Booking confirmed under Pacific Airways confirmation/record locator PAC-778K4M. Outbound: PA 890 non-stop on 2024-12-05, departs Seattle 10:45 AM, arrives Miami 7:10 PM, economy, seat 12C (aisle, right side, row 12). Return: PA 891 non-stop on 2024-12-09, departs Miami 2:35 PM, arrives Seattle 5:55 PM, economy, seat 14C (aisle, right side, row 14). The itinerary was emailed to rsullivan82@techmail.com.",
+        "During booking, agent Marcus presented outbound alternatives: PA 234 departs Seattle 7:15 AM, arrives Miami 3:45 PM via Dallas with a 1-hour-30-minute layover; PA 567 departs 9:30 AM, arrives 6:20 PM via Phoenix with a 2-hour-15-minute layover, $487 economy; PA 890 non-stop 10:45 AM-7:10 PM, $685 economy or $1,450 business; Phoenix connection business was $980. Sullivan rejected Dallas as too tight and chose PA 890 economy non-stop, valuing time over extra cost. Return choice was PA 891 non-stop at $685 economy.",
+        "Payment was approved for total $1,430: two economy tickets at $685 each plus $60 prepaid checked baggage ($30 each way). She prepaid one checked bag each way; economy fare includes one personal item and one carry-on, while non-prepaid checked bag fees are $35 first bag and $45 second bag. Card on file is Visa ending 3345, expiration 10/26, cardholder Rebecca A Sullivan, billing ZIP 98101.",
+        "Newly enrolled in Pacific Rewards during the call; membership number PR-4478829, expected to earn about 5,400 miles from this round trip. Enrollment used her DOB and contact details.",
+        "Add-ons/status: Comfort Plus upgrade declined for now at $89 per segment ($178 round trip); can be upgraded anytime before check-in via website or mobile app. TravelGuard comprehensive travel insurance was quoted at $89; decision pending, and it can be added within 14 days from 2024-11-10 to retain pre-existing condition coverage. Pacific Lounge day pass is $59 and access normally requires business class or Gold status; she may consider lounge access on the return. Both flights are on Boeing 737-900 aircraft; WiFi is available for $8 per hour or $15 for the full flight on domestic routes.",
+        "Policies/airport info: economy tickets are non-refundable; flight changes cost $200 plus any fare difference; medical cancellation with a doctor's note can yield a one-year travel credit minus a $100 processing fee. Online check-in opens 24 hours before departure; arrive 2 hours before domestic departure, by 8:45 AM for the 2024-12-05 flight. Pacific Airways uses Terminal B at Seattle-Tacoma International and Terminal D at Miami International; mobile boarding passes are available and can be added to Apple Wallet or Google Pay."
+      ],
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "airline_booking_001"
+      }
+    }
+  ]
+}

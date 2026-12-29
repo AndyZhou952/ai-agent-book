@@ -1,0 +1,324 @@
+{
+  "test_id": "layer1_04_airline_booking",
+  "layer": "layer1",
+  "title": "Airline Reservation - Flight Details and Passenger Information",
+  "mode": "json_cards",
+  "writer_model": "deepseek-flash",
+  "final_memory": {
+    "customer": {
+      "identity": {
+        "full_name": "Rebecca Anne Sullivan",
+        "date_of_birth": "1982-01-18",
+        "email": "rsullivan82@techmail.com",
+        "phone": "206-555-4412",
+        "address": {
+          "street": "8923 Evergreen Way",
+          "apartment": "14B",
+          "city": "Seattle",
+          "state": "Washington",
+          "zip": "98101"
+        }
+      },
+      "loyalty": {
+        "program": "Pacific Rewards",
+        "member_number": "PR-4478829",
+        "status": "newly enrolled",
+        "estimated_miles_earned": 5400
+      },
+      "travel_preferences": {
+        "seat": "aisle seat, right side, closer to front",
+        "meal": "vegetarian",
+        "checked_bag": "one checked bag",
+        "outbound_time_preference": "morning",
+        "return_time_preference": "afternoon or evening"
+      },
+      "credentials": {
+        "tsa_precheck": {
+          "enrolled": true,
+          "number": "842756931"
+        }
+      },
+      "payment": {
+        "method": "Visa",
+        "cardholder_name": "Rebecca A Sullivan",
+        "card_last4": "3345",
+        "expiration": "10/26",
+        "billing_zip": "98101",
+        "status": "approved"
+      }
+    },
+    "reservation": {
+      "airline": "Pacific Airways",
+      "confirmation_number": "PAC-778K4M",
+      "record_locator": "PAC-778K4M",
+      "status": "booked and paid",
+      "booking_date": "2024-11-10",
+      "trip_type": "round-trip",
+      "purpose": "business conference",
+      "destination": "Miami",
+      "passenger_count": 1,
+      "total_charged": 1430,
+      "currency": "USD",
+      "itinerary": {
+        "outbound": {
+          "date": "2024-12-05",
+          "flight": "PA 890",
+          "aircraft": "Boeing 737-900",
+          "departure": {
+            "airport": "Seattle-Tacoma International",
+            "airport_code": "SEA",
+            "terminal": "B",
+            "time": "10:45 AM"
+          },
+          "arrival": {
+            "airport": "Miami International",
+            "airport_code": "MIA",
+            "terminal": "D",
+            "time": "7:10 PM"
+          },
+          "stops": "non-stop",
+          "cabin": "economy",
+          "fare": 685,
+          "seat": "12C",
+          "seat_type": "aisle, right side, near front",
+          "meal": "vegetarian",
+          "wifi": "available for purchase"
+        },
+        "return": {
+          "date": "2024-12-09",
+          "flight": "PA 891",
+          "aircraft": "Boeing 737-900",
+          "departure": {
+            "airport": "Miami International",
+            "airport_code": "MIA",
+            "terminal": "D",
+            "time": "2:35 PM"
+          },
+          "arrival": {
+            "airport": "Seattle-Tacoma International",
+            "airport_code": "SEA",
+            "terminal": "B",
+            "time": "5:55 PM"
+          },
+          "stops": "non-stop",
+          "cabin": "economy",
+          "fare": 685,
+          "seat": "14C",
+          "seat_type": "aisle, right side",
+          "meal": "vegetarian",
+          "wifi": "available for purchase"
+        }
+      },
+      "baggage": {
+        "included": [
+          "one personal item",
+          "one carry-on"
+        ],
+        "checked_bags": 1,
+        "prepaid": true,
+        "prepaid_cost_per_direction": 30,
+        "prepaid_total": 60,
+        "standard_cost": {
+          "first_bag": 35,
+          "second_bag": 45
+        }
+      },
+      "addons": {
+        "comfort_plus": {
+          "offered": true,
+          "price_round_trip": 178,
+          "price_per_segment": 89,
+          "status": "declined for now; can upgrade before check-in"
+        },
+        "travel_insurance": {
+          "provider": "TravelGuard",
+          "price": 89,
+          "status": "considering; can add within 14 days of 2024-11-10 for pre-existing condition coverage"
+        },
+        "lounge_day_pass": {
+          "price": 59,
+          "status": "considering for return trip"
+        }
+      },
+      "policies": {
+        "cancellation": "Economy tickets are non-refundable; changes cost $200 plus fare difference",
+        "medical_cancellation": "With doctor's note, credit for future travel valid one year minus $100 processing fee",
+        "check_in": "Online check-in opens 24 hours before departure; mobile boarding passes available",
+        "airport_arrival": "Recommended 2 hours before domestic departure; 8:45 AM for December 5 flight",
+        "wifi": "$8 for one hour; $15 for full domestic flight"
+      }
+    },
+    "session": {
+      "conversation_id": "airline_booking_001",
+      "business": "Pacific Airways",
+      "department": "Reservations",
+      "agent": "Marcus",
+      "call_duration": "48 minutes",
+      "session_date": "2024-11-10"
+    }
+  },
+  "session_states": [
+    {
+      "session_index": 1,
+      "conversation_id": "airline_booking_001",
+      "memory": {
+        "customer": {
+          "identity": {
+            "full_name": "Rebecca Anne Sullivan",
+            "date_of_birth": "1982-01-18",
+            "email": "rsullivan82@techmail.com",
+            "phone": "206-555-4412",
+            "address": {
+              "street": "8923 Evergreen Way",
+              "apartment": "14B",
+              "city": "Seattle",
+              "state": "Washington",
+              "zip": "98101"
+            }
+          },
+          "loyalty": {
+            "program": "Pacific Rewards",
+            "member_number": "PR-4478829",
+            "status": "newly enrolled",
+            "estimated_miles_earned": 5400
+          },
+          "travel_preferences": {
+            "seat": "aisle seat, right side, closer to front",
+            "meal": "vegetarian",
+            "checked_bag": "one checked bag",
+            "outbound_time_preference": "morning",
+            "return_time_preference": "afternoon or evening"
+          },
+          "credentials": {
+            "tsa_precheck": {
+              "enrolled": true,
+              "number": "842756931"
+            }
+          },
+          "payment": {
+            "method": "Visa",
+            "cardholder_name": "Rebecca A Sullivan",
+            "card_last4": "3345",
+            "expiration": "10/26",
+            "billing_zip": "98101",
+            "status": "approved"
+          }
+        },
+        "reservation": {
+          "airline": "Pacific Airways",
+          "confirmation_number": "PAC-778K4M",
+          "record_locator": "PAC-778K4M",
+          "status": "booked and paid",
+          "booking_date": "2024-11-10",
+          "trip_type": "round-trip",
+          "purpose": "business conference",
+          "destination": "Miami",
+          "passenger_count": 1,
+          "total_charged": 1430,
+          "currency": "USD",
+          "itinerary": {
+            "outbound": {
+              "date": "2024-12-05",
+              "flight": "PA 890",
+              "aircraft": "Boeing 737-900",
+              "departure": {
+                "airport": "Seattle-Tacoma International",
+                "airport_code": "SEA",
+                "terminal": "B",
+                "time": "10:45 AM"
+              },
+              "arrival": {
+                "airport": "Miami International",
+                "airport_code": "MIA",
+                "terminal": "D",
+                "time": "7:10 PM"
+              },
+              "stops": "non-stop",
+              "cabin": "economy",
+              "fare": 685,
+              "seat": "12C",
+              "seat_type": "aisle, right side, near front",
+              "meal": "vegetarian",
+              "wifi": "available for purchase"
+            },
+            "return": {
+              "date": "2024-12-09",
+              "flight": "PA 891",
+              "aircraft": "Boeing 737-900",
+              "departure": {
+                "airport": "Miami International",
+                "airport_code": "MIA",
+                "terminal": "D",
+                "time": "2:35 PM"
+              },
+              "arrival": {
+                "airport": "Seattle-Tacoma International",
+                "airport_code": "SEA",
+                "terminal": "B",
+                "time": "5:55 PM"
+              },
+              "stops": "non-stop",
+              "cabin": "economy",
+              "fare": 685,
+              "seat": "14C",
+              "seat_type": "aisle, right side",
+              "meal": "vegetarian",
+              "wifi": "available for purchase"
+            }
+          },
+          "baggage": {
+            "included": [
+              "one personal item",
+              "one carry-on"
+            ],
+            "checked_bags": 1,
+            "prepaid": true,
+            "prepaid_cost_per_direction": 30,
+            "prepaid_total": 60,
+            "standard_cost": {
+              "first_bag": 35,
+              "second_bag": 45
+            }
+          },
+          "addons": {
+            "comfort_plus": {
+              "offered": true,
+              "price_round_trip": 178,
+              "price_per_segment": 89,
+              "status": "declined for now; can upgrade before check-in"
+            },
+            "travel_insurance": {
+              "provider": "TravelGuard",
+              "price": 89,
+              "status": "considering; can add within 14 days of 2024-11-10 for pre-existing condition coverage"
+            },
+            "lounge_day_pass": {
+              "price": 59,
+              "status": "considering for return trip"
+            }
+          },
+          "policies": {
+            "cancellation": "Economy tickets are non-refundable; changes cost $200 plus fare difference",
+            "medical_cancellation": "With doctor's note, credit for future travel valid one year minus $100 processing fee",
+            "check_in": "Online check-in opens 24 hours before departure; mobile boarding passes available",
+            "airport_arrival": "Recommended 2 hours before domestic departure; 8:45 AM for December 5 flight",
+            "wifi": "$8 for one hour; $15 for full domestic flight"
+          }
+        },
+        "session": {
+          "conversation_id": "airline_booking_001",
+          "business": "Pacific Airways",
+          "department": "Reservations",
+          "agent": "Marcus",
+          "call_duration": "48 minutes",
+          "session_date": "2024-11-10"
+        }
+      },
+      "isolation": {
+        "prior_raw_histories_supplied": 0,
+        "current_memory_supplied": true,
+        "new_history_supplied": "airline_booking_001"
+      }
+    }
+  ]
+}
