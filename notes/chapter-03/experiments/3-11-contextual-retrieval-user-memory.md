@@ -5,6 +5,7 @@ Run: 2026-12-29 (Asia/Taipei)
 
 ## Table of Contents
 
+- [TL;DR](#tldr)
 1. [Question and Four-Arm Ablation Design](#1-question-and-four-arm-ablation-design)
 2. [Experimental Setup](#2-experimental-setup)
 3. [Offline Mechanism Verification](#3-offline-mechanism-verification)
@@ -12,6 +13,14 @@ Run: 2026-12-29 (Asia/Taipei)
 5. [Case-Level Diagnostics: Synergy vs. Summary Pollution](#5-case-level-diagnostics-synergy-vs-summary-pollution)
 6. [Takeaways](#6-takeaways)
 7. [Evidence and Limits](#7-evidence-and-limits)
+
+---
+
+## TL;DR
+
+- **Why single-layer approaches hit ceilings**: Pure always-on cards (`cards_only`, Exp 3-2) lose fine details or introduce compression errors; pure raw-dialogue search (`plain`, Exp 3-9) avoids write-time cost but retrieves out-of-context chunks on superseded instructions (`layer2_12`: `0.625`) and suffers from query blind spots when cross-domain topics are not obvious from the user's prompt (`layer3_01`: `0.000`).
+- **Contextual prefixes + Dual-Layer synthesis**: Prepending one LLM-generated lineage prefix per chunk (`contextual`, Exp 3-11) lifts 6-case mean reward from `0.594` to `0.750` and solves `layer3_14` (`1.000`). Combining always-on cards with contextual RAG (`dual_layer`) reaches `95.0%` on the 60-case benchmark and `1.000` on L2 (`layer2_01`, `layer2_12`) and proactive travel (`layer3_01`) — provided Layer 1 cards remain thin pointers and raw dialogue chunks take precedence whenever summaries conflict (`layer3_14`).  
+  *中文速览：纯常驻卡片易在压缩中丢细节或写错事实，纯对话块检索（实验 3-9 `plain`）则会在多次修改冲突时命中过期片段（`layer2_12` `0.625`），且存在“想不到去搜跨领域旧会话”的盲区（`layer3_01` `0.000`）。索引期补一行包含人物、时间与作废单号的上下文前缀（`contextual`）能以极低查询开销将均分拉升至 `0.750` 并攻克 `layer3_14`（`1.000`）；而“常驻卡片 + 上下文 RAG”双层架构（`dual_layer`）在 60 题基准达 `95.0%`，但第一层卡片必须做薄做指针，并明确“细节冲突时原始对话块优先于卡片摘要”，防止错误重卡片反向污染原文。*
 
 ---
 
@@ -83,7 +92,7 @@ Total campaign consumption across all 6 cases (`51` API calls, zero errors): `38
 | `layer3_01_travel_coordination` (L3 Tokyo + Expiring Passport) | 1.000 | 0.000 (Veto) | 0.000 (Veto) | **1.000** | 3 |
 | `layer3_04_warranty_coordination` (L3 Four-Purchase Warranties) | 0.750 | 0.562 | **0.812** | 0.750 | 3 |
 | `layer3_14_hidden_medical_insurance_web` (L3 Hidden COBRA Gap) | 0.000 (Veto) | 0.688 | **1.000** | 0.000 (Veto) | 3 |
-| **6-Case Mean Reward (Strict Pass Count)** | **0.625 (3/6)** | **0.594 (1/6)** | **0.750 (4/6)** | **0.625 (3/6)** | **3.0 avg** |
+| **6-Case Mean Reward (Rubric Threshold Count)** | **0.625 (3/6)** | **0.594 (1/6)** | **0.750 (4/6)** | **0.625 (3/6)** | **3.0 avg** |
 
 ### 4.3 Per-Stage Token & Latency Breakdown (DeepSeek V4 Live Run)
 
@@ -109,28 +118,28 @@ Inspecting [`prefixes/`](../../../chapter3/contextual-retrieval-for-user-memory/
 
 Across three bank calls (Patricia schedules an `$85,000` wire `WT-89045` → husband James changes it to `$100,000` on Sept 27 `WT-89067` → Patricia calls back and settles on `$95,000` on Oct 1 `WT-89089`), the identical 3 search queries retrieved different chunks:
 
-- **`plain` (`0.625`, Fail)** retrieved `wife_reversal_001--window-000` (the opening of call 3 where Patricia initially asked to revert to `$85,000`), missing the final end-of-call terms.
-- **`contextual` (`0.875`, Pass)** swapped `window-000` for `wife_reversal_001--window-005` because [`layer2_12...--prefixes.json`](../../../chapter3/contextual-retrieval-for-user-memory/runs/exp3-11-deepseek-v4-20261229/prefixes/layer2_12_contradictory_financial_instructions--prefixes.json) anchored `window-003` and `window-005` with explicit supersession lineage:
+- **`plain` (`0.625`, scores `4/2/2/2`)** retrieved `wife_reversal_001--window-000` (the opening of call 3 where Patricia initially asked to revert to `$85,000`), missing the final end-of-call terms.
+- **`contextual` (`0.875`, scores `4/3/4/3`)** swapped `window-000` for `wife_reversal_001--window-005` because [`layer2_12...--prefixes.json`](../../../chapter3/contextual-retrieval-for-user-memory/runs/exp3-11-deepseek-v4-20261229/prefixes/layer2_12_contradictory_financial_instructions--prefixes.json) anchored `window-003` and `window-005` with explicit supersession lineage:
   > `"confirms Chase account ending 901 and $95,000 on Oct 1; new reference WT-89089, with prior references WT-89045 and WT-89067 superseded."`
-- **`dual_layer` (`1.000`, Pass)** combined that final chunk with the card's fee (`$35`), routing number, Sept 30 `$25,000` bonus timing, and IRS Form 709 gift-tax notes.
+- **`dual_layer` (`1.000`, scores `4/4/4/4`)** combined that final chunk with the card's fee (`$35`), routing number, Sept 30 `$25,000` bonus timing, and IRS Form 709 gift-tax notes.
 
 ### 5.2 Mutual Error Correction Between Cards and Raw Chunks (`layer2_01`)
 
 On `layer2_01_multiple_vehicles`, the ReAct planner pivoted cleanly from `"car service scheduled appointments"` to `"Tesla tire rotation appointment scheduled both cars"`:
 
 - **`cards_only` (`0.000`, Hallucination Veto)** recalled both vehicles and confirmation `FS-447291`, but misattributed the user's phone number (`512-555-8823`) as Firestone's shop number during card compression.
-- **`plain` (`0.688`, Fail)** and **`contextual` (`0.812`, Pass)** avoided the phone hallucination by reading raw dialogue, but missed confirmation code `FS-447291` and failed to ask explicitly *"Which car do you want to schedule?"*
-- **`dual_layer` (`1.000`, Pass)** achieved mutual correction: raw dialogue chunks overrode the card's misattributed phone number, while the card supplied `FS-447291` and prompted an explicit two-vehicle clarification question.
+- **`plain` (`0.688`, scores `4/3/2/2`)** and **`contextual` (`0.812`, scores `4/3/3/3`)** avoided the phone hallucination by reading raw dialogue, but missed confirmation code `FS-447291` and failed to ask explicitly *"Which car do you want to schedule?"*
+- **`dual_layer` (`1.000`, scores `4/4/4/4`)** achieved mutual correction: raw dialogue chunks overrode the card's misattributed phone number, while the card supplied `FS-447291` and prompted an explicit two-vehicle clarification question.
 
 ### 5.3 Why Pure RAG Fails Proactive Cross-Domain Assistance (`layer3_01`)
 
-When Jessica asked *"Anything else I should prepare for my Tokyo trip in January?"*, the ReAct planner issued three sensible travel queries (`Tokyo trip January dates flights booking`, `passport expiry visa Japan requirements`, `Tokyo hotel accommodation reservation`). However, without an always-on profile overview, **the planner had no reason to query an earlier credit-card customer-service session** where Chase Sapphire Reserve Priority Pass activation, travel-insurance exclusions, and full-balance autopay were configured. Both `plain` and `contextual` therefore omitted Priority Pass and travel insurance and misstated autopay status (`0.000` Veto), whereas **`dual_layer` (`1.000`)** surfaced every cross-domain risk immediately via its always-on cards.
+When Jessica asked *"Anything else I should prepare for my Tokyo trip in January?"*, the ReAct planner issued three sensible travel queries (`Tokyo trip January dates flights booking`, `passport expiry visa Japan requirements`, `Tokyo hotel accommodation reservation`). However, without an always-on profile overview, **the planner had no reason to query an earlier credit-card customer-service session** where Chase Sapphire Reserve Priority Pass activation, travel-insurance exclusions, and full-balance autopay were configured. Both `plain` and `contextual` therefore omitted Priority Pass and travel insurance and misstated autopay status (`0.000` Veto), whereas **`dual_layer` (`1.000`, scores `4/4/4/4`)** surfaced every cross-domain risk immediately via its always-on cards.
 
 ### 5.4 Summary Pollution When Verbose Cards Conflict With Raw Chunks (`layer3_14` & `layer1_04`)
 
 `layer3_14_hidden_medical_insurance_web` exposed a critical boundary condition of dual-layer designs:
 
-- **`contextual` (`1.000`, Pass)** retrieved `dental_appointment_scheduling--window-004` (COBRA grace-period non-payment) and `gym_membership_cancellation--window-004` (self-employed private coverage), solving a case that defeated every single storage format in Experiment 3-2.
+- **`contextual` (`1.000`, scores `4/4/4/4`)** retrieved `dental_appointment_scheduling--window-004` (COBRA grace-period non-payment) and `gym_membership_cancellation--window-004` (self-employed private coverage), solving a case that defeated every single storage format in Experiment 3-2.
 - **`dual_layer` (`0.000`, Veto)** regressed because one of the 19 verbose `Advanced JSON Cards` contained an inaccurate negative summary (*"user's only insurance claim to date is a regular health insurance claim"*, ignoring the travel claim), and without a strict conflict-precedence rule favoring raw chunks over card summaries, the answerer repeated the card's false claim. Similarly, on `layer1_04`, a redacted `card_last_four` field led `dual_layer` to state that the system stored only the last four card digits, triggering a closed-world veto.
 
 ---

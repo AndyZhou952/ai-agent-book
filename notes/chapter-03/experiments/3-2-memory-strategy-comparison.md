@@ -5,6 +5,7 @@ Run: 2026-12-26 & 2026-12-29 (Asia/Taipei)
 
 ## Table of Contents
 
+- [TL;DR](#tldr)
 1. [Question and Architecture](#1-question-and-architecture)
 2. [Four Storage Formats and Three Evaluation Layers](#2-four-storage-formats-and-three-evaluation-layers)
 3. [Experimental Setup](#3-experimental-setup)
@@ -13,6 +14,14 @@ Run: 2026-12-26 & 2026-12-29 (Asia/Taipei)
 6. [Interactive Separated-Architecture Demonstration](#6-interactive-separated-architecture-demonstration)
 7. [Takeaways](#7-takeaways)
 8. [Evidence and Limits](#8-evidence-and-limits)
+
+---
+
+## TL;DR
+
+- **Core trade-off**: Across four progressive memory representations (`notes`, `enhanced_notes`, `json_cards`, `advanced_json_cards`), richer metadata (`backstory`, `person`, `relationship`, `status`) sharply reduces entity confusion and closed-world hallucinations (`0.0%` veto rate and `0.875` mean reward in the DeepSeek V4 diagnostic run, versus `16.7%` veto rate and `0.771–0.802` on simpler formats), at `2.12×` writer token cost and `1.51×` latency relative to `enhanced_notes`.
+- **Two non-obvious failure modes**: First, on reasoning models, flat atomic `notes` incur a hidden thinking-token tax (`49.7k` reasoning tokens — `2.0×` visible output) to fragment and reassemble context. Second, stuffing 19+ verbose `advanced_json_cards` into a prompt increases JSON syntax fragility and dilutes cross-card latent inference (`layer3_14`: `0.562` vs. `0.812` on `enhanced_notes`), motivating selective retrieval in Experiments 3-9 and 3-11.  
+  *中文速览：四种存储格式呈现清晰的“表达力 vs. 维护成本”权衡。`advanced_json_cards` 凭借来源与关系元数据在本次 DeepSeek V4 诊断集中实现全场唯一的 `0%` 幻觉率与最高均分（`0.875`），代价是写入端 Token 消耗为 `enhanced_notes` 的 `2.12` 倍、耗时慢 `51%` 且超长嵌套 JSON 语法更脆弱；极简 `notes` 则暗藏高昂的隐藏思考 Token 税（推理开销达可见输出的 2 倍）。当卡片数量继续增长时，全量塞入上下文会稀释跨会话暗线推理，必须结合按需检索（实验 3-9 与 3-11）。*
 
 ---
 
