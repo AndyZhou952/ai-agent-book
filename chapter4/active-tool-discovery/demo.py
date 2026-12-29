@@ -169,6 +169,10 @@ def main():
             print("缺少 openai / python-dotenv，请先 pip install -r requirements.txt，"
                   "或改用 --offline 离线自检。")
             sys.exit(1)
+        from pathlib import Path
+        _here = Path(__file__).resolve().parent
+        load_dotenv(_here / ".env")
+        load_dotenv(_here.parents[1] / ".env")
         load_dotenv()
         from discovery import OpenAIEmbedder, ToolIndex
         if os.getenv("OPENAI_API_KEY"):
@@ -176,6 +180,18 @@ def main():
             client = OpenAI()
             model = args.model
             embedder = OpenAIEmbedder(client, model=args.embed_model)
+        elif os.getenv("DEEPSEEK_API_KEY"):
+            from offline_backend import LocalEmbedder
+            client = OpenAI(
+                api_key=os.getenv("DEEPSEEK_API_KEY"),
+                base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+            )
+            default_ds = os.getenv("DEEPSEEK_MODEL") or "deepseek-flash"
+            model = default_ds if args.model == "gpt-5.6-luna" else args.model
+            embedder = LocalEmbedder()
+            print("检测到 DEEPSEEK_API_KEY，使用 DeepSeek 对话模型 + 本地哈希嵌入检索：")
+            print(f"  · 对话模型: {model}（真实调用）")
+            print("  · 工具检索: 本地哈希嵌入（LocalEmbedder）。")
         elif os.getenv("OPENROUTER_API_KEY"):
             # 统一兜底：OpenRouter 只代理 chat completions，没有 embeddings 接口，
             # 因此对话走 OpenRouter（真实模型），工具检索改用本地哈希嵌入。

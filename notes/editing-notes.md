@@ -193,3 +193,21 @@
 **生成说明**
 
 先运行了 `offline_demo.py`（`layer2_01` 多跳检索对比）与 `contextual_compare.py`（上下文化前缀离线 BM25 对比），随后在同一组 6 道跨层代表用例（含正文点名的 `layer2_01` 多辆车、`layer2_12` 夫妻三次修改电汇、`layer3_01` 东京出行护照预警及实验 3-2 难题 `layer3_04`、`layer3_14`）上，用 `deepseek-flash`（前缀生成、ReAct 搜索规划与回答）+ `deepseek-v4-pro`（四臂同场独立评审）完成了 `cards_only`（实验 3-2）、`plain`（实验 3-9）、`contextual`（实验 3-11 单层）与 `dual_layer`（实验 3-11 双层架构）共 24 组受控消融。未改动官方 `memory_rag_campaign.py` 与 `validation/latest.json`，所有落盘证据均通过零凭证扫描。
+
+## 第四章
+
+- 记录日期：2026-12-29（Asia/Taipei）
+- 正文：[第四章](../book/chapter4.md)
+- 实验代码：[active-tool-discovery](../chapter4/active-tool-discovery/)
+- 仓库基线证据：[rerun_20260825](../chapter4/active-tool-discovery/validation/experiment_4_1/rerun_20260825/summary.json)
+- DeepSeek V4 实测证据：[exp4-1-deepseek-v4-20261229](../chapter4/active-tool-discovery/runs/exp4-1-deepseek-v4-20261229/evidence.json)
+
+### 实验 4-1 · Active Tool Discovery, Prefix KV Cache, and Cross-Model Trade-Offs
+
+- 完成时间：2026-12-29（Asia/Taipei）
+- 报告：[4-1-active-tool-discovery.md](chapter-04/experiments/4-1-active-tool-discovery.md)
+- 实测模型：`deepseek-flash`（8 任务 × 全量注入 / 检索预筛选 / 主动发现 = 24 组 + 工具集规模曲线 + 服务端 KV Cache 前缀不变性对照），并联合分析仓库 `qwen3:4b` 正式 127-MCP 实测及 `gpt-4o-mini` / `gpt-5.6-luna` 对照记录
+
+**生成说明**
+
+为 `chapter4/active-tool-discovery/demo.py` 接入了 `DEEPSEEK_API_KEY` 支持，并通过独立脚本 `run_deepseek_study.py` 完整采集了 `api.deepseek.com` 返回的逐轮计费输入 token、`prompt_cache_hit_tokens`、`prompt_cache_miss_tokens` 与 `reasoning_tokens`。报告如实记录了本地 `qwen3:4b` 正式运行中“两组完成率均 3/3（未体现书稿预期准确率提升，但提速 3.90 倍、初始前缀缩小 40.6 倍且轨迹含绕路与过早结束）”以及本次 `LocalEmbedder` 词袋哈希在部分任务上被堆砌关键词的通用工具描述抢占排名的边界条件。未改动官方 `validation/` 证据，所有落盘文件均通过零凭证扫描。
